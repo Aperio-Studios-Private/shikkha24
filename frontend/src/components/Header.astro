@@ -62,12 +62,16 @@ const weekdayBn = banglaDate.split(',')[0] ?? ''
 // The flip slot shows the Bangla CALENDAR date (no weekday — the weekday lives
 // in the permanent slot, so it never repeats).
 const banglaCalendar = banglaDate.split(',').slice(1).join(',').trim()
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/'
+const isActivePath = (href: string) =>
+  href === '/' ? currentPath === '/' : currentPath === href || currentPath.startsWith(`${href}/`)
 ---
 
 <header class="relative border-b border-rule bg-surface dark:border-dark-rule dark:bg-dark-base">
   {/* ── 1. Utility ribbon ───────────────────────────────────────────── */}
   <div class="border-b border-rule bg-surface-raised dark:border-dark-rule dark:bg-dark-surface">
-    <div class="container-page flex items-center justify-between gap-4 py-2">
+    <div class="container-page flex items-center justify-between gap-3 py-0">
       {/* Date + optional widgets. DATE DISPLAY (owner request, 2026-10-28):
           the Gregorian date stays PERMANENTLY visible; the Bangla and Hijri
           dates take turns in a flipping slot beside it — one line always. */}
@@ -77,7 +81,7 @@ const banglaCalendar = banglaDate.split(',').slice(1).join(',').trim()
           datetime={now.toISOString()}
           class="font-ui inline-flex h-5 items-center align-middle"
         >
-          <span class="whitespace-nowrap text-ink dark:text-dark-ink">
+          <span id="masthead-gregorian" class="whitespace-nowrap text-ink dark:text-dark-ink">
             {weekdayBn}, {gregorianDate}
           </span>
           {/* Flip slot: width = the LONGER of the two strings (measured server-
@@ -85,11 +89,11 @@ const banglaCalendar = banglaDate.split(',').slice(1).join(',').trim()
               MOBILE (owner request): hidden below sm — phones show only the
               weekday + Gregorian date, no Bangla/Hijri flip. */}
           <span
-            class="relative mx-1 hidden h-5 overflow-hidden align-middle sm:inline-block"
-            style={`width:${Math.max(banglaDate.length, hijriDate.length)}ch`}
+            class="relative mx-1.5 hidden h-5 overflow-hidden border-l border-rule pl-2 align-middle lg:inline-block dark:border-dark-rule"
+            style={`width:${Math.max(banglaCalendar.length, hijriDate.length) + 2}ch`}
           >
-            <span class="date-flip absolute inset-0 block whitespace-nowrap" data-slot="0">{banglaCalendar}</span>
-            <span class="date-flip absolute inset-0 block whitespace-nowrap" data-slot="1" hidden>{hijriDate}</span>
+            <span class="date-flip absolute inset-0 left-2 block whitespace-nowrap" data-slot="0">{banglaCalendar}</span>
+            <span class="date-flip absolute inset-0 left-2 block whitespace-nowrap" data-slot="1" hidden>{hijriDate}</span>
           </span>
         </time>
 
@@ -108,7 +112,7 @@ const banglaCalendar = banglaDate.split(',').slice(1).join(',').trim()
         <button
           type="button"
           id="search-toggle"
-          class="inline-flex h-12 w-12 items-center justify-center rounded-md text-ink-subtle transition-colors hover:bg-surface-raised hover:text-brand-red dark:text-dark-ink-muted dark:hover:bg-dark-raised"
+          class="inline-flex h-12 w-12 items-center justify-center rounded-sm text-ink-subtle transition-colors hover:bg-surface hover:text-brand-red dark:text-dark-ink-muted dark:hover:bg-dark-raised"
           aria-label="খবর খুঁজুন"
           aria-expanded="false"
           aria-controls="search-overlay"
@@ -138,7 +142,7 @@ const banglaCalendar = banglaDate.split(',').slice(1).join(',').trim()
               name="q"
               placeholder="খবর খুঁজুন..."
               autocomplete="off"
-              class="h-12 w-full rounded-md border border-rule bg-surface px-3 text-sm text-ink placeholder:text-ink-subtle focus:border-brand-red focus:outline-none dark:border-dark-rule dark:bg-dark-surface dark:text-dark-ink"
+              class="h-12 w-full rounded-sm border border-rule bg-surface px-3 text-sm text-ink placeholder:text-ink-subtle focus:border-brand-red focus:outline-none dark:border-dark-rule dark:bg-dark-surface dark:text-dark-ink"
               aria-label="খুঁজুন"
               role="combobox"
               aria-expanded="false"
@@ -146,7 +150,7 @@ const banglaCalendar = banglaDate.split(',').slice(1).join(',').trim()
             />
             <button
               type="submit"
-              class="h-12 shrink-0 rounded-md bg-brand-red px-4 text-sm font-medium text-white hover:opacity-90"
+              class="h-12 shrink-0 rounded-sm bg-brand-red px-4 text-sm font-medium text-white hover:opacity-90"
             >
               খুঁজুন
             </button>
@@ -157,7 +161,7 @@ const banglaCalendar = banglaDate.split(',').slice(1).join(',').trim()
           <div class="mx-auto max-w-6xl px-4">
             <ul
               id="search-suggestions"
-              class="mt-2 hidden overflow-hidden rounded-md border border-rule bg-surface text-sm dark:border-dark-rule dark:bg-dark-surface"
+              class="mt-2 hidden overflow-hidden rounded-sm border border-rule bg-surface text-sm dark:border-dark-rule dark:bg-dark-surface"
               role="listbox"
             >
             </ul>
@@ -180,7 +184,7 @@ const banglaCalendar = banglaDate.split(',').slice(1).join(',').trim()
   </div>
 
   {/* ── 2. Main header row: logo + navigation ───────────────────────── */}
-  <div class="container-page flex items-center justify-between gap-4 py-3 sm:py-4">
+  <div class="container-page flex items-center justify-between gap-4 py-2 lg:py-2.5">
     {/* Logo */}
     <Logo
       siteName={settings.siteName}
@@ -189,30 +193,46 @@ const banglaCalendar = banglaDate.split(',').slice(1).join(',').trim()
     />
 
     {/* Main navigation — desktop */}
-    <nav class="hidden items-center gap-1 sm:flex" aria-label="প্রধান মেনু">
+    <nav class="hidden items-center gap-0.5 lg:flex" aria-label="প্রধান মেনু">
       <a
         href="/"
-        class="inline-block px-3 py-2.5 text-sm font-medium text-ink transition-colors hover:text-brand-red dark:text-dark-ink dark:hover:text-brand-red"
+        aria-current={isActivePath('/') ? 'page' : undefined}
+        class:list={[
+          'inline-flex min-h-12 items-center border-b-2 px-2.5 text-sm font-medium transition-colors',
+          isActivePath('/')
+            ? 'border-brand-red text-brand-red'
+            : 'border-transparent text-ink hover:text-brand-red dark:text-dark-ink dark:hover:text-brand-red',
+        ]}
       >
         হোম
       </a>
       {
-        categories.map((cat) => (
-          <a
-            href={`/category/${cat.slug}`}
-            class="inline-block px-3 py-2.5 text-sm font-medium text-ink transition-colors hover:text-brand-red dark:text-dark-ink dark:hover:text-brand-red"
-          >
-            {cat.nameBn}
-          </a>
-        ))
+        categories.map((cat) => {
+          const href = `/category/${cat.slug}`
+          const active = isActivePath(href)
+          return (
+            <a
+              href={href}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'inline-flex min-h-12 items-center whitespace-nowrap border-b-2 px-2.5 text-sm font-medium transition-colors',
+                active
+                  ? 'border-brand-red text-brand-red'
+                  : 'border-transparent text-ink hover:text-brand-red dark:text-dark-ink dark:hover:text-brand-red',
+              ]}
+            >
+              {cat.nameBn}
+            </a>
+          )
+        })
       }
     </nav>
 
-    {/* Mobile hamburger */}
+    {/* Mobile & tablet hamburger */}
     <button
       type="button"
       id="mobile-menu-toggle"
-      class="inline-flex h-12 w-12 items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-surface-raised hover:text-ink sm:hidden dark:text-dark-ink-muted dark:hover:bg-dark-raised dark:hover:text-dark-ink"
+      class="inline-flex h-12 w-12 items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-surface-raised hover:text-ink lg:hidden dark:text-dark-ink-muted dark:hover:bg-dark-raised dark:hover:text-dark-ink"
       aria-expanded="false"
       aria-controls="mobile-menu"
       aria-label="মেনু খুলুন"
@@ -251,7 +271,7 @@ const banglaCalendar = banglaDate.split(',').slice(1).join(',').trim()
   {/* ── 3. Mobile menu (drawer) ─────────────────────────────────────── */}
   <div
     id="mobile-menu"
-    class="fixed inset-0 z-40 hidden bg-black/50 sm:hidden"
+    class="fixed inset-0 z-40 hidden bg-black/50 lg:hidden"
     aria-hidden="true"
   >
     <div
@@ -294,36 +314,53 @@ const banglaCalendar = banglaDate.split(',').slice(1).join(',').trim()
 
       <ul class="border-t border-rule px-4 py-2 dark:border-dark-rule">
         <li>
-          <a href="/" class="block py-2.5 text-base font-medium text-ink dark:text-dark-ink">হোম</a>
+          <a
+            href="/"
+            aria-current={isActivePath('/') ? 'page' : undefined}
+            class:list={[
+              'flex min-h-12 items-center rounded-md px-2 text-base font-medium',
+              isActivePath('/') ? 'bg-brand-red/8 text-brand-red' : 'text-ink dark:text-dark-ink',
+            ]}
+          >
+            হোম
+          </a>
         </li>
         {
-          categories.map((cat) => (
-            <li>
-              <a
-                href={`/category/${cat.slug}`}
-                class="block py-2.5 text-base font-medium text-ink dark:text-dark-ink"
-              >
-                {cat.nameBn}
-              </a>
-            </li>
-          ))
+          categories.map((cat) => {
+            const href = `/category/${cat.slug}`
+            const active = isActivePath(href)
+            return (
+              <li>
+                <a
+                  href={href}
+                  aria-current={active ? 'page' : undefined}
+                  class:list={[
+                    'flex min-h-12 items-center rounded-md px-2 text-base font-medium',
+                    active ? 'bg-brand-red/8 text-brand-red' : 'text-ink dark:text-dark-ink',
+                  ]}
+                >
+                  {cat.nameBn}
+                </a>
+              </li>
+            )
+          })
         }
       </ul>
 
       {/* Education tools — the S10 specialised sections */}
       <div class="border-t border-rule px-4 py-2 dark:border-dark-rule">
-        <h2 class="mb-1 text-xs font-semibold uppercase tracking-wide text-ink-subtle dark:text-dark-ink-muted">
+        <h2 class="mb-1 px-2 text-xs font-semibold uppercase tracking-wide text-ink-subtle dark:text-dark-ink-muted">
           শিক্ষা সেবা
         </h2>
         <ul>
-          <li><a href="/scholarships" class="block py-2 text-sm font-medium text-ink dark:text-dark-ink">বৃত্তি</a></li>
-          <li><a href="/results" class="block py-2 text-sm font-medium text-ink dark:text-dark-ink">ফলাফল</a></li>
-          <li><a href="/institutions" class="block py-2 text-sm font-medium text-ink dark:text-dark-ink">প্রতিষ্ঠান</a></li>
-          <li><a href="/circulars" class="block py-2 text-sm font-medium text-ink dark:text-dark-ink">বিজ্ঞপ্তি</a></li>
-          <li><a href="/study-abroad" class="block py-2 text-sm font-medium text-ink dark:text-dark-ink">বিদেশে পড়াশোনা</a></li>
-          <li><a href="/exams" class="block py-2 text-sm font-medium text-ink dark:text-dark-ink">পরীক্ষার রুটিন</a></li>
-          <li><a href="/gpa" class="block py-2 text-sm font-medium text-ink dark:text-dark-ink">জিপিএ ক্যালকুলেটর</a></li>
-          <li><a href="/cgpa" class="block py-2 text-sm font-medium text-ink dark:text-dark-ink">সিজিপিএ ক্যালকুলেটর</a></li>
+          <li><a href="/scholarships" class="flex min-h-12 items-center px-2 text-sm font-medium text-ink dark:text-dark-ink">বৃত্তি</a></li>
+          <li><a href="/results" class="flex min-h-12 items-center px-2 text-sm font-medium text-ink dark:text-dark-ink">ফলাফল</a></li>
+          <li><a href="/institutions" class="flex min-h-12 items-center px-2 text-sm font-medium text-ink dark:text-dark-ink">প্রতিষ্ঠান</a></li>
+          <li><a href="/circulars" class="flex min-h-12 items-center px-2 text-sm font-medium text-ink dark:text-dark-ink">বিজ্ঞপ্তি</a></li>
+          <li><a href="/study-abroad" class="flex min-h-12 items-center px-2 text-sm font-medium text-ink dark:text-dark-ink">বিদেশে পড়াশোনা</a></li>
+          <li><a href="/exams" class="flex min-h-12 items-center px-2 text-sm font-medium text-ink dark:text-dark-ink">পরীক্ষার রুটিন</a></li>
+          <li><a href="/gpa" class="flex min-h-12 items-center px-2 text-sm font-medium text-ink dark:text-dark-ink">জিপিএ ক্যালকুলেটর</a></li>
+          <li><a href="/cgpa" class="flex min-h-12 items-center px-2 text-sm font-medium text-ink dark:text-dark-ink">সিজিপিএ ক্যালকুলেটর</a></li>
         </ul>
       </div>
 
@@ -399,29 +436,41 @@ const banglaCalendar = banglaDate.split(',').slice(1).join(',').trim()
   if (masthead) {
     const now = new Date();
     masthead.setAttribute('datetime', now.toISOString());
-    // The Gregorian date is permanent markup; only the flip slot rotates.
+    // Update the permanent weekday + Gregorian span AND the Bangla/Hijri flip
+    // slots (strip weekday from formatBanglaDate so it never duplicates).
+    const fullBangla = formatBanglaDate(now);
+    const weekday = fullBangla.split(',')[0] ?? '';
+    const banglaCal = fullBangla.split(',').slice(1).join(',').trim();
+    const gregEl = document.getElementById('masthead-gregorian');
+    if (gregEl) {
+      const greg = formatBnBd(now, { year: 'numeric', month: 'long', day: 'numeric' });
+      gregEl.textContent = weekday ? `${weekday}, ${greg}` : greg;
+    }
     const slots = masthead.querySelectorAll('.date-flip');
-    const texts = [formatBanglaDate(now), formatHijriDate(now)];
+    const texts = [banglaCal, formatHijriDate(now)];
     slots.forEach((slot, i) => {
       slot.textContent = texts[i] ?? '';
     });
 
-    let current = 0;
-    const HOLD_MS = 2500;
-    setInterval(() => {
-      const outgoing = slots[current];
-      const incoming = slots[(current + 1) % slots.length];
-      outgoing.classList.add('date-flip--out');
-      window.setTimeout(() => {
-        outgoing.setAttribute('hidden', '');
-        outgoing.classList.remove('date-flip--out');
-        incoming.classList.add('date-flip--in');
-        incoming.removeAttribute('hidden');
-        void incoming.offsetWidth;
-        incoming.classList.remove('date-flip--in');
-        current = (current + 1) % slots.length;
-      }, 220);
-    }, HOLD_MS);
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion && slots.length > 1) {
+      let current = 0;
+      const HOLD_MS = 2500;
+      setInterval(() => {
+        const outgoing = slots[current];
+        const incoming = slots[(current + 1) % slots.length];
+        outgoing.classList.add('date-flip--out');
+        window.setTimeout(() => {
+          outgoing.setAttribute('hidden', '');
+          outgoing.classList.remove('date-flip--out');
+          incoming.classList.add('date-flip--in');
+          incoming.removeAttribute('hidden');
+          void incoming.offsetWidth;
+          incoming.classList.remove('date-flip--in');
+          current = (current + 1) % slots.length;
+        }, 220);
+      }, HOLD_MS);
+    }
   }
 </script>
 
@@ -467,6 +516,32 @@ const banglaCalendar = banglaDate.split(',').slice(1).join(',').trim()
       }
     };
 
+    const makeSvgIcon = (kind: 'clock' | 'search'): SVGSVGElement => {
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('width', '14');
+      svg.setAttribute('height', '14');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '2');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('class', 'shrink-0 text-ink-subtle dark:text-dark-ink-muted');
+      const c = document.createElementNS(ns, 'circle');
+      if (kind === 'clock') {
+        c.setAttribute('cx', '12'); c.setAttribute('cy', '12'); c.setAttribute('r', '10');
+        const p = document.createElementNS(ns, 'polyline');
+        p.setAttribute('points', '12 6 12 12 16 14');
+        svg.append(c, p);
+      } else {
+        c.setAttribute('cx', '11'); c.setAttribute('cy', '11'); c.setAttribute('r', '8');
+        const p = document.createElementNS(ns, 'path');
+        p.setAttribute('d', 'm21 21-4.3-4.3');
+        svg.append(c, p);
+      }
+      return svg;
+    };
+
     const renderRecent = () => {
       if (!list) return;
       const recent = readRecent();
@@ -482,12 +557,8 @@ const banglaCalendar = banglaDate.split(',').slice(1).join(',').trim()
           const li = document.createElement('li');
           const a = document.createElement('a');
           a.href = '/search?q=' + encodeURIComponent(q);
-          a.className = 'flex items-center gap-2 px-3 py-2 hover:bg-surface-raised dark:hover:bg-dark-raised';
-          const icon = document.createElement('span');
-          icon.setAttribute('aria-hidden', '');
-          icon.className = 'text-ink-subtle dark:text-dark-ink-muted';
-          icon.textContent = '🕘';
-          a.append(icon, q);
+          a.className = 'flex min-h-12 items-center gap-2 px-3 py-2 hover:bg-surface-raised dark:hover:bg-dark-raised';
+          a.append(makeSvgIcon('clock'), q);
           li.appendChild(a);
           return li;
         }),
@@ -536,14 +607,10 @@ const banglaCalendar = banglaDate.split(',').slice(1).join(',').trim()
             const li = document.createElement('li');
             const a = document.createElement('a');
             a.href = data.url;
-            a.className = 'flex items-center gap-2 px-3 py-2 hover:bg-surface-raised dark:hover:bg-dark-raised';
-            const icon = document.createElement('span');
-            icon.setAttribute('aria-hidden', '');
-            icon.className = 'text-ink-subtle dark:text-dark-ink-muted';
-            icon.textContent = '🔍';
+            a.className = 'flex min-h-12 items-center gap-2 px-3 py-2 hover:bg-surface-raised dark:hover:bg-dark-raised';
             const label = document.createElement('span');
             label.textContent = data.meta.title;
-            a.append(icon, label);
+            a.append(makeSvgIcon('search'), label);
             li.appendChild(a);
             return li;
           }),

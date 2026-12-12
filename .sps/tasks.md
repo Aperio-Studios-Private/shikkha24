@@ -5935,3 +5935,13 @@ action needed.
   5. `DemoAd.astro`: Scoped rotating creative copy to `FORMAT_LABELS[format]` so each slot matches its true dimensions.
   6. `Footer.astro`: Switched `বিভাগ` sub-grid to `grid-cols-1 sm:grid-cols-2` for narrow mobile and added `/contact` fallback link when `settings.contact` fields are unset.
 - **Verification:** `biome check .` (55 files, 0 errors), `tsc --noEmit` (0 errors), `astro build` (141 pages), `verify:touch-targets` (PASS), `verify:build-output` (PASS), `verify:links` (PASS, 8,163 links), and live browser re-verification at `http://localhost:4322/` (`1280×800` & `390×844`: 0 console errors, 0 HTTP ≥400, 0 horizontal overflow).
+
+### ✅ T-94 — Navbar Audit & Hallmark/Unslop Upgrade (DONE 2026-12-12)
+- **Status:** `done`
+- **Fixes shipped (`frontend/`):**
+  1. `Header.astro`: Fixed duplicate weekday in Bangla date ticker (`শনিবার` no longer repeats in `data-slot="0"`), client-side updates `#masthead-gregorian` too, respects `prefers-reduced-motion`, moved desktop/mobile nav breakpoint to `lg` (`lg:flex` / `lg:hidden`) so tablet isn't cramped, added `aria-current="page"` active nav styling + 48px tap targets in drawer, replaced `🕘`/`🔍` search suggestion emojis with inline SVGs, slimmed utility ribbon (`py-0` = 48px height), and applied sharp `rounded-sm` editorial corners.
+  2. `prayer.ts` + `HeaderWidgets.astro`: Added `getCurrentPrayerState()` + `Sunrise` fetch so `#hw-prayer-btn` shows the **currently active waqt + end time** (`এখন যোহর · শেষ ১৫:৩৪`, or `পরবর্তী যোহর ...` between Sunrise and Dhuhr), refreshes every 60s, highlights the active row + shows `সূর্যোদয়` in `#hw-prayer-panel`, visible at `md:` (`768px+`), replaced `·` separators with vertical rules, set `font-ui` on `—` placeholders, and fixed `#hw-location` native `<select>` vertical alignment (`py-1` = 26px centered).
+  3. `TextResizer.astro`: Replaced Latin `A`/`A` with Bengali `অ`/`অ` + `rounded-sm`.
+  4. `ThemeToggle.astro` + `global.css`: Sharp `rounded-sm` and `overflow-x: clip` on `html, body`.
+  5. `DeadlineStrip.astro`: Fixed invalid SVG `<path d="M14 4 4 14M20 10 20">` → `M14 4 4 14M20 10l-10 10` (0 console errors).
+- **Verification:** `biome check .`, `tsc --noEmit`, `verify:prayer-times` (PASS), `astro build` (141 pages), `verify:touch-targets` (PASS), and live browser check at `1280×800`, `768×1024`, `390×844` (0 console errors, 0 overflow, 48px utility ribbon).

@@ -107,6 +107,75 @@ export function getNextPrayer(
   }
 }
 
+export interface CurrentPrayerState {
+  /** Currently active obligatory prayer, or `null` between Sunrise and Dhuhr. */
+  active: PrayerName | null
+  /** Bengali label of active prayer (or next prayer when `active` is null). */
+  label: string
+  /** End time ("HH:MM") of the active waqt, or start time of next prayer when `active` is null. */
+  time: string
+  /** True when `active === 'isha'` and `time` is tomorrow's Fajr. */
+  isTomorrow: boolean
+}
+
+/**
+ * Determine the currently active prayer waqt (or next prayer between Sunrise and Dhuhr).
+ */
+export function getCurrentPrayerState(
+  times: PrayerTimes,
+  sunrise?: string,
+  now: Date = new Date(),
+  tomorrowFajr?: string,
+): CurrentPrayerState | null {
+  const nowMinutes = now.getHours() * 60 + now.getMinutes()
+  const fajr = parseTime(times.fajr)
+  const sr = parseTime(sunrise)
+  const dhuhr = parseTime(times.dhuhr)
+  const asr = parseTime(times.asr)
+  const maghrib = parseTime(times.maghrib)
+  const isha = parseTime(times.isha)
+
+  if (fajr === null || dhuhr === null || asr === null || maghrib === null || isha === null) {
+    return null
+  }
+
+  const fajrEnd = sr ?? dhuhr
+  if (nowMinutes >= fajr && nowMinutes < fajrEnd) {
+    return {
+      active: 'fajr',
+      label: PRAYER_LABELS_BN.fajr,
+      time: sr ? (sunrise ?? times.dhuhr) : times.dhuhr,
+      isTomorrow: false,
+    }
+  }
+  if (sr !== null && nowMinutes >= sr && nowMinutes < dhuhr) {
+    return { active: null, label: PRAYER_LABELS_BN.dhuhr, time: times.dhuhr, isTomorrow: false }
+  }
+  if (nowMinutes >= dhuhr && nowMinutes < asr) {
+    return { active: 'dhuhr', label: PRAYER_LABELS_BN.dhuhr, time: times.asr, isTomorrow: false }
+  }
+  if (nowMinutes >= asr && nowMinutes < maghrib) {
+    return { active: 'asr', label: PRAYER_LABELS_BN.asr, time: times.maghrib, isTomorrow: false }
+  }
+  if (nowMinutes >= maghrib && nowMinutes < isha) {
+    return {
+      active: 'maghrib',
+      label: PRAYER_LABELS_BN.maghrib,
+      time: times.isha,
+      isTomorrow: false,
+    }
+  }
+  if (nowMinutes < fajr) {
+    return { active: 'isha', label: PRAYER_LABELS_BN.isha, time: times.fajr, isTomorrow: false }
+  }
+  return {
+    active: 'isha',
+    label: PRAYER_LABELS_BN.isha,
+    time: tomorrowFajr ?? times.fajr,
+    isTomorrow: true,
+  }
+}
+
 /**
  * Human-readable countdown, e.g. "২ ঘণ্টা ১৫ মিনিট পর".
  *
