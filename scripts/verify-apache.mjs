@@ -743,7 +743,10 @@ try {
   const sentinel = await httpGet(port, '/verify/not-found/')
   check(
     'the not-found sentinel is noindex (it answers 200, so it is otherwise indexable)',
-    sentinel.status === 200 && /<meta name="robots" content="noindex"/.test(sentinel.body),
+    // Prefix match, not an exact value: `Layout` emits the full directive
+    // (`noindex, follow`) on every page since T-101, and pinning the old bare
+    // `noindex"` string made a correct page read as a failure.
+    sentinel.status === 200 && /<meta name="robots" content="noindex/.test(sentinel.body),
     `HTTP ${sentinel.status}`,
   )
 
