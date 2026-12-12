@@ -33,7 +33,13 @@
  * platform's caching behave as if the asset were served directly.
  */
 import { headersForPath, isPreviewHost } from './headers.ts'
-import { CANONICAL_HOST, needsCanonicalHost, staleArticleRedirect } from './redirects.ts'
+import {
+  CANONICAL_HOST,
+  legacyArticleRedirect,
+  legacyPrefixRedirect,
+  needsCanonicalHost,
+  staleArticleRedirect,
+} from './redirects.ts'
 import { recordTelemetry, type TelemetryBinding } from './telemetry.ts'
 
 /** The assets binding from `wrangler.toml` — the only capability needed. */
@@ -94,6 +100,37 @@ export function withHeaders(asset: Response, pathname: string, host: string): Re
   return new Response(asset.body, { status: asset.status, statusText: asset.statusText, headers })
 }
 
+/**
+ * Build a 301 with the same security headers every other response carries.
+ *
+ * The 301 branches used to be the only responses without them (audit
+ * 2026-10-29); HSTS on the `http://` hop matters most, since that response is
+ * the downgrade window. Redirects are never cached.
+ */
+function redirectTo(target: string, pathname: string, origin: string): Response {
+  const headers = headersForPath(pathname, null)
+  headers.Location = new URL(target, origin).href
+  headers['Cache-Control'] = 'no-store'
+  return new Response(null, { status: 301, headers })
+}
+
+/**
+ * The build-time slug → canonical-path manifest, or `{}` when it is absent.
+ *
+ * `redirects.json` ships in `dist/` like any asset, so it is read through the
+ * ASSETS binding. A missing manifest degrades to today's behaviour rather than
+ * throwing: no redirect is strictly better than a broken page.
+ */
+async function loadManifest(assets: AssetsBinding, origin: string): Promise<Record<string, string>> {
+  try {
+    const response = await assets.fetch(new Request(new URL('/redirects.json', origin)))
+    if (!response.ok) return {}
+    return (await response.json()) as Record<string, string>
+  } catch {
+    return {}
+  }
+}
+
 /** The module Cloudflare deploys; `main` in `wrangler.toml` points here. */
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
@@ -109,15 +146,24 @@ export default {
     // Canonical-host 301 (http→https, www→apex) before anything is served —
     // the redirect itself must not be cacheable per non-canonical URL.
     if (needsCanonicalHost(url.protocol, url.host)) {
-      const canonical = new URL(url.pathname + url.search, `https://${CANONICAL_HOST}`)
-      // Redirects carry the security headers too (audit 2026-10-29: the 301
-      // branches were the only responses without them) — HSTS on the http
-      // hop matters most, since that response is the attacker's downgrade
-      // window. Cached nowhere.
-      const headers = headersForPath(url.pathname, null)
-      headers.Location = canonical.href
-      headers['Cache-Control'] = 'no-store'
-      return new Response(null, { status: 301, headers })
+      const canonical = new URL(url.pathname + url.search, `https://${CANONICAL_HOST}`).href
+      return redirectTo(canonical, url.pathname, url.origin)
+    }
+
+    // Legacy demo-era paths (GSC 2026-12-12): a static prefix map, no manifest.
+    const legacySection = legacyPrefixRedirect(url.pathname)
+    if (legacySection !== null) {
+      return redirectTo(legacySection, url.pathname, url.origin)
+    }
+
+    // Legacy `/article/:slug` — a real 301 instead of the 200 meta-refresh shell,
+    // using the same manifest the stale-ID 404 path reads.
+    if (/^\/article\/[^/?#]+\/?$/.test(url.pathname)) {
+      const target = legacyArticleRedirect(
+        url.pathname,
+        await loadManifest(env.ASSETS, url.origin),
+      )
+      if (target !== null) return redirectTo(target, url.pathname, url.origin)
     }
 
     const asset = await env.ASSETS.fetch(request)
@@ -126,18 +172,12 @@ export default {
       // A stale-ID article URL (the T-18 renumber) must 301 to its canonical
       // path, not 404 — GSC already has the old URLs indexed.
       if (asset.status === 404) {
-        let manifest: Record<string, string> = {}
-        try {
-          const res = await env.ASSETS.fetch(new Request(new URL('/redirects.json', url.origin)))
-          if (res.ok) manifest = (await res.json()) as Record<string, string>
-        } catch {
-          // A missing manifest degrades to today's behaviour: the 404 stands.
-        }
-        const target = staleArticleRedirect(url.pathname, manifest)
+        const target = staleArticleRedirect(
+          url.pathname,
+          await loadManifest(env.ASSETS, url.origin),
+        )
         if (target !== null) {
-          const headers = headersForPath(url.pathname, null)
-          headers.Location = new URL(target, url.origin).href
-          return new Response(null, { status: 301, headers })
+          return redirectTo(target, url.pathname, url.origin)
         }
       }
       return withHeaders(asset, url.pathname, url.host)

@@ -79,3 +79,79 @@ export function staleArticleRedirect(
   if (!target || target === pathname.replace(/\/$/, '')) return null
   return target
 }
+
+/**
+ * Legacy paths that answer from a small static map, with no manifest needed.
+ *
+ * ## What these are and why they 301 rather than 404
+ *
+ * GSC still lists the demo-era institution and study-abroad URLs
+ * (`/institutions/demo-nsu`, `/study-abroad/demo-south-korea`, …) with
+ * impressions. Production CMS data was purged long ago and is clean today
+ * (verified 2026-12-12: 1 institution, 0 study-abroad guides), so each of those
+ * URLs now returns 404 — but a 404 on an already-indexed URL is a signal the
+ * crawler has to re-learn page by page, and any inbound link to it dies.
+ *
+ * A 301 to the section hub consolidates the old URL into a live, relevant page,
+ * which is the whole point. A per-slug map was rejected: the demo seed names
+ * thirteen+ destinations and grew over time, so a prefix rule cannot miss one.
+ *
+ * ## Why the demo articles are mapped to a category, not the article
+ *
+ * A demo article has no real equivalent — there is nothing to redirect *to* at
+ * story level. Its category page is the nearest honest destination, and the
+ * category segment of the old path is a real category slug (the seed used the
+ * production taxonomy).
+ *
+ * Pure function; `verify-cloudflare.mjs` asserts it.
+ *
+ * @param pathname - The request path, no query string.
+ * @returns The site-relative 301 target, or `null` when the path is not legacy.
+ */
+export function legacyPrefixRedirect(pathname: string): string | null {
+  // Institution and study-abroad dirs: /<dir>/demo-<anything>
+  const section = /^\/(institutions|study-abroad)\/demo-[^/?#]+\/?$/.exec(pathname)
+  if (section) return `/${section[1]}`
+
+  // Demo article under a real category: /<category>/<numeric id>/demo-<anything>
+  const article = /^\/([^/]+)\/\d+\/demo-[^/?#]+\/?$/.exec(pathname)
+  if (article) return `/category/${article[1]}`
+
+  return null
+}
+
+/**
+ * The 301 target for the legacy `/article/:slug` route, or `null`.
+ *
+ * `/article/<slug>` is the pre-S11 URL shape. The built static pages for it are
+ * `200 OK` shells with a `<meta http-equiv="refresh">` — they work for a reader,
+ * but a crawler sees a 200 duplicate with a canonical, not a redirect. A real
+ * 301 is one hop cheaper and unambiguous, and the build already ships the
+ * slug → canonical manifest the resolver needs (`redirects.json`).
+ *
+ * The static shells stay in the build as the fallback for the Apache rollback
+ * path, where this Worker does not run.
+ *
+ * @param pathname - The request path, no query string.
+ * @param manifest - The build-time slug → canonical-path map.
+ */
+export function legacyArticleRedirect(
+  pathname: string,
+  manifest: Record<string, string>,
+): string | null {
+  const match = /^\/article\/([^/?#]+)\/?$/.exec(pathname)
+  if (!match) return null
+
+  let slug: string
+  try {
+    slug = decodeURIComponent(match[1])
+  } catch {
+    return null
+  }
+  if (!Object.hasOwn(manifest, slug)) return null
+
+  const target = manifest[slug]
+  // Never redirect a path to itself; that would be a loop.
+  if (!target || target === pathname.replace(/\/$/, '')) return null
+  return target
+}

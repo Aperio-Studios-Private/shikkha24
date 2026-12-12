@@ -42,6 +42,8 @@ import { headersForPath, isPreviewHost } from '../frontend/worker/headers.ts'
 import { resolveRewrite } from '../frontend/worker/index.ts'
 import {
   CANONICAL_HOST,
+  legacyArticleRedirect,
+  legacyPrefixRedirect,
   needsCanonicalHost,
   staleArticleRedirect,
 } from '../frontend/worker/redirects.ts'
@@ -394,6 +396,53 @@ check(
     '/university/26/nu-masters-admission-2024-25': '/higher-study/7/nu-masters-admission-2024-25',
   }) === null,
   'the resolver looks up by slug; a manifest keyed by whole old path misses the renumbered-ID shape',
+)
+
+// --- 6c. Legacy demo-era + /article 301s (GSC 2026-12-12 evidence) -----------
+
+console.log('6c. Legacy demo-era + /article redirects')
+check(
+  'demo institution 301s to the section hub',
+  legacyPrefixRedirect('/institutions/demo-nsu') === '/institutions',
+)
+check(
+  'demo institution with trailing slash also resolves',
+  legacyPrefixRedirect('/institutions/demo-bracu/') === '/institutions',
+)
+check(
+  'demo study-abroad guide 301s to its hub',
+  legacyPrefixRedirect('/study-abroad/demo-south-korea') === '/study-abroad',
+)
+check(
+  'demo article 301s to its real category',
+  legacyPrefixRedirect('/admission/23/demo-admission-engineering-2027') === '/category/admission',
+)
+check(
+  'a real institution path is NOT rewritten',
+  legacyPrefixRedirect('/institutions/national-university') === null,
+)
+check(
+  'negative control: a non-demo institution path with a similar prefix is untouched',
+  legacyPrefixRedirect('/institutions/democracy-institute') === null,
+  'the rule matches the `demo-` segment marker, not a bare substring',
+)
+check(
+  'legacy /article/:slug 301s to the canonical path',
+  legacyArticleRedirect('/article/admission-policy-2027', manifest) ===
+    '/admission/10/admission-policy-2027',
+)
+check(
+  'legacy /article/:slug with trailing slash resolves too',
+  legacyArticleRedirect('/article/admission-policy-2027/', manifest) ===
+    '/admission/10/admission-policy-2027',
+)
+check(
+  'an unknown legacy slug is left as a 404',
+  legacyArticleRedirect('/article/no-such-slug', manifest) === null,
+)
+check(
+  'the canonical article route is never rewritten',
+  legacyArticleRedirect('/admission/10/admission-policy-2027', manifest) === null,
 )
 
 // --- 6b. .assetsignore ----------------------------------------------------------
