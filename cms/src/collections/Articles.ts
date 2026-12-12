@@ -9,6 +9,7 @@ import {
 import { editorInChiefField, hasRole, isEditorial } from '../access/roles'
 import { articleBodyEditor } from '../blocks/editors'
 import { guardPublishStatus } from '../hooks/publish'
+import { transliterateToSlug } from '../lib/bangla-slug'
 
 /** Review states on top of Payload's own draft/published `_status`. */
 export const REVIEW_STATUSES = ['draft', 'pendingReview', 'changesRequested', 'approved'] as const
@@ -530,17 +531,12 @@ export const Articles: CollectionConfig = {
       ({ data, operation }) => {
         if (!data) return data
 
-        // Derive a slug when the editor left it blank. ASCII only — the Bengali
-        // headline is kept in `title` and in the schema, never in the URL.
+        // Derive a keyword-rich ASCII slug when the editor left it blank.
+        // Transliterates Bengali headlines so URLs never degrade to `post-xxxxxx`.
         if (!data.slug) {
           const source = data.titleEn || data.title || ''
-          const ascii = String(source)
-            .toLowerCase()
-            .replace(/[^a-z0-9\s-]/g, '')
-            .trim()
-            .replace(/\s+/g, '-')
-            .slice(0, 80)
-          const suffix = Math.random().toString(36).slice(2, 8)
+          const ascii = transliterateToSlug(String(source), 72)
+          const suffix = Math.random().toString(36).slice(2, 6)
           data.slug = ascii ? `${ascii}-${suffix}` : `post-${suffix}`
         }
 

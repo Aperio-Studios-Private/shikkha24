@@ -5957,6 +5957,12 @@ action needed.
 - **Scope:** `ArticleCard.astro` (removed outer border/bg/padding; `default` uses `border-b border-rule pb-4`; stacked `lead`/`feature` use `pt-3 sm:pt-4`), `CategorySection.astro` (`divide-y` on compact stack), `index.astro` (`divide-y` on hero medium stack).
 - **Verification:** `biome check .` (0 errors), `tsc --noEmit` (0 errors), `verify:dark-tokens` (9/9), `astro build` (141 pages), `verify:touch-targets` (PASS), `verify:build-output` (PASS), and `verify:links` (PASS, 8,163 links).
 
+### ✅ T-100 — Fix Bengali Article Slug Generator (`post-xxxxxx` → Banglish ASCII) & Prepare SEO Execution Plan (DONE 2026-12-12)
+- **Status:** `done`
+- **Root cause:** `cms/src/collections/Articles.ts` stripped all non-ASCII characters when `titleEn` was blank, generating opaque `post-xxxxxx` slugs for every Bengali article.
+- **Fix:** Added `cms/src/lib/bangla-slug.ts` (`transliterateToSlug`) and wired it into `Articles.ts` `beforeValidate` hook so new Bengali articles receive keyword-rich ASCII slugs without breaking existing published URLs.
+- **GSC Diagnosis + SEO Plan:** Delivered full GSC root-cause analysis and tailored SEO execution prompt for the next agent.
+
 ### ✅ T-99 — Article Detail Page (`[category]/[id]/[slug].astro`) Audit & Fixes (DONE 2026-12-12)
 - **Status:** `done`
 - **Scope:**
@@ -5969,6 +5975,12 @@ action needed.
   7. `[slug].astro`: Omitted oversized `792×445px` `ArticlePlaceholder` on imageless articles so prose is above the fold; added vertical dividers in byline; `rounded-sm` + `min-h-12` tag chips.
   8. `ArticleCard.astro`: Added `aria-label={article.title}` on card `<a>` so screen readers announce the headline.
 - **Verification:** `biome check .` (0 errors), `tsc --noEmit` (0 errors), `verify:dark-tokens` (9/9), `astro build` (141 pages), `verify:touch-targets` (PASS), `verify:build-output` (PASS), and `verify:links` (PASS, 8,163 links).
+
+### ✅ T-100 — Fix Bengali Article Slug Generator (`post-xxxxxx` → Banglish ASCII) & Prepare SEO Execution Plan (DONE 2026-12-12)
+- **Status:** `done`
+- **Root cause:** `cms/src/collections/Articles.ts` stripped all non-ASCII characters when `titleEn` was blank, generating opaque `post-xxxxxx` slugs for every Bengali article.
+- **Fix:** Added `cms/src/lib/bangla-slug.ts` (`transliterateToSlug`) and wired it into `Articles.ts` `beforeValidate` hook so new Bengali articles receive keyword-rich ASCII slugs without breaking existing published URLs.
+- **GSC Diagnosis + SEO Plan:** Delivered full GSC root-cause analysis and tailored SEO execution prompt for the next agent.
 
 ### ✅ T-96 — Navbar Polish: Prayer Click, Sticky Main Nav, Mobile City Selector (DONE 2026-12-12)
 - **Status:** `done`
@@ -5993,6 +6005,12 @@ action needed.
 - **Scope:** `ArticleCard.astro` (removed outer border/bg/padding; `default` uses `border-b border-rule pb-4`; stacked `lead`/`feature` use `pt-3 sm:pt-4`), `CategorySection.astro` (`divide-y` on compact stack), `index.astro` (`divide-y` on hero medium stack).
 - **Verification:** `biome check .` (0 errors), `tsc --noEmit` (0 errors), `verify:dark-tokens` (9/9), `astro build` (141 pages), `verify:touch-targets` (PASS), `verify:build-output` (PASS), and `verify:links` (PASS, 8,163 links).
 
+### ✅ T-100 — Fix Bengali Article Slug Generator (`post-xxxxxx` → Banglish ASCII) & Prepare SEO Execution Plan (DONE 2026-12-12)
+- **Status:** `done`
+- **Root cause:** `cms/src/collections/Articles.ts` stripped all non-ASCII characters when `titleEn` was blank, generating opaque `post-xxxxxx` slugs for every Bengali article.
+- **Fix:** Added `cms/src/lib/bangla-slug.ts` (`transliterateToSlug`) and wired it into `Articles.ts` `beforeValidate` hook so new Bengali articles receive keyword-rich ASCII slugs without breaking existing published URLs.
+- **GSC Diagnosis + SEO Plan:** Delivered full GSC root-cause analysis and tailored SEO execution prompt for the next agent.
+
 ### ✅ T-99 — Article Detail Page (`[category]/[id]/[slug].astro`) Audit & Fixes (DONE 2026-12-12)
 - **Status:** `done`
 - **Scope:**
@@ -6005,3 +6023,9 @@ action needed.
   7. `[slug].astro`: Omitted oversized `792×445px` `ArticlePlaceholder` on imageless articles so prose is above the fold; added vertical dividers in byline; `rounded-sm` + `min-h-12` tag chips.
   8. `ArticleCard.astro`: Added `aria-label={article.title}` on card `<a>` so screen readers announce the headline.
 - **Verification:** `biome check .` (0 errors), `tsc --noEmit` (0 errors), `verify:dark-tokens` (9/9), `astro build` (141 pages), `verify:touch-targets` (PASS), `verify:build-output` (PASS), and `verify:links` (PASS, 8,163 links).
+
+### ✅ T-100 — Fix Bengali Article Slug Generator (`post-xxxxxx` → Banglish ASCII) & Prepare SEO Execution Plan (DONE 2026-12-12)
+- **Status:** `done`
+- **Root cause:** `cms/src/collections/Articles.ts` stripped all non-ASCII characters when `titleEn` was blank, generating opaque `post-xxxxxx` slugs for every Bengali article.
+- **Fix:** Added `cms/src/lib/bangla-slug.ts` (`transliterateToSlug`) and wired it into `Articles.ts` `beforeValidate` hook so new Bengali articles receive keyword-rich ASCII slugs without breaking existing published URLs.
+- **GSC Diagnosis + SEO Plan:** Delivered full GSC root-cause analysis and tailored SEO execution prompt for the next agent.
