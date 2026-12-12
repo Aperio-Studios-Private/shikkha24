@@ -66,7 +66,7 @@ const jsonLd = circulars.length > 0 ? {
       <p class="mt-2 text-base text-ink-muted dark:text-dark-ink-muted">শিক্ষা, বিসিএস ও সরকারি চাকরির বিজ্ঞপ্তি, শেষ তারিখ অনুযায়ী সাজানো।</p>
     </header>
     {circulars.length === 0 ? (
-      <p class="rounded-md border border-rule bg-surface-raised p-6 text-center text-ink-muted dark:border-dark-rule dark:bg-dark-raised dark:text-dark-ink-muted">এখনো কোনো বিজ্ঞপ্তি যোগ করা হয়নি।</p>
+      <p class="rounded-sm border border-rule bg-surface-raised p-6 text-center text-ink-muted dark:border-dark-rule dark:bg-dark-raised dark:text-dark-ink-muted">এখনো কোনো বিজ্ঞপ্তি যোগ করা হয়নি।</p>
     ) : (
       <ul class="flex flex-col gap-3">
         {circulars.map((c) => {
@@ -74,7 +74,7 @@ const jsonLd = circulars.length > 0 ? {
           const urgency = urgencyLabel(days)
           const typeLabel = c.type ? TYPE_LABELS[c.type] ?? c.type : null
           return (
-            <li class="rounded-lg border border-rule bg-surface p-4 dark:border-dark-rule dark:bg-dark-surface">
+            <li class="rounded-sm border border-rule bg-surface p-4 dark:border-dark-rule dark:bg-dark-surface">
               <div class="flex flex-wrap items-center gap-2">
                 {typeLabel && <span class="rounded bg-brand-red/10 px-2 py-0.5 text-xs font-semibold text-brand-red-on-tint dark:text-brand-red-on-tint-dark dark:bg-brand-red/20">{typeLabel}</span>}
                 {urgency && <span class:list={['text-xs font-semibold', urgency.urgent ? 'text-brand-red' : 'text-ink-subtle dark:text-dark-ink-muted']}>{urgency.text}</span>}

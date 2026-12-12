@@ -232,7 +232,7 @@ const isActivePath = (href: string) =>
     <button
       type="button"
       id="mobile-menu-toggle"
-      class="inline-flex h-12 w-12 items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-surface-raised hover:text-ink lg:hidden dark:text-dark-ink-muted dark:hover:bg-dark-raised dark:hover:text-dark-ink"
+      class="inline-flex h-12 w-12 items-center justify-center rounded-sm text-ink-muted transition-colors hover:bg-surface-raised hover:text-ink lg:hidden dark:text-dark-ink-muted dark:hover:bg-dark-raised dark:hover:text-dark-ink"
       aria-expanded="false"
       aria-controls="mobile-menu"
       aria-label="মেনু খুলুন"
@@ -285,7 +285,7 @@ const isActivePath = (href: string) =>
         <button
           type="button"
           id="mobile-menu-close"
-          class="inline-flex h-12 w-12 items-center justify-center rounded-md text-ink-muted dark:text-dark-ink-muted"
+          class="inline-flex h-12 w-12 items-center justify-center rounded-sm text-ink-muted dark:text-dark-ink-muted"
           aria-label="মেনু বন্ধ করুন"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -302,7 +302,7 @@ const isActivePath = (href: string) =>
             works without JS. */}
         <a
           href="/search"
-          class="inline-flex min-h-12 items-center gap-2 rounded-md border border-rule px-3 text-sm font-medium text-ink hover:border-brand-red hover:text-brand-red dark:border-dark-rule dark:text-dark-ink"
+          class="inline-flex min-h-12 items-center gap-2 rounded-sm border border-rule px-3 text-sm font-medium text-ink hover:border-brand-red hover:text-brand-red dark:border-dark-rule dark:text-dark-ink"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="11" cy="11" r="8"></circle>
@@ -318,7 +318,7 @@ const isActivePath = (href: string) =>
             href="/"
             aria-current={isActivePath('/') ? 'page' : undefined}
             class:list={[
-              'flex min-h-12 items-center rounded-md px-2 text-base font-medium',
+              'flex min-h-12 items-center rounded-sm px-2 text-base font-medium',
               isActivePath('/') ? 'bg-brand-red/8 text-brand-red' : 'text-ink dark:text-dark-ink',
             ]}
           >
@@ -335,7 +335,7 @@ const isActivePath = (href: string) =>
                   href={href}
                   aria-current={active ? 'page' : undefined}
                   class:list={[
-                    'flex min-h-12 items-center rounded-md px-2 text-base font-medium',
+                    'flex min-h-12 items-center rounded-sm px-2 text-base font-medium',
                     active ? 'bg-brand-red/8 text-brand-red' : 'text-ink dark:text-dark-ink',
                   ]}
                 >

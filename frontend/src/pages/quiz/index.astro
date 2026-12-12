@@ -70,7 +70,7 @@ const formatDate = (value: string): string => {
 
     {
       today ? (
-        <section class="mt-6 rounded-lg border border-rule p-5 dark:border-dark-rule">
+        <section class="mt-6 rounded-sm border border-rule p-5 dark:border-dark-rule">
           <p class="text-xs font-semibold uppercase tracking-wide text-brand-red">আজকের কুইজ</p>
           <h2 class="mt-1 font-headline text-xl font-bold text-ink dark:text-dark-ink">
             <a href={`/quiz/${today.id}`} class="hover:text-brand-red no-underline">
@@ -82,7 +82,7 @@ const formatDate = (value: string): string => {
           </p>
           <a
             href={`/quiz/${today.id}`}
-            class="mt-4 inline-flex min-h-12 items-center rounded-md bg-brand-red px-4 text-sm font-semibold text-white no-underline hover:opacity-90"
+            class="mt-4 inline-flex min-h-12 items-center rounded-sm bg-brand-red px-4 text-sm font-semibold text-white no-underline hover:opacity-90"
           >
             কুইজ শুরু করুন
           </a>

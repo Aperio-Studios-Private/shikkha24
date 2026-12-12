@@ -91,7 +91,7 @@ const gradingData = questions.map((question) => ({
           {(question.options ?? []).map((option) => (
             <button
               type="button"
-              class="quiz-option min-h-12 rounded-md border border-rule px-3 py-2 text-left text-sm text-ink transition-colors hover:border-brand-red dark:border-dark-rule dark:text-dark-ink"
+              class="quiz-option min-h-12 rounded-sm border border-rule px-3 py-2 text-left text-sm text-ink transition-colors hover:border-brand-red dark:border-dark-rule dark:text-dark-ink"
               data-quiz-option
               data-answer={option.label}
             >
@@ -110,7 +110,7 @@ const gradingData = questions.map((question) => ({
 
         <button
           type="button"
-          class="mt-3 min-h-12 rounded-md bg-brand-red px-4 text-sm font-semibold text-white disabled:opacity-60"
+          class="mt-3 min-h-12 rounded-sm bg-brand-red px-4 text-sm font-semibold text-white disabled:opacity-60"
           data-quiz-next
           hidden
         >
@@ -120,7 +120,7 @@ const gradingData = questions.map((question) => ({
     ))
   }
 
-  <div class="rounded-lg border border-rule p-4 dark:border-dark-rule" data-quiz-result hidden>
+  <div class="rounded-sm border border-rule p-4 dark:border-dark-rule" data-quiz-result hidden>
     <h2 class="font-headline text-lg font-bold text-ink dark:text-dark-ink">আপনার ফলাফল</h2>
     <p class="mt-2 text-sm text-ink dark:text-dark-ink" data-quiz-score />
     <div class="mt-3 h-3 w-full overflow-hidden rounded-full bg-rule dark:bg-dark-rule">
@@ -128,7 +128,7 @@ const gradingData = questions.map((question) => ({
     </div>
     <button
       type="button"
-      class="mt-4 min-h-12 rounded-md border border-rule px-4 text-sm font-semibold text-ink dark:border-dark-rule dark:text-dark-ink"
+      class="mt-4 min-h-12 rounded-sm border border-rule px-4 text-sm font-semibold text-ink dark:border-dark-rule dark:text-dark-ink"
       data-quiz-restart
     >
       আবার শুরু করুন

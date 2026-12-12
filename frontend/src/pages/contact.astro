@@ -62,7 +62,7 @@ const hasContact = Boolean(contact.email || contact.newsEmail || contact.editorE
       hasContact && (
         <dl class="mt-6 grid gap-4 sm:grid-cols-2">
           {emails.map((entry) => (
-            <div class="rounded-lg border border-rule bg-surface p-4 dark:border-dark-rule dark:bg-dark-surface">
+            <div class="rounded-sm border border-rule bg-surface p-4 dark:border-dark-rule dark:bg-dark-surface">
               <dt class="text-sm font-medium text-ink-muted dark:text-dark-ink-muted">{entry.label}</dt>
               <dd class="mt-1 text-base">
                 <a href={`mailto:${entry.key}`} class="text-brand-red hover:underline">
@@ -74,7 +74,7 @@ const hasContact = Boolean(contact.email || contact.newsEmail || contact.editorE
           ))}
 
           {contact.phone && (
-            <div class="rounded-lg border border-rule bg-surface p-4 dark:border-dark-rule dark:bg-dark-surface">
+            <div class="rounded-sm border border-rule bg-surface p-4 dark:border-dark-rule dark:bg-dark-surface">
               <dt class="text-sm font-medium text-ink-muted dark:text-dark-ink-muted">ফোন নম্বর</dt>
               <dd class="mt-1 text-base">
                 <a
@@ -88,7 +88,7 @@ const hasContact = Boolean(contact.email || contact.newsEmail || contact.editorE
           )}
 
           {contact.address && (
-            <div class="rounded-lg border border-rule bg-surface p-4 sm:col-span-2 dark:border-dark-rule dark:bg-dark-surface">
+            <div class="rounded-sm border border-rule bg-surface p-4 sm:col-span-2 dark:border-dark-rule dark:bg-dark-surface">
               <dt class="text-sm font-medium text-ink-muted dark:text-dark-ink-muted">ঠিকানা</dt>
               <dd class="mt-1 whitespace-pre-line text-base text-ink dark:text-dark-ink">
                 {contact.address}

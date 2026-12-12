@@ -71,7 +71,7 @@ const available = providers.length > 0
     <p
       data-login-notice
       hidden
-      class="mt-4 max-w-2xl rounded-md border border-rule bg-surface-raised px-4 py-3 text-base text-ink dark:border-dark-rule dark:bg-dark-raised dark:text-dark-ink"
+      class="mt-4 max-w-2xl rounded-sm border border-rule bg-surface-raised px-4 py-3 text-base text-ink dark:border-dark-rule dark:bg-dark-raised dark:text-dark-ink"
     ></p>
 
     <p class="mt-3 max-w-2xl text-base leading-relaxed text-ink-muted dark:text-dark-ink-muted">
@@ -90,7 +90,7 @@ const available = providers.length > 0
       available ? (
         <SocialLoginButtons providers={providers} next="/bookmarks" siteName={settings.siteName} />
       ) : (
-        <div class="mt-6 max-w-2xl rounded-md border border-rule px-4 py-4 dark:border-dark-rule">
+        <div class="mt-6 max-w-2xl rounded-sm border border-rule px-4 py-4 dark:border-dark-rule">
           <p class="text-base font-semibold text-ink dark:text-dark-ink">
             সাইন ইন এখনো চালু হয়নি।
           </p>

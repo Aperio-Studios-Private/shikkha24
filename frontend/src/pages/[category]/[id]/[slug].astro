@@ -449,7 +449,7 @@ const imageGalleryLd =
              renders the brand placeholder (white panel, centred logo) rather
              than text alone. The box is unchanged, so CLS is identical to the
              photo case and a cover added later does not shift the layout. */
-          <div class="mt-5 aspect-16/9 w-full overflow-hidden rounded-lg bg-surface-raised dark:bg-dark-raised">
+          <div class="mt-5 aspect-16/9 w-full overflow-hidden rounded-sm bg-surface-raised dark:bg-dark-raised">
             {photo ? (
               /* The hero is the LCP element: eager + high priority, and
                  FramedImage so an off-ratio cover fills its own gaps rather

@@ -49,7 +49,7 @@ const renderable = Boolean(cmsOrigin) && options.length >= 2
 {
   renderable && (
     <section
-      class="poll-widget rounded-lg border border-rule bg-surface-raised p-4 dark:border-dark-rule dark:bg-dark-raised"
+      class="poll-widget rounded-sm border border-rule bg-surface-raised p-4 dark:border-dark-rule dark:bg-dark-raised"
       data-poll-widget
       data-poll-id={String(poll.id)}
       data-origin={cmsOrigin ?? ''}
@@ -73,7 +73,7 @@ const renderable = Boolean(cmsOrigin) && options.length >= 2
         <div class="flex flex-col gap-2">
           {options.map((option, index) => (
             <label
-              class="poll-option flex min-h-12 cursor-pointer items-center gap-3 rounded-md border border-rule px-3 py-2 transition-colors hover:border-brand-red dark:border-dark-rule"
+              class="poll-option flex min-h-12 cursor-pointer items-center gap-3 rounded-sm border border-rule px-3 py-2 transition-colors hover:border-brand-red dark:border-dark-rule"
               data-poll-option
             >
               <input
@@ -132,7 +132,7 @@ const renderable = Boolean(cmsOrigin) && options.length >= 2
             <button
               type="button"
               data-poll-submit
-              class="min-h-12 rounded-md bg-brand-red px-4 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+              class="min-h-12 rounded-sm bg-brand-red px-4 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
             >
               ভোট দিন
             </button>

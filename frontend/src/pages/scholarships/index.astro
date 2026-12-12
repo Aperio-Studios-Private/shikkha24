@@ -95,7 +95,7 @@ const jsonLd = scholarships.length > 0 ? {
 
     {
       scholarships.length === 0 ? (
-        <p class="rounded-md border border-rule bg-surface-raised p-6 text-center text-ink-muted dark:border-dark-rule dark:bg-dark-raised dark:text-dark-ink-muted">
+        <p class="rounded-sm border border-rule bg-surface-raised p-6 text-center text-ink-muted dark:border-dark-rule dark:bg-dark-raised dark:text-dark-ink-muted">
           এখনো কোনো বৃত্তি যোগ করা হয়নি।
         </p>
       ) : (
@@ -106,7 +106,7 @@ const jsonLd = scholarships.length > 0 ? {
             const funding = s.fundingType ? FUNDING_LABELS[s.fundingType] ?? s.fundingType : null
             const levels = levelNames(s)
             return (
-              <li class="rounded-lg border border-rule bg-surface p-4 dark:border-dark-rule dark:bg-dark-surface">
+              <li class="rounded-sm border border-rule bg-surface p-4 dark:border-dark-rule dark:bg-dark-surface">
                 <div class="flex flex-wrap items-center gap-2">
                   {funding && (
                     <span class="rounded bg-brand-red/10 px-2 py-0.5 text-xs font-semibold text-brand-red-on-tint dark:text-brand-red-on-tint-dark dark:bg-brand-red/20">

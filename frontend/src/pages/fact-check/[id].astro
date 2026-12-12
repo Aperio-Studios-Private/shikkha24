@@ -109,7 +109,7 @@ const related =
 
     {
       !factCheck ? (
-        <div class="rounded-lg border border-rule bg-surface-raised p-8 text-center dark:border-dark-rule dark:bg-dark-raised">
+        <div class="rounded-sm border border-rule bg-surface-raised p-8 text-center dark:border-dark-rule dark:bg-dark-raised">
           <h1 class="font-headline text-xl font-bold text-ink dark:text-dark-ink">
             যাচাইটি পাওয়া যায়নি
           </h1>
@@ -118,7 +118,7 @@ const related =
           </p>
           <a
             href="/fact-check"
-            class="mt-4 inline-block rounded-md bg-brand-red px-4 py-2 text-sm font-semibold text-white"
+            class="mt-4 inline-block rounded-sm bg-brand-red px-4 py-2 text-sm font-semibold text-white"
           >
             সব যাচাই দেখুন
           </a>
@@ -160,7 +160,7 @@ const related =
                         height={entry.image!.height}
                         loading="lazy"
                         decoding="async"
-                        class="w-full rounded-lg border border-rule dark:border-dark-rule"
+                        class="w-full rounded-sm border border-rule dark:border-dark-rule"
                         style={`aspect-ratio: ${entry.image!.width} / ${entry.image!.height}`}
                       />
                       <figcaption class="mt-2 text-xs text-ink-muted dark:text-dark-ink-muted">
@@ -182,7 +182,7 @@ const related =
 
           {
             sources.length > 0 && (
-              <section class="mt-8 rounded-lg border border-rule p-4 dark:border-dark-rule">
+              <section class="mt-8 rounded-sm border border-rule p-4 dark:border-dark-rule">
                 <h2 class="text-sm font-semibold text-ink dark:text-dark-ink">সূত্র</h2>
                 <ul class="mt-2 space-y-1.5">
                   {sources.map((source) => (

@@ -107,7 +107,7 @@ const cards = reporters.map((r) => {
 
     {
       cards.length === 0 ? (
-        <p class="rounded-lg border border-rule bg-surface-raised p-6 text-center text-sm text-ink-muted dark:border-dark-rule dark:bg-dark-raised dark:text-dark-ink-muted">
+        <p class="rounded-sm border border-rule bg-surface-raised p-6 text-center text-sm text-ink-muted dark:border-dark-rule dark:bg-dark-raised dark:text-dark-ink-muted">
           এখনো কোনো প্রতিবেদকের তথ্য তালিকাভুক্ত করা হয়নি।
         </p>
       ) : (
@@ -116,7 +116,7 @@ const cards = reporters.map((r) => {
             <li>
               <a
                 href={`/reporters/${r.slug ?? ''}`}
-                class="group flex h-full gap-4 rounded-lg border border-rule bg-surface p-4 transition-colors hover:border-brand-red dark:border-dark-rule dark:bg-dark-surface dark:hover:border-brand-red"
+                class="group flex h-full gap-4 rounded-sm border border-rule bg-surface p-4 transition-colors hover:border-brand-red dark:border-dark-rule dark:bg-dark-surface dark:hover:border-brand-red"
               >
                 {r.photo ? (
                   <img

@@ -63,7 +63,7 @@ const cardUrl = cardPath && cmsOrigin ? `${cmsOrigin}${cardPath}` : null
 {/* Deepened brand shades: white on WhatsApp #25d366 measured 1.98:1 and on
     Facebook #1877f2 4.23:1, both failing WCAG AA (4.5:1). #075e54 is WhatsApp's
     own official dark teal (7.67:1) and #166fe5 is 4.73:1 — recognisable and AA. */}
-    class="inline-flex h-12 items-center gap-1.5 rounded-md bg-[#075e54] px-3 text-sm font-medium text-white"
+    class="inline-flex h-12 items-center gap-1.5 rounded-sm bg-[#075e54] px-3 text-sm font-medium text-white"
     aria-label="হোয়াটসঅ্যাপে শেয়ার করুন"
   >
     <ShareIcon name="whatsapp" />
@@ -74,7 +74,7 @@ const cardUrl = cardPath && cmsOrigin ? `${cmsOrigin}${cardPath}` : null
     href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
     target="_blank"
     rel="noopener noreferrer"
-    class="inline-flex h-12 items-center gap-1.5 rounded-md bg-[#166fe5] px-3 text-sm font-medium text-white"
+    class="inline-flex h-12 items-center gap-1.5 rounded-sm bg-[#166fe5] px-3 text-sm font-medium text-white"
     aria-label="ফেসবুকে শেয়ার করুন"
   >
     <ShareIcon name="facebook" />
@@ -85,7 +85,7 @@ const cardUrl = cardPath && cmsOrigin ? `${cmsOrigin}${cardPath}` : null
     href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`}
     target="_blank"
     rel="noopener noreferrer"
-    class="inline-flex h-12 items-center gap-1.5 rounded-md bg-ink px-3 text-sm font-medium text-white"
+    class="inline-flex h-12 items-center gap-1.5 rounded-sm bg-ink px-3 text-sm font-medium text-white"
     aria-label="এক্স-এ শেয়ার করুন"
   >
     <ShareIcon name="x" />
@@ -95,7 +95,7 @@ const cardUrl = cardPath && cmsOrigin ? `${cmsOrigin}${cardPath}` : null
   <button
     type="button"
     id="copy-article-link"
-    class="inline-flex h-12 items-center gap-1.5 rounded-md border border-rule px-3 text-sm font-medium text-ink transition-colors hover:border-brand-red hover:text-brand-red dark:border-dark-rule dark:text-dark-ink dark:hover:border-brand-red dark:hover:text-brand-red"
+    class="inline-flex h-12 items-center gap-1.5 rounded-sm border border-rule px-3 text-sm font-medium text-ink transition-colors hover:border-brand-red hover:text-brand-red dark:border-dark-rule dark:text-dark-ink dark:hover:border-brand-red dark:hover:text-brand-red"
     aria-label="লিংক কপি করুন"
   >
     {/*
@@ -111,7 +111,7 @@ const cardUrl = cardPath && cmsOrigin ? `${cmsOrigin}${cardPath}` : null
   <button
     type="button"
     onclick="window.print()"
-    class="inline-flex h-12 items-center gap-1.5 rounded-md border border-rule px-3 text-sm font-medium text-ink transition-colors hover:border-brand-red hover:text-brand-red dark:border-dark-rule dark:text-dark-ink dark:hover:border-brand-red dark:hover:text-brand-red"
+    class="inline-flex h-12 items-center gap-1.5 rounded-sm border border-rule px-3 text-sm font-medium text-ink transition-colors hover:border-brand-red hover:text-brand-red dark:border-dark-rule dark:text-dark-ink dark:hover:border-brand-red dark:hover:text-brand-red"
     aria-label="প্রিন্ট করুন"
   >
     <ShareIcon name="printer" />
@@ -124,7 +124,7 @@ const cardUrl = cardPath && cmsOrigin ? `${cmsOrigin}${cardPath}` : null
         href={cardUrl}
         target="_blank"
         rel="noopener"
-        class="inline-flex h-12 items-center gap-1.5 rounded-md border border-rule px-3 text-sm font-medium text-ink transition-colors hover:border-brand-red hover:text-brand-red dark:border-dark-rule dark:text-dark-ink dark:hover:border-brand-red dark:hover:text-brand-red"
+        class="inline-flex h-12 items-center gap-1.5 rounded-sm border border-rule px-3 text-sm font-medium text-ink transition-colors hover:border-brand-red hover:text-brand-red dark:border-dark-rule dark:text-dark-ink dark:hover:border-brand-red dark:hover:text-brand-red"
         aria-label="ফটোকার্ড দেখুন"
         title="ফটোকার্ড দেখুন"
       >

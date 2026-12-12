@@ -95,7 +95,7 @@ const renderable = Boolean(cmsOrigin) && isEnabled('citizen')
               type="text"
               required
               maxlength="200"
-              class="mt-1 min-h-12 w-full rounded-md border border-rule bg-white px-3 text-base text-ink dark:border-dark-rule dark:bg-dark-base dark:text-dark-ink"
+              class="mt-1 min-h-12 w-full rounded-sm border border-rule bg-white px-3 text-base text-ink dark:border-dark-rule dark:bg-dark-base dark:text-dark-ink"
             />
           </div>
 
@@ -109,7 +109,7 @@ const renderable = Boolean(cmsOrigin) && isEnabled('citizen')
               required
               rows="7"
               maxlength="5000"
-              class="mt-1 w-full rounded-md border border-rule bg-white px-3 py-2 text-base leading-relaxed text-ink dark:border-dark-rule dark:bg-dark-base dark:text-dark-ink"
+              class="mt-1 w-full rounded-sm border border-rule bg-white px-3 py-2 text-base leading-relaxed text-ink dark:border-dark-rule dark:bg-dark-base dark:text-dark-ink"
             ></textarea>
             <p class="mt-1 text-xs text-ink-subtle dark:text-dark-ink-muted">
               কোথায়, কখন, কে: এই তথ্যগুলো থাকলে যাচাই করা সহজ হয়।
@@ -128,7 +128,7 @@ const renderable = Boolean(cmsOrigin) && isEnabled('citizen')
                 required
                 maxlength="120"
                 autocomplete="name"
-                class="mt-1 min-h-12 w-full rounded-md border border-rule bg-white px-3 text-base text-ink dark:border-dark-rule dark:bg-dark-base dark:text-dark-ink"
+                class="mt-1 min-h-12 w-full rounded-sm border border-rule bg-white px-3 text-base text-ink dark:border-dark-rule dark:bg-dark-base dark:text-dark-ink"
               />
             </div>
 
@@ -143,7 +143,7 @@ const renderable = Boolean(cmsOrigin) && isEnabled('citizen')
                 required
                 autocomplete="email"
                 inputmode="email"
-                class="mt-1 min-h-12 w-full rounded-md border border-rule bg-white px-3 text-base text-ink dark:border-dark-rule dark:bg-dark-base dark:text-dark-ink"
+                class="mt-1 min-h-12 w-full rounded-sm border border-rule bg-white px-3 text-base text-ink dark:border-dark-rule dark:bg-dark-base dark:text-dark-ink"
               />
             </div>
 
@@ -158,7 +158,7 @@ const renderable = Boolean(cmsOrigin) && isEnabled('citizen')
                 maxlength="40"
                 autocomplete="tel"
                 inputmode="tel"
-                class="mt-1 min-h-12 w-full rounded-md border border-rule bg-white px-3 text-base text-ink dark:border-dark-rule dark:bg-dark-base dark:text-dark-ink"
+                class="mt-1 min-h-12 w-full rounded-sm border border-rule bg-white px-3 text-base text-ink dark:border-dark-rule dark:bg-dark-base dark:text-dark-ink"
               />
             </div>
 
@@ -174,7 +174,7 @@ const renderable = Boolean(cmsOrigin) && isEnabled('citizen')
                   <select
                     id="citizen-district"
                     name="district"
-                    class="mt-1 min-h-12 w-full rounded-md border border-rule bg-white px-3 text-base text-ink dark:border-dark-rule dark:bg-dark-base dark:text-dark-ink"
+                    class="mt-1 min-h-12 w-full rounded-sm border border-rule bg-white px-3 text-base text-ink dark:border-dark-rule dark:bg-dark-base dark:text-dark-ink"
                   >
                     <option value="">নির্বাচন করুন</option>
                     {districts.map((district) => (
@@ -201,7 +201,7 @@ const renderable = Boolean(cmsOrigin) && isEnabled('citizen')
             <button
               type="submit"
               data-citizen-submit
-              class="min-h-12 rounded-md bg-brand-red px-5 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+              class="min-h-12 rounded-sm bg-brand-red px-5 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
             >
               পাঠান
             </button>

@@ -115,7 +115,7 @@ const status = reporter?.verificationStatus ?? null
 
       {
         !reporter ? (
-          <div class="rounded-lg border border-rule bg-surface-raised p-6 dark:border-dark-rule dark:bg-dark-raised">
+          <div class="rounded-sm border border-rule bg-surface-raised p-6 dark:border-dark-rule dark:bg-dark-raised">
             <div class="flex items-center gap-3">
               <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-100 text-xl text-brand-red dark:bg-red-900/30">
                 ✕
@@ -129,7 +129,7 @@ const status = reporter?.verificationStatus ?? null
             </div>
           </div>
         ) : (
-          <div class="overflow-hidden rounded-lg border border-rule bg-surface-raised dark:border-dark-rule dark:bg-dark-raised">
+          <div class="overflow-hidden rounded-sm border border-rule bg-surface-raised dark:border-dark-rule dark:bg-dark-raised">
             <div class="border-b border-rule p-6 dark:border-dark-rule">
               <div class="flex items-center gap-5">
                 {photo ? (
@@ -203,7 +203,7 @@ const status = reporter?.verificationStatus ?? null
 
       {
         reporter && status !== 'verified' ? (
-          <p class="mt-4 rounded-md bg-amber-50 p-4 text-sm text-amber-900 dark:bg-amber-900/20 dark:text-amber-100">
+          <p class="mt-4 rounded-sm bg-amber-50 p-4 text-sm text-amber-900 dark:bg-amber-900/20 dark:text-amber-100">
             ⚠️ এই পরিচয়পত্রটি বর্তমানে সক্রিয় যাচাইকৃত নয়। কার্ডের তথ্য ব্যবহার করার আগে {settings.siteName}
             সম্পাদকালয়ের সাথে যোগাযোগ করুন।
           </p>

@@ -134,7 +134,7 @@ const imageSizes = sizes ?? (isStacked ? '(min-width: 1024px) 800px, 100vw' : '9
 
 <article
   class:list={[
-    'group h-full rounded-lg border border-rule bg-surface transition-all duration-200 hover:border-ink/20 hover:shadow-sm dark:border-dark-rule dark:bg-dark-surface dark:hover:border-dark-ink/20',
+    'group h-full rounded-sm border border-rule bg-surface transition-all duration-200 hover:border-ink/20 hover:shadow-sm dark:border-dark-rule dark:bg-dark-surface dark:hover:border-dark-ink/20',
     // A stacked card's image sits flush against the rounded border, so the
     // card has to clip it. Row cards inset their thumbnail and do not.
     isStacked && 'overflow-hidden',
@@ -162,7 +162,7 @@ const imageSizes = sizes ?? (isStacked ? '(min-width: 1024px) 800px, 100vw' : '9
           // stays ≥48px touch.
           isStacked
             ? 'aspect-16/9 w-full'
-            : 'aspect-square h-20 w-20 sm:h-24 sm:w-24 rounded-md',
+            : 'aspect-square h-20 w-20 sm:h-24 sm:w-24 rounded-sm',
         ]}
       >
         {photo ? (

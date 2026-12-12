@@ -116,7 +116,7 @@ const chipClass =
     </header>
 
     {institutions.length === 0 ? (
-      <p class="rounded-md border border-rule bg-surface-raised p-6 text-center text-ink-muted dark:border-dark-rule dark:bg-dark-raised dark:text-dark-ink-muted">
+      <p class="rounded-sm border border-rule bg-surface-raised p-6 text-center text-ink-muted dark:border-dark-rule dark:bg-dark-raised dark:text-dark-ink-muted">
         এখনো কোনো প্রতিষ্ঠান যোগ করা হয়নি।
       </p>
     ) : (
@@ -158,7 +158,7 @@ const chipClass =
                 data-discipline={i.discipline ?? ''}
                 class="[content-visibility:auto] [contain-intrinsic-size:auto_120px]"
               >
-                <a href={`/institutions/${i.slug}`} class="block rounded-lg border border-rule bg-surface p-4 transition hover:border-brand-red/40 dark:border-dark-rule dark:bg-dark-surface dark:hover:border-brand-red/60">
+                <a href={`/institutions/${i.slug}`} class="block rounded-sm border border-rule bg-surface p-4 transition hover:border-brand-red/40 dark:border-dark-rule dark:bg-dark-surface dark:hover:border-brand-red/60">
                   <div class="flex flex-wrap items-center gap-2">
                     {typeLabel && <span class="rounded bg-brand-red/10 px-2 py-0.5 text-xs font-semibold text-brand-red-on-tint dark:text-brand-red-on-tint-dark dark:bg-brand-red/20">{typeLabel}</span>}
                     {discipline && <span class="rounded bg-surface-raised px-2 py-0.5 text-xs font-semibold text-ink-muted dark:bg-dark-raised dark:text-dark-ink-muted">{discipline}</span>}

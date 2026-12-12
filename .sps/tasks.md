@@ -5945,3 +5945,8 @@ action needed.
   4. `ThemeToggle.astro` + `global.css`: Sharp `rounded-sm` and `overflow-x: clip` on `html, body`.
   5. `DeadlineStrip.astro`: Fixed invalid SVG `<path d="M14 4 4 14M20 10 20">` → `M14 4 4 14M20 10l-10 10` (0 console errors).
 - **Verification:** `biome check .`, `tsc --noEmit`, `verify:prayer-times` (PASS), `astro build` (141 pages), `verify:touch-targets` (PASS), and live browser check at `1280×800`, `768×1024`, `390×844` (0 console errors, 0 overflow, 48px utility ribbon).
+
+### ✅ T-95 — Editorial Sharp/Crisp Corner System (`rounded-sm`) Across Storefront (DONE 2026-12-12)
+- **Status:** `done`
+- **Owner decision:** Replaced chunky `rounded-lg` / `rounded-md` / `rounded-xl` / pill `rounded-full` bubbles with crisp `rounded-sm` (`2px`) editorial corners across 56 storefront components, layouts, and pages (preserving `rounded-full` only on true circular avatars, status dots, and progress bars).
+- **Verification:** `biome check .` (0 errors), `tsc --noEmit` (0 errors), `verify:dark-tokens` (9/9), `astro build` (141 pages), `verify:touch-targets` (PASS), `verify:build-output` (PASS), and `verify:links` (PASS).

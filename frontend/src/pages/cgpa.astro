@@ -71,10 +71,10 @@ const scaleTables = CGPA_SCALES.map((scale) => ({
     <Breadcrumbs items={[{ label: 'সিজিপিএ ক্যালকুলেটর', href: '/cgpa' }]} />
 
     <nav class="mb-4 flex flex-wrap gap-2 text-sm" aria-label="ক্যালকুলেটর">
-      <a href="/gpa" class="rounded-md border border-rule px-3 py-1.5 text-ink-muted hover:border-brand-red hover:text-brand-red dark:border-dark-rule dark:text-dark-ink-muted">
+      <a href="/gpa" class="rounded-sm border border-rule px-3 py-1.5 text-ink-muted hover:border-brand-red hover:text-brand-red dark:border-dark-rule dark:text-dark-ink-muted">
         জিপিএ: এসএসসি ও এইচএসসি
       </a>
-      <span class="rounded-md border border-brand-red px-3 py-1.5 font-medium text-brand-red" aria-current="page">
+      <span class="rounded-sm border border-brand-red px-3 py-1.5 font-medium text-brand-red" aria-current="page">
         সিজিপিএ: বিশ্ববিদ্যালয়
       </span>
     </nav>
@@ -87,13 +87,13 @@ const scaleTables = CGPA_SCALES.map((scale) => ({
     </header>
 
     <noscript>
-      <p class="rounded-md border border-rule bg-surface-raised p-4 text-center text-ink-muted dark:border-dark-rule dark:bg-dark-raised dark:text-dark-ink-muted">
+      <p class="rounded-sm border border-rule bg-surface-raised p-4 text-center text-ink-muted dark:border-dark-rule dark:bg-dark-raised dark:text-dark-ink-muted">
         ক্যালকুলেটরটি ব্যবহারের জন্য ব্রাউজারে জাভাস্ক্রিপ্ট চালু থাকা প্রয়োজন।
       </p>
     </noscript>
 
     <div id="cgpa-calc" class="hidden">
-      <fieldset class="mb-4 rounded-lg border border-rule bg-surface-raised p-4 dark:border-dark-rule dark:bg-dark-raised">
+      <fieldset class="mb-4 rounded-sm border border-rule bg-surface-raised p-4 dark:border-dark-rule dark:bg-dark-raised">
         <legend class="px-1 text-sm font-semibold text-ink dark:text-dark-ink">বিশ্ববিদ্যালয়ের গ্রেডিং স্কেল</legend>
         <div class="flex flex-col gap-2 sm:flex-row sm:gap-6">
           {scaleTables.map((scale, index) => (
@@ -112,7 +112,7 @@ const scaleTables = CGPA_SCALES.map((scale) => ({
         <p id="cgpa-scale-source" class="mt-2 text-xs text-ink-subtle dark:text-dark-ink-muted"></p>
       </fieldset>
 
-      <div class="mb-4 rounded-lg border border-rule bg-surface-raised p-4 text-sm leading-relaxed text-ink-muted dark:border-dark-rule dark:bg-dark-raised dark:text-dark-ink-muted">
+      <div class="mb-4 rounded-sm border border-rule bg-surface-raised p-4 text-sm leading-relaxed text-ink-muted dark:border-dark-rule dark:bg-dark-raised dark:text-dark-ink-muted">
         <p class="font-semibold text-ink dark:text-dark-ink">হিসাবের নিয়ম</p>
         <ul class="mt-2 list-disc space-y-1 pl-5">
           <li>
@@ -148,17 +148,17 @@ const scaleTables = CGPA_SCALES.map((scale) => ({
       </div>
 
       <button id="cgpa-add-row" type="button"
-        class="mt-3 rounded-md border border-rule px-3 py-1.5 text-sm text-ink hover:bg-surface-raised dark:border-dark-rule dark:text-dark-ink dark:hover:bg-dark-raised">
+        class="mt-3 rounded-sm border border-rule px-3 py-1.5 text-sm text-ink hover:bg-surface-raised dark:border-dark-rule dark:text-dark-ink dark:hover:bg-dark-raised">
         + আরও কোর্স
       </button>
 
-      <div class="mt-6 rounded-lg border-2 border-brand-red/20 bg-brand-red/5 p-4 dark:border-brand-red/30 dark:bg-brand-red/10">
+      <div class="mt-6 rounded-sm border-2 border-brand-red/20 bg-brand-red/5 p-4 dark:border-brand-red/30 dark:bg-brand-red/10">
         <p class="text-sm text-ink-muted dark:text-dark-ink-muted">আপনার সিজিপিএ</p>
         <p id="cgpa-result" class="font-headline text-3xl font-bold text-brand-red">—</p>
         <p id="cgpa-class" class="mt-1 text-sm text-ink dark:text-dark-ink"></p>
         <p id="cgpa-totals" class="mt-2 text-xs text-ink-muted dark:text-dark-ink-muted"></p>
         <div id="cgpa-terms" class="mt-3"></div>
-        <p id="cgpa-fail" class="mt-3 hidden rounded-md bg-brand-red/10 p-3 text-sm font-medium text-brand-red-on-tint dark:text-brand-red-on-tint-dark"></p>
+        <p id="cgpa-fail" class="mt-3 hidden rounded-sm bg-brand-red/10 p-3 text-sm font-medium text-brand-red-on-tint dark:text-brand-red-on-tint-dark"></p>
       </div>
 
       {scaleTables.map((scale) => (

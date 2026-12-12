@@ -49,10 +49,10 @@ const scale = GRADES.map((grade) => ({
     <Breadcrumbs items={[{ label: 'জিপিএ ক্যালকুলেটর', href: '/gpa' }]} />
 
     <nav class="mb-4 flex flex-wrap gap-2 text-sm" aria-label="ক্যালকুলেটর">
-      <span class="rounded-md border border-brand-red px-3 py-1.5 font-medium text-brand-red" aria-current="page">
+      <span class="rounded-sm border border-brand-red px-3 py-1.5 font-medium text-brand-red" aria-current="page">
         জিপিএ: এসএসসি ও এইচএসসি
       </span>
-      <a href="/cgpa" class="rounded-md border border-rule px-3 py-1.5 text-ink-muted hover:border-brand-red hover:text-brand-red dark:border-dark-rule dark:text-dark-ink-muted">
+      <a href="/cgpa" class="rounded-sm border border-rule px-3 py-1.5 text-ink-muted hover:border-brand-red hover:text-brand-red dark:border-dark-rule dark:text-dark-ink-muted">
         সিজিপিএ: বিশ্ববিদ্যালয়
       </a>
     </nav>
@@ -65,13 +65,13 @@ const scale = GRADES.map((grade) => ({
     </header>
 
     <noscript>
-      <p class="rounded-md border border-rule bg-surface-raised p-4 text-center text-ink-muted dark:border-dark-rule dark:bg-dark-raised dark:text-dark-ink-muted">
+      <p class="rounded-sm border border-rule bg-surface-raised p-4 text-center text-ink-muted dark:border-dark-rule dark:bg-dark-raised dark:text-dark-ink-muted">
         ক্যালকুলেটরটি ব্যবহারের জন্য ব্রাউজারে জাভাস্ক্রিপ্ট চালু থাকা প্রয়োজন।
       </p>
     </noscript>
 
     <div id="gpa-calc" class="hidden">
-      <div class="mb-4 rounded-lg border border-rule bg-surface-raised p-4 text-sm leading-relaxed text-ink-muted dark:border-dark-rule dark:bg-dark-raised dark:text-dark-ink-muted">
+      <div class="mb-4 rounded-sm border border-rule bg-surface-raised p-4 text-sm leading-relaxed text-ink-muted dark:border-dark-rule dark:bg-dark-raised dark:text-dark-ink-muted">
         <p class="font-semibold text-ink dark:text-dark-ink">হিসাবের নিয়ম</p>
         <ul class="mt-2 list-disc space-y-1 pl-5">
           <li>জিপিএ = <strong>আবশ্যিক বিষয়গুলোর মোট গ্রেড পয়েন্ট ÷ আবশ্যিক বিষয়ের সংখ্যা</strong>।</li>
@@ -104,16 +104,16 @@ const scale = GRADES.map((grade) => ({
       </div>
 
       <button id="gpa-add-row" type="button"
-        class="mt-3 rounded-md border border-rule px-3 py-1.5 text-sm text-ink hover:bg-surface-raised dark:border-dark-rule dark:text-dark-ink dark:hover:bg-dark-raised">
+        class="mt-3 rounded-sm border border-rule px-3 py-1.5 text-sm text-ink hover:bg-surface-raised dark:border-dark-rule dark:text-dark-ink dark:hover:bg-dark-raised">
         + আরও বিষয়
       </button>
 
-      <div class="mt-6 rounded-lg border-2 border-brand-red/20 bg-brand-red/5 p-4 dark:border-brand-red/30 dark:bg-brand-red/10">
+      <div class="mt-6 rounded-sm border-2 border-brand-red/20 bg-brand-red/5 p-4 dark:border-brand-red/30 dark:bg-brand-red/10">
         <p class="text-sm text-ink-muted dark:text-dark-ink-muted">আপনার জিপিএ</p>
         <p id="gpa-result" class="font-headline text-3xl font-bold text-brand-red">—</p>
         <p id="gpa-grade" class="mt-1 text-sm text-ink dark:text-dark-ink"></p>
         <p id="gpa-breakdown" class="mt-2 text-xs text-ink-muted dark:text-dark-ink-muted"></p>
-        <p id="gpa-fail" class="mt-3 hidden rounded-md bg-brand-red/10 p-3 text-sm font-medium text-brand-red-on-tint dark:text-brand-red-on-tint-dark"></p>
+        <p id="gpa-fail" class="mt-3 hidden rounded-sm bg-brand-red/10 p-3 text-sm font-medium text-brand-red-on-tint dark:text-brand-red-on-tint-dark"></p>
       </div>
 
       <details class="mt-4 text-sm">

@@ -88,7 +88,7 @@ const dated = factChecks.map((f) => ({
 
     {
       factChecks.length === 0 ? (
-        <p class="rounded-lg border border-rule bg-surface-raised p-6 text-center text-sm text-ink-muted dark:border-dark-rule dark:bg-dark-raised dark:text-dark-ink-muted">
+        <p class="rounded-sm border border-rule bg-surface-raised p-6 text-center text-sm text-ink-muted dark:border-dark-rule dark:bg-dark-raised dark:text-dark-ink-muted">
           এখনো কোনো যাচাই প্রকাশিত হয়নি। গুজব বা সন্দেহজনক দাবি পেলে আমাদের জানান।
         </p>
       ) : (
@@ -112,7 +112,7 @@ const dated = factChecks.map((f) => ({
               <li>
                 <a
                   href={`/fact-check/${fact.id}`}
-                  class="flex h-full flex-col rounded-lg border border-rule bg-surface p-4 transition-colors hover:border-brand-red dark:border-dark-rule dark:bg-dark-surface dark:hover:border-brand-red"
+                  class="flex h-full flex-col rounded-sm border border-rule bg-surface p-4 transition-colors hover:border-brand-red dark:border-dark-rule dark:bg-dark-surface dark:hover:border-brand-red"
                 >
                   <FactVerdictBadge verdict={fact.verdict} size="sm" />
 

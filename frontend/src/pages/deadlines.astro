@@ -141,7 +141,7 @@ function formatDate(date: string | null | undefined): string {
 
     {
       deadlines.length === 0 ? (
-        <p class="rounded-md border border-rule bg-surface-raised p-6 text-center text-ink-muted dark:border-dark-rule dark:bg-dark-raised dark:text-dark-ink-muted">
+        <p class="rounded-sm border border-rule bg-surface-raised p-6 text-center text-ink-muted dark:border-dark-rule dark:bg-dark-raised dark:text-dark-ink-muted">
           বর্তমানে কোনো সময়সীমা বা ডেডলাইন নেই।
         </p>
       ) : (
@@ -161,7 +161,7 @@ function formatDate(date: string | null | undefined): string {
               ))}
             </div>
             {levelOptions.size > 0 && (
-              <select data-level-filter class="min-h-12 rounded-md border border-rule bg-surface px-3 text-sm text-ink dark:border-dark-rule dark:bg-dark-surface dark:text-dark-ink" aria-label="শিক্ষার স্তর নির্বাচন করুন">
+              <select data-level-filter class="min-h-12 rounded-sm border border-rule bg-surface px-3 text-sm text-ink dark:border-dark-rule dark:bg-dark-surface dark:text-dark-ink" aria-label="শিক্ষার স্তর নির্বাচন করুন">
                 <option value="">সব স্তর</option>
                 {[...levelOptions.entries()].map(([slug, name]) => (
                   <option value={slug}>{name}</option>
@@ -169,7 +169,7 @@ function formatDate(date: string | null | undefined): string {
               </select>
             )}
             {districtOptions.size > 0 && (
-              <select data-district-filter class="min-h-12 rounded-md border border-rule bg-surface px-3 text-sm text-ink dark:border-dark-rule dark:bg-dark-surface dark:text-dark-ink" aria-label="জেলা নির্বাচন করুন">
+              <select data-district-filter class="min-h-12 rounded-sm border border-rule bg-surface px-3 text-sm text-ink dark:border-dark-rule dark:bg-dark-surface dark:text-dark-ink" aria-label="জেলা নির্বাচন করুন">
                 <option value="">সব জেলা</option>
                 {[...districtOptions.entries()].map(([slug, name]) => (
                   <option value={slug}>{name}</option>
@@ -192,7 +192,7 @@ function formatDate(date: string | null | undefined): string {
                   data-type={deadline.type ?? ''}
                   data-level={lSlug}
                   data-district={dSlug}
-                  class="rounded-lg border border-rule bg-surface p-4 dark:border-dark-rule dark:bg-dark-surface"
+                  class="rounded-sm border border-rule bg-surface p-4 dark:border-dark-rule dark:bg-dark-surface"
                 >
                   <div class="flex flex-wrap items-center gap-2">
                     {typeLabel && (
@@ -242,7 +242,7 @@ function formatDate(date: string | null | undefined): string {
           </ul>
 
           {/* No-results message — shown by the script when all items are hidden */}
-          <p id="no-results" class="mt-4 hidden rounded-md border border-rule bg-surface-raised p-6 text-center text-ink-muted dark:border-dark-rule dark:bg-dark-raised dark:text-dark-ink-muted">
+          <p id="no-results" class="mt-4 hidden rounded-sm border border-rule bg-surface-raised p-6 text-center text-ink-muted dark:border-dark-rule dark:bg-dark-raised dark:text-dark-ink-muted">
             এই বিভাগে বর্তমানে কোনো ডেডলাইন পাওয়া যায়নি।
           </p>
         </>

@@ -62,7 +62,7 @@ function bnDate(value: string): string {
         comments.length > 0 ? (
           <ul class="mt-4 space-y-4">
             {comments.map((comment) => (
-              <li class="rounded-md border border-rule bg-surface-raised p-3 dark:border-dark-rule dark:bg-dark-raised">
+              <li class="rounded-sm border border-rule bg-surface-raised p-3 dark:border-dark-rule dark:bg-dark-raised">
                 <div class="flex items-center gap-2">
                   <span class="text-sm font-semibold text-ink dark:text-dark-ink">
                     {comment.userName}
@@ -104,7 +104,7 @@ function bnDate(value: string): string {
               required
               maxlength="80"
               autocomplete="name"
-              class="mt-1 min-h-12 w-full rounded-md border border-rule bg-white px-3 text-base text-ink dark:border-dark-rule dark:bg-dark-base dark:text-dark-ink"
+              class="mt-1 min-h-12 w-full rounded-sm border border-rule bg-white px-3 text-base text-ink dark:border-dark-rule dark:bg-dark-base dark:text-dark-ink"
             />
           </div>
 
@@ -121,7 +121,7 @@ function bnDate(value: string): string {
               type="email"
               autocomplete="email"
               inputmode="email"
-              class="mt-1 min-h-12 w-full rounded-md border border-rule bg-white px-3 text-base text-ink dark:border-dark-rule dark:bg-dark-base dark:text-dark-ink"
+              class="mt-1 min-h-12 w-full rounded-sm border border-rule bg-white px-3 text-base text-ink dark:border-dark-rule dark:bg-dark-base dark:text-dark-ink"
             />
           </div>
         </div>
@@ -138,7 +138,7 @@ function bnDate(value: string): string {
           required
           rows="4"
           maxlength="2000"
-          class="mt-1 w-full rounded-md border border-rule bg-white px-3 py-2 text-base leading-relaxed text-ink dark:border-dark-rule dark:bg-dark-base dark:text-dark-ink"
+          class="mt-1 w-full rounded-sm border border-rule bg-white px-3 py-2 text-base leading-relaxed text-ink dark:border-dark-rule dark:bg-dark-base dark:text-dark-ink"
         ></textarea>
 
         {/* Honeypot — off-screen, never focusable, never filled by a human. */}
@@ -156,7 +156,7 @@ function bnDate(value: string): string {
           <button
             type="submit"
             data-comment-submit
-            class="min-h-12 rounded-md bg-brand-red px-5 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+            class="min-h-12 rounded-sm bg-brand-red px-5 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
           >
             মন্তব্য পাঠান
           </button>
