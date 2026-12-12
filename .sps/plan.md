@@ -483,3 +483,52 @@ Plan informed by analysis of:
 - [ ] Hands-on audit of the two direct competitors (Dainik Shiksha, Shiksha Sangbad)
 - [ ] Start the Meta app review for Facebook Login early (free, but slow)
 - [ ] Repository visibility if the CI quota proves tight
+
+---
+
+## Scope amendment (2026-12-12) — T-101 full SEO audit & remediation
+
+**Owner-approved 2026-12-12.** A read-only technical / on-page / news SEO audit of
+the live storefront (141-page build, all 82 sitemap URLs, CMS API, headers,
+redirects) produced one critical architecture regression and a set of on-page
+defects. This amendment authorises remediation; it adds no new feature surface.
+
+### In scope
+
+1. **Indexing control.** `/search` must emit `noindex, follow`; `robots.txt` must
+   stop blocking `/search` so that directive is crawlable (keep `/pagefind/`
+   disallowed). All indexable pages must carry
+   `index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1`.
+2. **Image pipeline.** `image.domains` must allow every host the CMS actually
+   serves media from (`cms.shikkha24.com` **and** `media.shikkha24.com`), so Astro
+   emits hashed AVIF/WebP variants and a 1200×630 `og:image` instead of raw JPEGs.
+   `og:image:width`, `og:image:height` and `og:image:alt` must be emitted.
+3. **URL hygiene.** Permanent single-hop 301s for the GSC `demo-*` paths and for
+   `/article/:slug` (using the existing build-time `redirects.json` manifest).
+   Production CMS data is already clean; demo seed slugs stay unchanged because
+   `demo-purge.ts` identifies demo rows by the `demo-` prefix.
+4. **On-page copy.** Unique, year-aware Bengali `<title>`/`<meta description>` on
+   the homepage, article, category/tag/archive/latest/author, institution,
+   study-abroad, calculator and hub templates; a composed description fallback
+   when an excerpt is shorter than ~70 characters or longer than ~160.
+5. **Structured data.** ISO-8601 `+06:00` dates, a valid `SearchAction` URL, an
+   article `BreadcrumbList`, institution `url` = profile canonical (official site
+   moved to `sameAs`) with address/image, absolute `ItemList` URLs, and removal of
+   duplicate BreadcrumbLists.
+6. **AI/feed surface.** `llms.txt` corrected to real, indexable routes.
+
+### Out of scope
+
+E-commerce and `hreflang` (N/A — single-language portal). No change to published
+article slugs or IDs. No push/deploy until the owner asks. `media.shikkha24.com`
+being Cloudflare-served without `Cache-Control` (and whether it is R2, which rule 7
+forbids) is recorded as an owner decision, not fixed here.
+
+### Gates
+
+`astro build`, `typecheck`, `biome check`, the existing `verify:*` suite, plus a new
+`scripts/verify-seo.mjs` over the built output asserting: robots meta on every
+page, `max-image-preview:large` on indexable pages, description length bounds,
+self-referential canonicals, no `//` inside JSON-LD URLs, no `demo-*`/`/search` in
+any sitemap, `+06:00` schema dates, article `BreadcrumbList` presence, and at least
+one hashed AVIF/WebP in `dist/_astro`.

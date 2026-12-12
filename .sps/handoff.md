@@ -1,5 +1,32 @@
 # SPS Handoff
 
+## ⭐ START HERE — 2026-12-12 (T-101 IN FLIGHT: full technical/on-page/news SEO audit + remediation).
+
+- **T-101 approved 2026-12-12 by the owner (full plan R1–R5).** Read-only audit found
+  and the owner approved fixing: `/search` indexability (no robots meta + a robots.txt
+  `Disallow` that hid any future noindex), missing `max-image-preview:large` on all
+  pages, a **critical image-pipeline regression** (`image.domains` allows only
+  `cms.shikkha24.com` while CMS media now lives on `media.shikkha24.com`, so Astro
+  emits raw unoptimized JPEGs in every `srcset`), weak homepage title/description,
+  raw-excerpt article descriptions (one live page shipped 5 characters), a
+  double-slash `SearchAction` URL, 404ing GSC `demo-*` URLs with no 301, duplicate
+  tag/category titles, UTC `Z` schema dates instead of `+06:00`, missing
+  `og:image:width/height`, no `BreadcrumbList` on articles, an institution schema
+  pointing `url` at nu.ac.bd, and `llms.txt` links to four non-existent categories.
+- **Owner decisions this round:** remove `Disallow: /search` and rely on
+  `noindex, follow` (the only sequence that actually de-indexes a URL); document the
+  `demo-*` seed situation and add 301s rather than rename seed slugs (demo-purge
+  identifies demo rows by the `demo-` prefix, so renaming would break it).
+- **Verified passes (do not redo):** 82/82 sitemap URLs return 200 with one
+  self-canonical, one H1 and no noindex; zero `localhost`/`workers.dev` leaks in the
+  141-page build; real 404s; single-hop 301s for `http://`, `www.` and stale
+  article IDs; `x-robots-tag: noindex` on `*.workers.dev`; `font-display: swap` on
+  both faces; zero images missing dimensions (CLS-safe).
+- **Out-of-scope observation for the owner:** `media.shikkha24.com` is
+  Cloudflare-served with `cf-cache-status: DYNAMIC` and **no `Cache-Control`**. If
+  that host is Cloudflare R2 it conflicts with rule 7 (“no Cloudflare R2”); it also
+  means media is uncacheable at the edge. Not changed by T-101.
+
 ## ⭐ START HERE — 2026-12-12 (T-92 ✅ DONE: Neon → Supabase DB rotation live).
 
 - **T-101 ✅ DONE (2026-12-12):** Unblocked GitHub Actions `CI` (`Dependency audit`) and `Deploy (Cloudflare)`: updated `pnpm-workspace.yaml` overrides (`dompurify@3.4.8` → `3.5.1`, `cross-spawn@7.0.6` → `7.1.2`, `ws@7.5.13` → `7.5.14`, `ws@8.21.0`/`ws@8.21.3` → `8.23.2`) and regenerated `pnpm-lock.yaml`. Verified `pnpm audit --audit-level=high`, `pnpm run lint`, and `pnpm run typecheck` all exit `0`.

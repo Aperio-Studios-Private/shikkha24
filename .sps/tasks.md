@@ -5969,6 +5969,44 @@ action needed.
 - **Fix:** Added `cms/src/lib/bangla-slug.ts` (`transliterateToSlug`) and wired it into `Articles.ts` `beforeValidate` hook so new Bengali articles receive keyword-rich ASCII slugs without breaking existing published URLs.
 - **GSC Diagnosis + SEO Plan:** Delivered full GSC root-cause analysis and tailored SEO execution prompt for the next agent.
 
+### 🟡 T-101 — Full Technical, On-Page & News SEO Audit + Implementation (owner-approved full plan 2026-12-12)
+- **Status:** `doing`
+- **Owner approval:** 2026-12-12 — “Approve full plan (R1–R5)”; `/search` handled by
+  removing `Disallow: /search` and adding `noindex, follow`; `demo-*` handled by
+  documentation + 301s (seed slugs unchanged because `demo-purge.ts` identifies demo
+  rows by the `demo-` prefix).
+- **Audit (read-only, no files changed):** 141-page build + all 82 sitemap URLs crawled
+  live + CMS API + headers/redirect probes + three read-only sub-audits (on-page,
+  JSON-LD, CWV/media).
+- **Critical findings:** `/search` has no robots meta and robots.txt blocks the crawl
+  that would reveal one; `max-image-preview:large` absent on 141/141 pages; image
+  pipeline regressed (`image.domains` = `cms.shikkha24.com` only, media now on
+  `media.shikkha24.com`, `dist/_astro` has 0 images, hero 157–217 KB raw JPEGs, og
+  image raw 1376×768); homepage title `হোম — শিক্ষা২৪.কম`; article descriptions are
+  raw excerpts (one is 5 chars, others 185–221); JSON-LD `SearchAction` URL is
+  `https://shikkha24.com//search`; GSC `demo-*` URLs 404 without a 301.
+- **Important findings:** UTC `Z` schema dates (should be `+06:00`); no
+  `og:image:width/height/alt`; no article `BreadcrumbList` + duplicate
+  BreadcrumbLists on listings; institution schema `url` on nu.ac.bd and relative
+  ItemList URLs; 4 duplicate tag/category titles + 3 duplicate archive descriptions;
+  study-abroad description grammar bug (`${country}এ` → “কানাডাএ”); `llms.txt` 4 dead
+  category links + promotion of noindex pages; legacy `/article/:slug` and `/a/:id`
+  are 200 meta-refresh not 301; thin empty hubs `/scholarships`, `/study-abroad`,
+  `/video` indexable; institution meta description = name only; nav/footer `<h2>`
+  before the page `<h1>`; media host uncached; news sitemap empty (no 48h content).
+- **Verified passes:** 82/82 sitemap URLs 200 + self-canonical + one H1 + no noindex;
+  no `localhost`/`workers.dev` leaks; real 404s; single-hop `http`/`www`/stale-ID
+  301s; preview `x-robots-tag: noindex`; `font-display: swap`; no dimension-less
+  content images.
+- **Plan:** R1 seo.ts + Layout robots/OG + `/search` + robots.txt + image domain;
+  R2 legacy redirects + worker wiring + verifier; R3 titles/descriptions/copy across
+  14 templates + `llms.txt`; R4 JSON-LD; R5 build/typecheck/lint/verify + new
+  `verify-seo` gate + docs + commits.
+- **DoD:** every Critical/Important finding has a passing check; built HTML
+  re-inspected; `_astro` contains hashed AVIF/WebP; article `og:image` is a 1200×630
+  variant; no demo/staging URL in any sitemap; commits local only (no push/deploy
+  without a separate owner instruction).
+
 ### ✅ T-99 — Article Detail Page (`[category]/[id]/[slug].astro`) Audit & Fixes (DONE 2026-12-12)
 - **Status:** `done`
 - **Scope:**
