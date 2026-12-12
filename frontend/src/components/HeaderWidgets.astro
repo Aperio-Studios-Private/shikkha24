@@ -208,6 +208,7 @@ const { showWeather = true, showPrayer = true } = Astro.props
   const prayerBtn = el('hw-prayer-btn')
   const prayerPanel = el('hw-prayer-panel')
   const locationSelect = el('hw-location') as HTMLSelectElement | null
+  const mobileLocationSelect = el('mobile-location') as HTMLSelectElement | null
 
   /** Clear the "loading" affordance once real data is on screen. */
   function markReady(...nodes: (HTMLElement | null)[]) {
@@ -376,11 +377,10 @@ const { showWeather = true, showPrayer = true } = Astro.props
 
   function applyLocation(lat: number, lon: number, label: string, remember: boolean) {
     if (cityEl) cityEl.textContent = label
-    if (locationSelect) {
-      const value = `${lat},${lon}`
-      const known = CITIES.some((c) => `${c.lat},${c.lon}` === value)
-      locationSelect.value = known ? value : ''
-    }
+    const value = `${lat},${lon}`
+    const known = CITIES.some((c) => `${c.lat},${c.lon}` === value)
+    if (locationSelect) locationSelect.value = known ? value : ''
+    if (mobileLocationSelect) mobileLocationSelect.value = known ? value : ''
     if (remember) {
       storeLocation({ labelBn: label, lat, lon, source: 'user' })
     }
@@ -396,8 +396,12 @@ const { showWeather = true, showPrayer = true } = Astro.props
   // Hover opens the schedule too — the ribbon shows only the next start
   // time, so the panel is where the detail lives (owner request: minimal
   // by default, more on hover). Click still works for touch readers.
+  let openedByHoverAt = 0
   const openPanel = () => {
     if (!prayerPanel || !prayerBtn) return
+    if (prayerPanel.hasAttribute('hidden')) {
+      openedByHoverAt = Date.now()
+    }
     prayerPanel.removeAttribute('hidden')
     prayerBtn.setAttribute('aria-expanded', 'true')
     if (lastPrayerPoint) void loadHijriOnce(lastPrayerPoint.lat, lastPrayerPoint.lon)
@@ -414,12 +418,15 @@ const { showWeather = true, showPrayer = true } = Astro.props
   prayerPanel?.addEventListener('mouseleave', closePanel)
   prayerBtn?.addEventListener('click', () => {
     if (!prayerPanel) return
-    const open = prayerPanel.hasAttribute('hidden')
-    if (open) prayerPanel.removeAttribute('hidden')
-    else prayerPanel.setAttribute('hidden', '')
-    prayerBtn.setAttribute('aria-expanded', String(open))
-    if (open && lastPrayerPoint) {
-      void loadHijriOnce(lastPrayerPoint.lat, lastPrayerPoint.lon)
+    const wasClosed = prayerPanel.hasAttribute('hidden')
+    // If mouseenter opened the panel moments before this click, keep it open.
+    if (!wasClosed && Date.now() - openedByHoverAt < 350) return
+    if (wasClosed) {
+      prayerPanel.removeAttribute('hidden')
+      prayerBtn.setAttribute('aria-expanded', 'true')
+      if (lastPrayerPoint) void loadHijriOnce(lastPrayerPoint.lat, lastPrayerPoint.lon)
+    } else {
+      closePanel()
     }
   })
 
@@ -452,10 +459,9 @@ const { showWeather = true, showPrayer = true } = Astro.props
     applyLocation(fallback.lat, fallback.lon, fallback.labelBn, false)
   }
 
-  locationSelect?.addEventListener('change', () => {
-    const value = locationSelect.value
+  const handleLocationChange = (select: HTMLSelectElement) => {
+    const value = select.value
     if (!value) {
-      // "সনাক্ত করুন" — try a fresh IP lookup.
       void detectLocationByIp().then((detected) => {
         const loc = detected ?? getDefaultLocation()
         applyLocation(loc.lat, loc.lon, loc.labelBn, true)
@@ -465,7 +471,10 @@ const { showWeather = true, showPrayer = true } = Astro.props
     const [lat, lon] = value.split(',').map(Number)
     const city = nearestCity(lat, lon)
     applyLocation(lat, lon, city?.labelBn ?? 'আপনার এলাকা', true)
-  })
+  }
+
+  locationSelect?.addEventListener('change', () => handleLocationChange(locationSelect))
+  mobileLocationSelect?.addEventListener('change', () => handleLocationChange(mobileLocationSelect))
 
   // Deferred: never compete with first paint.
   //

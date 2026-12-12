@@ -5950,3 +5950,11 @@ action needed.
 - **Status:** `done`
 - **Owner decision:** Replaced chunky `rounded-lg` / `rounded-md` / `rounded-xl` / pill `rounded-full` bubbles with crisp `rounded-sm` (`2px`) editorial corners across 56 storefront components, layouts, and pages (preserving `rounded-full` only on true circular avatars, status dots, and progress bars).
 - **Verification:** `biome check .` (0 errors), `tsc --noEmit` (0 errors), `verify:dark-tokens` (9/9), `astro build` (141 pages), `verify:touch-targets` (PASS), `verify:build-output` (PASS), and `verify:links` (PASS).
+
+### ✅ T-96 — Navbar Polish: Prayer Click, Sticky Main Nav, Mobile City Selector (DONE 2026-12-12)
+- **Status:** `done`
+- **Scope:**
+  1. Fixed `#hw-prayer-btn` hover+click conflict in `HeaderWidgets.astro` (`openedByHoverAt` 350ms guard).
+  2. Made the main logo + nav bar `<header>` `sticky top-0 z-30` while letting the utility ribbon scroll away (`Header.astro`).
+  3. Added synced city selector (`#mobile-location`) inside the mobile drawer (`Header.astro` + `HeaderWidgets.astro`).
+- **Verification:** `biome check .` (0 errors), `tsc --noEmit` (0 errors), `verify:prayer-times` (PASS), `astro build` (141 pages), and `verify:touch-targets` (PASS).

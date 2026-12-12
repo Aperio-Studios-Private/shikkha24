@@ -20,6 +20,7 @@ import { formatBanglaDate, formatBnBd } from '../lib/bangla-date'
 import { formatHijriDate } from '../lib/hijri-date'
 import SocialLinks from './SocialLinks.astro'
 import HeaderWidgets from './HeaderWidgets.astro'
+import { CITIES } from '../lib/geo'
 
 interface Props {
   settings: CmsSiteSettings
@@ -68,10 +69,9 @@ const isActivePath = (href: string) =>
   href === '/' ? currentPath === '/' : currentPath === href || currentPath.startsWith(`${href}/`)
 ---
 
-<header class="relative border-b border-rule bg-surface dark:border-dark-rule dark:bg-dark-base">
-  {/* ── 1. Utility ribbon ───────────────────────────────────────────── */}
-  <div class="border-b border-rule bg-surface-raised dark:border-dark-rule dark:bg-dark-surface">
-    <div class="container-page flex items-center justify-between gap-3 py-0">
+{/* ── 1. Utility ribbon (scrolls away) ────────────────────────────────── */}
+<div class="relative z-40 border-b border-rule bg-surface-raised dark:border-dark-rule dark:bg-dark-surface">
+  <div class="container-page flex items-center justify-between gap-3 py-0">
       {/* Date + optional widgets. DATE DISPLAY (owner request, 2026-10-28):
           the Gregorian date stays PERMANENTLY visible; the Bangla and Hijri
           dates take turns in a flipping slot beside it — one line always. */}
@@ -183,6 +183,7 @@ const isActivePath = (href: string) =>
     </div>
   </div>
 
+<header class="sticky top-0 z-30 border-b border-rule bg-surface/95 backdrop-blur-sm dark:border-dark-rule dark:bg-dark-base/95">
   {/* ── 2. Main header row: logo + navigation ───────────────────────── */}
   <div class="container-page flex items-center justify-between gap-4 py-2 lg:py-2.5">
     {/* Logo */}
@@ -362,6 +363,20 @@ const isActivePath = (href: string) =>
           <li><a href="/gpa" class="flex min-h-12 items-center px-2 text-sm font-medium text-ink dark:text-dark-ink">জিপিএ ক্যালকুলেটর</a></li>
           <li><a href="/cgpa" class="flex min-h-12 items-center px-2 text-sm font-medium text-ink dark:text-dark-ink">সিজিপিএ ক্যালকুলেটর</a></li>
         </ul>
+      </div>
+
+      {/* City selector for weather & prayer times on mobile/tablet */}
+      <div class="border-t border-rule px-4 py-2 dark:border-dark-rule">
+        <label class="flex min-h-12 items-center justify-between gap-2 text-sm text-ink-muted dark:text-dark-ink-muted">
+          <span>এলাকা</span>
+          <select
+            id="mobile-location"
+            class="max-w-40 rounded-sm border border-rule bg-surface px-2 py-1 text-xs text-ink dark:border-dark-rule dark:bg-dark-surface dark:text-dark-ink"
+          >
+            {CITIES.map((city) => <option value={`${city.lat},${city.lon}`}>{city.labelBn}</option>)}
+            <option value="">বর্তমান অবস্থান</option>
+          </select>
+        </label>
       </div>
 
       {/* The same official accounts as the desktop ribbon, with labels — there
