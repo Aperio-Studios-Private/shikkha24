@@ -200,7 +200,16 @@ export function toDhakaIso(value: string | Date): string | undefined {
 
   // Some ICU builds render midnight as hour `24`; ISO-8601 wants `00`.
   const hour = field('hour') === '24' ? '00' : field('hour')
-  const offsetMinutes = offsetMsAt(d, DHAKA_TZ) / 60_000
+  /**
+   * Round to the nearest whole minute.
+   *
+   * `offsetMsAt` derives the offset by formatting the instant to second
+   * precision and comparing, which loses the sub-second part — the raw value was
+   * `+05:59.991449999999986`, i.e. a malformed offset that no consumer accepts.
+   * A real UTC offset is always a whole number of minutes, so rounding is exact
+   * rather than a fudge.
+   */
+  const offsetMinutes = Math.round(offsetMsAt(d, DHAKA_TZ) / 60_000)
   const sign = offsetMinutes >= 0 ? '+' : '-'
   const absolute = Math.abs(offsetMinutes)
   const offset = `${String(Math.floor(absolute / 60)).padStart(2, '0')}:${String(

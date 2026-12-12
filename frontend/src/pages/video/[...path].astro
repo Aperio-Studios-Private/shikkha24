@@ -49,6 +49,7 @@ import { toBnDigits } from '../../lib/bangla-date'
 import { resolveCmsImage } from '../../lib/media'
 import { videoEmbedProps } from '../../lib/video'
 import { yearBn } from '../../lib/seo'
+import { articleUrl } from '../../lib/url'
 
 const BASE_PATH = '/video'
 
@@ -111,6 +112,22 @@ const jsonLd = {
     name: settings.siteName,
     url: Astro.site?.href ?? Astro.url.origin,
   },
+  /* Same gap as `/latest`: a CollectionPage that lists nothing. Emitted only
+     when there is something to list, so an empty hub carries no empty ItemList. */
+  ...(result.articles.length > 0
+    ? {
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: result.articles.slice(0, 10).length,
+          itemListElement: result.articles.slice(0, 10).map((video, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            url: new URL(articleUrl(video), Astro.site ?? Astro.url).href,
+            name: video.title,
+          })),
+        },
+      }
+    : {}),
 }
 ---
 

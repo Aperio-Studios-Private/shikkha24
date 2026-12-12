@@ -31,6 +31,7 @@
 import AdSlot from '../components/AdSlot.astro'
 import MediaEmbed from '../components/MediaEmbed.astro'
 import Layout from '../layouts/Layout.astro'
+import Breadcrumbs from '../components/Breadcrumbs.astro'
 import { formatBnBd } from '../lib/bangla-date'
 import {
   FALLBACK_CATEGORIES,
@@ -83,6 +84,7 @@ const scheduledLabel = (value: string | null | undefined): string | null =>
   footerPages={footerPages}
 >
   <div class="container-page py-8">
+    <Breadcrumbs items={[{ label: 'লাইভ টিভি', href: '/live-tv' }]} />
     <header class="mb-6">
       <h1 class="text-2xl font-bold text-ink dark:text-dark-ink">লাইভ টিভি</h1>
       <p class="mt-1 text-base text-ink-subtle dark:text-dark-ink-muted">

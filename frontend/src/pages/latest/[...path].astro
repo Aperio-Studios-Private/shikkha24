@@ -35,6 +35,7 @@ import ArticleGrid from '../../components/ArticleGrid.astro'
 import Pagination from '../../components/Pagination.astro'
 import { toBnDigits } from '../../lib/bangla-date'
 import { yearBn } from '../../lib/seo'
+import { articleUrl } from '../../lib/url'
 import {
   getSiteSettings,
   getCategories,
@@ -104,13 +105,17 @@ const jsonLd = {
     name: settings.siteName,
     url: Astro.site?.href ?? Astro.url.origin,
   },
-  breadcrumb: {
-    '@type': 'BreadcrumbList',
-    itemListElement: breadcrumbTrail.map((item, idx) => ({
+  /* The page is a list of articles and now says so. Without `mainEntity` the
+     CollectionPage described a collection it never enumerated — the schema
+     equivalent of a heading with nothing under it (T-101 audit). */
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: result.docs.slice(0, 10).length,
+    itemListElement: result.docs.slice(0, 10).map((article, idx) => ({
       '@type': 'ListItem',
       position: idx + 1,
-      name: item.name,
-      item: item.url,
+      url: new URL(articleUrl(article), Astro.site ?? Astro.url).href,
+      name: article.title,
     })),
   },
 }

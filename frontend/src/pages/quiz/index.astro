@@ -14,6 +14,7 @@
  * genuinely gone from the site.
  */
 import Layout from '../../layouts/Layout.astro'
+import Breadcrumbs from '../../components/Breadcrumbs.astro'
 import { getQuizzes } from '../../lib/interactive'
 import { toBnDigits, formatBnBd } from '../../lib/bangla-date'
 import {
@@ -52,13 +53,7 @@ const formatDate = (value: string): string => {
   footerPages={footerPages}
 >
   <div class="container-page py-6">
-    <nav aria-label="breadcrumb" class="mb-3">
-      <ol class="flex flex-wrap items-center gap-1.5 text-xs text-ink-subtle dark:text-dark-ink-muted">
-        <li><a href="/" class="hover:text-brand-red">হোম</a></li>
-        <li aria-hidden="true">/</li>
-        <li>কুইজ</li>
-      </ol>
-    </nav>
+    <Breadcrumbs items={[{ label: 'কুইজ', href: '/quiz' }]} />
 
     <h1 class="font-headline text-2xl font-bold text-ink sm:text-3xl dark:text-dark-ink">
       দৈনিক কুইজ

@@ -117,13 +117,28 @@ const facultiesAreImported =
 const feeDate = (iso?: string | null) =>
   iso ? formatBnBd(iso, { day: 'numeric', month: 'long', year: 'numeric' }) : null
 
+/**
+ * The profile's own canonical URL.
+ *
+ * The schema used to set `url` (and `sameAs`) to `institution.website` — so this
+ * page told Google that the entity *is* nu.ac.bd, which is a different site this
+ * portal does not own. `url` is now this profile (the page that describes the
+ * entity here); the official site belongs in `sameAs`, which is exactly what
+ * `sameAs` means: "the same entity, identified elsewhere" (T-101 audit).
+ */
+const profileUrl = new URL(`/institutions/${institution.slug}`, Astro.site ?? Astro.url).href
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollegeOrUniversity',
   name: institution.nameBn,
   alternateName: institution.nameEn ?? undefined,
-  url: institution.website ?? undefined,
+  url: profileUrl,
   sameAs: institution.website ?? undefined,
+  // `logo` is read by Google's knowledge graph and by rich results; the CMS
+  // stores the mark on `institution.logo`.
+  logo: (institution.logo as { url?: string } | null)?.url ?? undefined,
+  image: (institution.logo as { url?: string } | null)?.url ?? undefined,
   foundingDate: institution.established ? String(institution.established) : undefined,
   address: contact.address
     ? { '@type': 'PostalAddress', streetAddress: contact.address, addressCountry: 'BD' }

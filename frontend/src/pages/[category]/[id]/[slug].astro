@@ -49,6 +49,8 @@ import FramedImage from '../../../components/FramedImage.astro'
 import { videoEmbedProps } from '../../../lib/video'
 import { toBnDigits, formatBnBd, getDhakaYearMonth } from '../../../lib/bangla-date'
 import { clampDescription, composeDescription } from '../../../lib/seo'
+import { toDhakaIso } from '../../../lib/bangla-date'
+import Breadcrumbs from '../../../components/Breadcrumbs.astro'
 import {
   getSiteSettings,
   getCategories,
@@ -234,6 +236,20 @@ const serpDescription = composeDescription(
 )
 
 /**
+ * The instant metadata, in Dhaka time.
+ *
+ * `article:published_time` / `article:modified_time` (and the JSON-LD below) are
+ * read by the same scrapers and must agree with each other and with the visible
+ * byline. The CMS stores UTC, so rendering the raw value shipped `…Z` while the
+ * byline said ১৭:০১ — `toDhakaIso()` renders the same instant with the `+06:00`
+ * offset the schema contract asks for (T-101).
+ */
+const publishedIso = article.publishedAt ? toDhakaIso(article.publishedAt) : undefined
+const modifiedIso = article.updatedAt
+  ? toDhakaIso(article.updatedAt)
+  : publishedIso
+
+/**
  * Article JSON-LD — `NewsArticle` per `docs/seo-plan.md` §4.
  *
  * `NewsArticle` (not the generic `Article`) is what Google News and Discover
@@ -245,6 +261,21 @@ const serpDescription = composeDescription(
  *   - publisher as `Organization` with logo
  *   - `isAccessibleForFree: true` — all content is free
  *   - `speakable` — the headline and summary are the parts a voice assistant reads
+ *
+ * ## Dates are Dhaka time, not UTC (fixed 2026-12-12, T-101)
+ *
+ * The comment above has always said `+06:00`, but the code emitted
+ * `publishedAt` verbatim — and the CMS stores UTC, so every article shipped
+ * `…T11:01:07.042Z` while the visible byline said ১৭:০১. Structured data that
+ * disagrees with the page it describes is a parity defect; `toDhakaIso()` renders
+ * the same instant with the zone offset the contract asks for.
+ *
+ * ## `speakable`
+ *
+ * The second selector used to be `.article-excerpt`, a class that appears nowhere
+ * in the markup — a dead selector is a property Google either ignores or reports.
+ * It now names the first paragraph of the body, which is the sentence a voice
+ * assistant should actually read after the headline.
  *
  * Sponsored articles keep the same schema; the «বিজ্ঞাপন» label is a
  * visible human-readable signal, not a schema property (`docs/seo-plan.md` §6a).
@@ -266,8 +297,8 @@ const jsonLd = {
   // `/og-default.png`), so the schema now agrees with the `og:image` tag
   // instead of silently disagreeing with it.
   image: socialImage ? [socialImage] : undefined,
-  datePublished: article.publishedAt ?? undefined,
-  dateModified: article.updatedAt ?? article.publishedAt ?? undefined,
+  datePublished: publishedIso,
+  dateModified: modifiedIso,
   author: author
     ? {
         '@type': 'Person',
@@ -283,6 +314,9 @@ const jsonLd = {
     : { '@type': 'Person', name: settings.siteName },
   publisher: {
     '@type': 'Organization',
+    // The homepage's Organization node carries this exact `@id`; referencing it
+    // keeps one publisher entity instead of two half-described ones (T-101).
+    '@id': new URL('/#organization', Astro.site ?? Astro.url).href,
     name: settings.siteName,
     alternateName: settings.siteNameEn ?? undefined,
     // `mediaUrl()` — not the raw `settings.logo.url`. Payload stores a
@@ -300,12 +334,13 @@ const jsonLd = {
   isAccessibleForFree: true,
   speakable: {
     '@type': 'SpeakableSpecification',
-    cssSelector: ['article h1', 'article .article-excerpt'],
+    cssSelector: ['article h1', 'article .prose-bn p:first-of-type'],
   },
   isPartOf: {
-    '@type': 'NewsMediaOrganization',
-    name: settings.siteName,
-    url: siteUrl,
+    // Same entity as the `publisher` node above and as the homepage
+    // Organization — one `@id`, three references, instead of three
+    // independently-described publishers (T-101).
+    '@id': new URL('/#organization', Astro.site ?? Astro.url).href,
   },
 }
 
@@ -354,8 +389,8 @@ const imageGalleryLd =
   description={serpDescription}
   canonical={canonical}
   ogImage={socialImage}
-  publishDate={article.publishedAt ?? undefined}
-  modifiedDate={article.updatedAt ?? article.publishedAt ?? undefined}
+  publishDate={publishedIso}
+  modifiedDate={modifiedIso}
   jsonLd={imageGalleryLd ? [jsonLd, imageGalleryLd] : jsonLd}
   settings={settings}
   categories={categories}
@@ -393,24 +428,20 @@ const imageGalleryLd =
 
     <div class="grid-12">
       <div class="col-span-4 sm:col-span-8 lg:col-span-8">
-        {/* Breadcrumb */}
-        <nav aria-label="পৃষ্ঠার অবস্থান" class="mb-3">
-          <ol class="flex flex-wrap items-center gap-1.5 text-xs text-ink-subtle dark:text-dark-ink-muted">
-            <li><a href="/" class="hover:text-brand-red">হোম</a></li>
-            {
-              category && (
-                <>
-                  <li aria-hidden="true">/</li>
-                  <li>
-                    <a href={`/category/${category.slug}`} class="hover:text-brand-red">
-                      {category.nameBn}
-                    </a>
-                  </li>
-                </>
-              )
-            }
-          </ol>
-        </nav>
+        {/* Breadcrumb — the shared component, not a hand-rolled `<nav>`.
+            The hand-rolled copy rendered the same trail but emitted **no**
+            `BreadcrumbList`: the one template on the site whose breadcrumbs a
+            crawler could not see, while the visible text told it otherwise. The
+            component renders the nav and the JSON-LD from a single array, so the
+            two cannot disagree (T-101 audit, 2026-12-12). */}
+        <Breadcrumbs
+          items={[
+            ...(category
+              ? [{ label: category.nameBn, href: `/category/${category.slug}` }]
+              : []),
+            { label: article.title },
+          ]}
+        />
 
         {/* Paid content must be disclosed before the headline is read. */}
         {article.isSponsored && (

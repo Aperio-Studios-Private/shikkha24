@@ -100,18 +100,9 @@ const jsonLd = {
     name: settings.siteName,
     url: Astro.site?.href ?? Astro.url.origin,
   },
-  breadcrumb: {
-    '@type': 'BreadcrumbList',
-    itemListElement: breadcrumbTrail.map((item, idx) => ({
-      '@type': 'ListItem',
-      position: idx + 1,
-      name: item.name,
-      item: item.url,
-    })),
-  },
   mainEntity: {
     '@type': 'ItemList',
-    numberOfItems: result.totalDocs,
+    numberOfItems: result.docs.slice(0, 10).length,
     itemListElement: result.docs.slice(0, 10).map((article, idx) => ({
       '@type': 'ListItem',
       position: idx + 1,

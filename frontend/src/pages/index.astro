@@ -35,12 +35,12 @@ import TrendingList from '../components/TrendingList.astro'
 import AdSlot from '../components/AdSlot.astro'
 import InteractiveStrip from '../components/InteractiveStrip.astro'
 import PollWidget from '../components/PollWidget.astro'
-import { resolveCmsImage } from '../lib/media'
+import { mediaUrl, resolveCmsImage } from '../lib/media'
 import { getActivePoll, getLiveBlogs, getPublicCmsOrigin, getQuizzes } from '../lib/interactive'
 import { isEnabled } from '../lib/feature-flags'
 import { articleUrl } from '../lib/url'
 import { socialLinks } from '../lib/social'
-import { yearBn } from '../lib/seo'
+import { absoluteUrl, yearBn } from '../lib/seo'
 import {
   getSiteSettings,
   getCategories,
@@ -178,13 +178,28 @@ const homeHeading = settings.tagline
  */
 const socialUrls = socialLinks(settings.social).map((link) => link.url)
 
+/**
+ * The site origin, without the trailing slash `Astro.site.href` carries.
+ *
+ * `<link rel="icon">`-style interpolation produced `https://shikkha24.com//search`
+ * in the Organization/WebSite targets; `absoluteUrl()` builds from `new URL()`,
+ * which normalizes the join (T-101). The same class of bug was fixed once already
+ * for `Person.url` in the article schema.
+ */
+const site = Astro.site ?? Astro.url
+
 const orgJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  // A stable `@id` lets every other node reference this one entity instead of
+  // restating it as a second Organization (article `publisher`, `isPartOf`).
+  '@id': absoluteUrl('/#organization', site),
   name: settings.siteName,
   alternateName: settings.siteNameEn ?? undefined,
-  url: Astro.site?.href ?? Astro.url.origin,
-  logo: settings.logo?.url ?? undefined,
+  url: absoluteUrl('/', site),
+  // `mediaUrl()` resolves Payload's relative `/api/media/…` to the host that
+  // actually serves it; the raw value was a 404 in the structured data.
+  logo: mediaUrl(settings.logo?.url) ?? undefined,
   sameAs: socialUrls.length > 0 ? socialUrls : undefined,
   contactPoint: settings.contact?.email
     ? {
@@ -199,15 +214,16 @@ const orgJsonLd = {
 const siteJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': absoluteUrl('/#website', site),
   name: settings.siteName,
   alternateName: settings.siteNameEn ?? undefined,
-  url: Astro.site?.href ?? Astro.url.origin,
+  url: absoluteUrl('/', site),
   inLanguage: 'bn-BD',
   potentialAction: {
     '@type': 'SearchAction',
     target: {
       '@type': 'EntryPoint',
-      urlTemplate: `${Astro.site?.href ?? Astro.url.origin}/search?q={search_term_string}`,
+      urlTemplate: absoluteUrl('/search?q={search_term_string}', site),
     },
     'query-input': 'required name=search_term_string',
   },

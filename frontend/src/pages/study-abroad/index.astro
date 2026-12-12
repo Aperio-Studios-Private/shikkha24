@@ -9,7 +9,7 @@ import Layout from '../../layouts/Layout.astro'
 import Breadcrumbs from '../../components/Breadcrumbs.astro'
 import { getStudyAbroadGuides } from '../../lib/education'
 import { getSiteSettings, getCategories, getFooterPages, FALLBACK_SETTINGS, FALLBACK_CATEGORIES } from '../../lib/cms'
-import { yearBn } from '../../lib/seo'
+import { absoluteUrl, yearBn } from '../../lib/seo'
 
 const [settings, categories, footerPages, guides] = await Promise.all([
   getSiteSettings().catch(() => FALLBACK_SETTINGS),
@@ -21,7 +21,12 @@ const [settings, categories, footerPages, guides] = await Promise.all([
 const jsonLd = guides.length > 0 ? {
   '@context': 'https://schema.org', '@type': 'ItemList', name: 'বিদেশে পড়াশোনার গাইড',
   itemListElement: guides.map((g, i) => ({
-    '@type': 'ListItem', position: i + 1, name: g.country, url: `/study-abroad/${g.slug}`,
+    '@type': 'ListItem',
+    position: i + 1,
+    name: g.country,
+    // Absolute, for the same reason as `/institutions` — an ItemList `url` must
+    // be resolvable on its own.
+    url: absoluteUrl(`/study-abroad/${g.slug}`, Astro.site ?? Astro.url),
   })),
 } : undefined
 ---

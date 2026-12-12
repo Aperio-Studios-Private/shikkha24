@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro'
+import { toDhakaIso } from '../lib/bangla-date'
 import { FALLBACK_SETTINGS, getArticles, getSiteSettings } from '../lib/cms'
 import { articleUrl } from '../lib/url'
 
@@ -62,7 +63,7 @@ export const GET: APIRoute = async () => {
         <news:name>${escapeXml(publicationName)}</news:name>
         <news:language>bn</news:language>
       </news:publication>
-      <news:publication_date>${published.toISOString()}</news:publication_date>
+      <news:publication_date>${toDhakaIso(published) ?? published.toISOString()}</news:publication_date>
       <news:title>${escapeXml(article.title)}</news:title>
     </news:news>
   </url>`

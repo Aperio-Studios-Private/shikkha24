@@ -35,12 +35,9 @@ const cmsOrigin = getPublicCmsOrigin()
   settings={settings}
   categories={categories}
   footerPages={footerPages}
+  noindex={true}
   hideShareBar
 >
-  <Fragment slot="head">
-    <meta name="robots" content="noindex, nofollow" />
-  </Fragment>
-
   {
     cmsOrigin ? (
       <NewsletterTokenAction

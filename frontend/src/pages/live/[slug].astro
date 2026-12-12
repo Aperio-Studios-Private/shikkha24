@@ -25,6 +25,7 @@ import LiveBlogTimeline from '../../components/LiveBlogTimeline.astro'
 import AdSlot from '../../components/AdSlot.astro'
 import { getAllLiveBlogSlugs, getLiveBlogBySlug, getPublicCmsOrigin } from '../../lib/interactive'
 import { lexicalToPlainText } from '../../lib/richtext'
+import { toDhakaIso } from '../../lib/bangla-date'
 import {
   FALLBACK_CATEGORIES,
   FALLBACK_SETTINGS,
@@ -81,14 +82,18 @@ const jsonLd = {
   '@type': 'LiveBlogPosting',
   headline: blog.title,
   url: canonical,
-  datePublished: oldest?.timestamp ?? blog.updatedAt ?? undefined,
-  dateModified: blog.updatedAt ?? newest?.timestamp ?? undefined,
-  coverageStartTime: oldest?.timestamp ?? undefined,
-  coverageEndTime: blog.isActive ? undefined : (newest?.timestamp ?? undefined),
+  /* All five are instants and all five were rendered as raw UTC `…Z`. Normalized
+     together so the timeline bounds and the dates cannot disagree (T-101). */
+  datePublished: toDhakaIso(oldest?.timestamp ?? blog.updatedAt ?? '') ?? undefined,
+  dateModified: toDhakaIso(blog.updatedAt ?? newest?.timestamp ?? '') ?? undefined,
+  coverageStartTime: toDhakaIso(oldest?.timestamp ?? '') ?? undefined,
+  coverageEndTime: blog.isActive
+    ? undefined
+    : (toDhakaIso(newest?.timestamp ?? '') ?? undefined),
   liveBlogUpdate: entries.map((entry) => ({
     '@type': 'BlogPosting',
     headline: lexicalToPlainText(entry.content).slice(0, 110),
-    datePublished: entry.timestamp,
+    datePublished: toDhakaIso(entry.timestamp) ?? undefined,
   })),
   publisher: { '@type': 'Organization', name: settings.siteName },
   inLanguage: 'bn-BD',

@@ -32,6 +32,7 @@
 import Layout from '../../layouts/Layout.astro'
 import Breadcrumbs from '../../components/Breadcrumbs.astro'
 import { resolveCmsImage } from '../../lib/media'
+import { toDhakaIso } from '../../lib/bangla-date'
 import { getAllGallerySlugs, getGalleryBySlug, resolveGalleryImages } from '../../lib/engagement'
 import { isEnabled } from '../../lib/feature-flags'
 import {
@@ -83,7 +84,8 @@ const jsonLd = {
   name: gallery.title,
   description: gallery.description ?? undefined,
   url: canonical,
-  datePublished: gallery.updatedAt ?? undefined,
+  // `+06:00`, matching every other schema date — the CMS stores UTC.
+  datePublished: gallery.updatedAt ? toDhakaIso(gallery.updatedAt) : undefined,
   inLanguage: 'bn-BD',
   associatedMedia: images.map((image) => ({
     '@type': 'ImageObject',

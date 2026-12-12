@@ -55,11 +55,8 @@ const available = providers.length > 0
   settings={settings}
   categories={categories}
   footerPages={footerPages}
+  noindex={true}
 >
-  <Fragment slot="head">
-    <meta name="robots" content="noindex, nofollow" />
-  </Fragment>
-
   <div class="container-page py-6">
     <Breadcrumbs items={[{ label: 'সাইন ইন' }]} />
 

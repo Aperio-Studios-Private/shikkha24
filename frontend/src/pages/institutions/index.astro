@@ -31,7 +31,7 @@
 import Layout from '../../layouts/Layout.astro'
 import Breadcrumbs from '../../components/Breadcrumbs.astro'
 import { getInstitutions, type CmsInstitution } from '../../lib/education'
-import { yearBn } from '../../lib/seo'
+import { absoluteUrl, yearBn } from '../../lib/seo'
 import {
   institutionTypeLabel,
   institutionDisciplineLabel,
@@ -90,7 +90,10 @@ const jsonLd =
           '@type': 'ListItem',
           position: idx + 1,
           name: i.nameBn,
-          url: `/institutions/${i.slug}`,
+          // Absolute — a relative `url` in an ItemList is not a resolvable
+          // identifier for a crawler, and this was the only ItemList on the site
+          // emitting one (T-101 audit).
+          url: absoluteUrl(`/institutions/${i.slug}`, Astro.site ?? Astro.url),
         })),
       }
     : undefined
