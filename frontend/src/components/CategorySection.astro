@@ -104,9 +104,10 @@ const LEAD_SIZES = '(min-width: 1024px) 400px, 100vw'
             )}
 
             <div class="col-span-4 sm:col-span-8 lg:col-span-6">
-              <ul class="flex flex-col gap-4">
+              <ul class="flex flex-col divide-y divide-rule dark:divide-dark-rule">
                 {rest.slice(0, 4).map((article) => (
                   <li
+                    class="py-3 first:pt-0 last:pb-0"
                     data-level={relationSlugs(article.level).join(' ')}
                     data-district={relationSlugs(article.district).join(' ')}
                   >

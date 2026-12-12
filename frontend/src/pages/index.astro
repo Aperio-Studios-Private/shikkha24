@@ -244,9 +244,9 @@ const siteJsonLd = {
 
             {/* 4 — MEDIUM: 2-3 supporting stories beside the lead. */}
             <div class="col-span-4 mt-6 sm:col-span-8 lg:col-span-4 lg:mt-0">
-              <ul class="flex flex-col gap-4">
+              <ul class="flex flex-col divide-y divide-rule dark:divide-dark-rule">
                 {medium.map((article) => (
-                  <li>
+                  <li class="py-3 first:pt-0 last:pb-0">
                     <ArticleCard article={article} variant="compact" headingLevel={3} />
                   </li>
                 ))}

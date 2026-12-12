@@ -5951,6 +5951,12 @@ action needed.
 - **Owner decision:** Replaced chunky `rounded-lg` / `rounded-md` / `rounded-xl` / pill `rounded-full` bubbles with crisp `rounded-sm` (`2px`) editorial corners across 56 storefront components, layouts, and pages (preserving `rounded-full` only on true circular avatars, status dots, and progress bars).
 - **Verification:** `biome check .` (0 errors), `tsc --noEmit` (0 errors), `verify:dark-tokens` (9/9), `astro build` (141 pages), `verify:touch-targets` (PASS), `verify:build-output` (PASS), and `verify:links` (PASS).
 
+### ✅ T-98 — Borderless Editorial News Cards (Remove Boxed Containers) (DONE 2026-12-12)
+- **Status:** `done`
+- **Owner request:** Simplified news cards by removing the 4-sided boxed card containers in favor of a modern, borderless newspaper layout with clean hairline dividers (`divide-y` / `border-b`).
+- **Scope:** `ArticleCard.astro` (removed outer border/bg/padding; `default` uses `border-b border-rule pb-4`; stacked `lead`/`feature` use `pt-3 sm:pt-4`), `CategorySection.astro` (`divide-y` on compact stack), `index.astro` (`divide-y` on hero medium stack).
+- **Verification:** `biome check .` (0 errors), `tsc --noEmit` (0 errors), `verify:dark-tokens` (9/9), `astro build` (141 pages), `verify:touch-targets` (PASS), `verify:build-output` (PASS), and `verify:links` (PASS, 8,163 links).
+
 ### ✅ T-96 — Navbar Polish: Prayer Click, Sticky Main Nav, Mobile City Selector (DONE 2026-12-12)
 - **Status:** `done`
 - **Scope:**
@@ -5967,3 +5973,9 @@ action needed.
   3. `DeadlineStrip.astro`: Gave `সব দেখুন` a `min-h-12` (`48px`) tap target + SVG chevron instead of glued `→`, and converted `rounded` badge to `rounded-sm`.
   4. `TrendingList.astro`: Added `tabular-nums` on Bengali rank numerals `১..৮`.
 - **Verification:** `biome check .` (0 errors), `tsc --noEmit` (0 errors), `verify:dark-tokens` (9/9), `astro build` (141 pages), `verify:touch-targets` (PASS), `verify:build-output` (PASS), and `verify:links` (PASS).
+
+### ✅ T-98 — Borderless Editorial News Cards (Remove Boxed Containers) (DONE 2026-12-12)
+- **Status:** `done`
+- **Owner request:** Simplified news cards by removing the 4-sided boxed card containers in favor of a modern, borderless newspaper layout with clean hairline dividers (`divide-y` / `border-b`).
+- **Scope:** `ArticleCard.astro` (removed outer border/bg/padding; `default` uses `border-b border-rule pb-4`; stacked `lead`/`feature` use `pt-3 sm:pt-4`), `CategorySection.astro` (`divide-y` on compact stack), `index.astro` (`divide-y` on hero medium stack).
+- **Verification:** `biome check .` (0 errors), `tsc --noEmit` (0 errors), `verify:dark-tokens` (9/9), `astro build` (141 pages), `verify:touch-targets` (PASS), `verify:build-output` (PASS), and `verify:links` (PASS, 8,163 links).
