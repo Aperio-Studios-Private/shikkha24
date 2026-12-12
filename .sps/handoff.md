@@ -1,6 +1,50 @@
 # SPS Handoff
 
-## ⭐ START HERE — 2026-12-12 (T-101 IN FLIGHT: full technical/on-page/news SEO audit + remediation).
+## ⭐ START HERE — 2026-12-12 (T-101 ✅ DONE: full technical/on-page/news SEO audit + remediation).
+
+- **T-101 ✅ DONE (2026-12-12), five local commits, NOT pushed/deployed:**
+  `3d889f3` R1 indexing + image pipeline · `d3138e1` R2 legacy 301s ·
+  `0deca2d` R3 titles/descriptions · `ea1387a` R4 JSON-LD · `bf3e86f` R5 verify gate.
+- **The single biggest find was a silent architecture regression.** `image.domains`
+  listed only `cms.shikkha24.com`, but CMS media moved to `media.shikkha24.com`.
+  Astro does not throw for an unlisted host — `isRemoteAllowed()` returns false and
+  `getURL()` returns the ORIGINAL url, so every `<picture>`/`srcset` candidate was
+  the same raw JPEG. `dist/_astro` held **39 files, all `.js`, 0 images**; the hero
+  shipped a 157–217 KB 1376×768 JPEG into a 412 px slot, the 64 px blur fill
+  re-downloaded the full original, and `og:image` was raw instead of the 1200×630
+  variant the template asked for. After the fix: **98 image assets** (28 AVIF,
+  56 WebP, 14 JPEG) and a real `/_astro` 1200×630 share card. **Whenever image
+  weight regresses, check `image.domains` first** — the failure is silent.
+- **`toDhakaIso()` rounds the offset to a whole minute.** `offsetMsAt` measures the
+  zone by formatting to second precision, so a naive `/ 60_000` yields
+  `+05:59.991…` — a malformed offset no consumer accepts. The new gate caught it on
+  the first run; the value is now exactly `+06:00`.
+- **`/search` is now de-indexable the only way that works:** `noindex, follow` on the
+  page **and** `Disallow: /search` removed from `robots.txt`. A robots-blocked URL
+  can still be indexed from links and Google can never fetch it to see the noindex —
+  that contradiction is why GSC kept reporting it. `/pagefind/` stays disallowed.
+- **Every page now carries an explicit robots directive** (92 indexable with
+  `max-image-preview:large`, 6 `noindex, follow`). Four utility pages used to inject
+  their own `<meta name="robots">` via `<Fragment slot="head">` while `Layout` also
+  emitted one — two tags, conflicting intent. They now pass the `noindex` prop.
+- **New gate: `pnpm verify:seo`** (`scripts/verify-seo.mjs`), also inside `verify`.
+  It asserts robots/Discover, description bounds, canonicals, JSON-LD dates and
+  `//`-free URLs, article `BreadcrumbList`, sitemap exclusivity and real
+  AVIF/WebP in `dist/_astro`. **Do not weaken it to make a build pass** — every
+  assertion in it corresponds to a defect that shipped and that no other gate saw.
+- **Evidence:** `astro build` 141 pages, `tsc --noEmit` (front + CMS) clean,
+  `biome check .` 0 errors, `verify:seo` OK, `verify:cloudflare` **110 checks OK**,
+  16 other verifiers OK, built HTML re-inspected (robots counts, `+06:00` dates,
+  breadcrumbs, `SearchAction`).
+- **Known pre-existing failure, do not blame T-101:** `verify:site-name` fails on
+  `cms/src/components/admin/{BrandIcon,BrandLogo,DashboardWorkbench}.tsx` hardcoding
+  the display name. Reproduced on clean `HEAD` with the work stashed.
+- **Owner items still open:** deploy these five commits; decide whether
+  `media.shikkha24.com` being Cloudflare-served (uncacheable, `cf-cache-status:
+  DYNAMIC`, no `Cache-Control`) is acceptable, and whether it is R2 (rule 7 forbids
+  Cloudflare R2). Also pending from the audit: `lighthouserc.json` asserts LCP
+  3000 ms vs rule 9's 1500 ms and has no INP assertion; the recorded baseline
+  (perf 0.92, LCP 3,232 ms) should be re-measured now that images are fixed.
 
 - **T-101 approved 2026-12-12 by the owner (full plan R1–R5).** Read-only audit found
   and the owner approved fixing: `/search` indexability (no robots meta + a robots.txt

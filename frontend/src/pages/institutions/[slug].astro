@@ -25,6 +25,7 @@
 import Layout from '../../layouts/Layout.astro'
 import Breadcrumbs from '../../components/Breadcrumbs.astro'
 import { lexicalToHtml, lexicalToPlainText } from '../../lib/richtext'
+import { mediaUrl } from '../../lib/media'
 import { formatBnBd } from '../../lib/bangla-date'
 import { articleUrl } from '../../lib/url'
 import { clampDescription, composeDescription, yearBn } from '../../lib/seo'
@@ -98,6 +99,11 @@ const descHtml = lexicalToHtml(institution.description)
 const plainDescription = lexicalToPlainText(institution.description)
 
 const contact = institution.contact ?? {}
+/** The mark, when the relation resolved — a bare numeric id has no `url`. */
+const logoMedia =
+  institution.logo && typeof institution.logo === 'object'
+    ? (institution.logo as { url?: string })
+    : null
 const hasContact = Boolean(contact.address || contact.phone || contact.email || contact.mapUrl)
 const faculties = (institution.faculties ?? []).filter((f) => f.name)
 const admissionRows = (institution.admissionInfo ?? []).filter((r) => r.label && r.value)
@@ -135,10 +141,16 @@ const jsonLd = {
   alternateName: institution.nameEn ?? undefined,
   url: profileUrl,
   sameAs: institution.website ?? undefined,
-  // `logo` is read by Google's knowledge graph and by rich results; the CMS
-  // stores the mark on `institution.logo`.
-  logo: (institution.logo as { url?: string } | null)?.url ?? undefined,
-  image: (institution.logo as { url?: string } | null)?.url ?? undefined,
+  /**
+   * The institution mark, made absolute.
+   *
+   * Payload stores a relative `/api/media/file/…` on some records and an
+   * absolute `media.shikkha24.com/…` on others, so the raw value is not reliably
+   * a URL a knowledge graph can fetch. `mediaUrl()` normalizes both and returns
+   * `null` for an unresolved relation id, which is what `undefined` needs here.
+   */
+  logo: mediaUrl(logoMedia?.url) ?? undefined,
+  image: mediaUrl(logoMedia?.url) ?? undefined,
   foundingDate: institution.established ? String(institution.established) : undefined,
   address: contact.address
     ? { '@type': 'PostalAddress', streetAddress: contact.address, addressCountry: 'BD' }

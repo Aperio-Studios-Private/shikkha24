@@ -5969,8 +5969,8 @@ action needed.
 - **Fix:** Added `cms/src/lib/bangla-slug.ts` (`transliterateToSlug`) and wired it into `Articles.ts` `beforeValidate` hook so new Bengali articles receive keyword-rich ASCII slugs without breaking existing published URLs.
 - **GSC Diagnosis + SEO Plan:** Delivered full GSC root-cause analysis and tailored SEO execution prompt for the next agent.
 
-### 🟡 T-101 — Full Technical, On-Page & News SEO Audit + Implementation (owner-approved full plan 2026-12-12)
-- **Status:** `doing`
+### ✅ T-101 — Full Technical, On-Page & News SEO Audit + Implementation (DONE 2026-12-12)
+- **Status:** `done`
 - **Owner approval:** 2026-12-12 — “Approve full plan (R1–R5)”; `/search` handled by
   removing `Disallow: /search` and adding `noindex, follow`; `demo-*` handled by
   documentation + 301s (seed slugs unchanged because `demo-purge.ts` identifies demo
@@ -6006,6 +6006,73 @@ action needed.
   re-inspected; `_astro` contains hashed AVIF/WebP; article `og:image` is a 1200×630
   variant; no demo/staging URL in any sitemap; commits local only (no push/deploy
   without a separate owner instruction).
+- **DELIVERED (5 commits, each verified before commit):**
+  - `3d889f3` **R1** — `frontend/src/lib/seo.ts` (new: `ROBOTS_INDEXABLE`,
+    `ROBOTS_NOINDEX`, `clampDescription`, `composeDescription`, `yearBn`,
+    `absoluteUrl`); `Layout.astro` now emits **one robots directive on every page**
+    (`index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1`
+    or `noindex, follow`) plus `og:image:width/height/alt` and a clamped
+    description; `/search` passes `noindex`; `robots.txt` drops
+    `Disallow: /search` (keeps `/pagefind/`) so the noindex is crawlable;
+    `astro.config.mjs` `image.domains` gains `media.shikkha24.com` — **the single
+    highest-value fix**: `dist/_astro` went from **0 images** to 98 (28 AVIF,
+    56 WebP, 14 JPEG) and article `og:image` is now a real 1200×630 `/_astro`
+    variant instead of a raw 1376×768 CMS file; lead placeholder images are now
+    `eager` + `fetchpriority="high"`.
+  - `d3138e1` **R2** — `worker/redirects.ts` gains `legacyPrefixRedirect` and
+    `legacyArticleRedirect`; `worker/index.ts` calls them before the asset fetch,
+    with one shared `redirectTo()` (security headers + `no-store` kept) and one
+    `loadManifest()`. Every GSC `demo-*` URL now **301s** (`/institutions/demo-nsu`
+    → `/institutions`, `/study-abroad/demo-south-korea` → `/study-abroad`,
+    `/admission/*/demo-*` → `/category/admission`), and `/article/:slug` is a real
+    301 instead of a 200 meta-refresh. `verify:cloudflare` grew **110 checks**
+    (10 new, incl. negative controls such as `democracy-institute` not matching).
+  - `0deca2d` **R3** — year-aware, unique Bengali title/description on homepage,
+    article (title clamped to 52, description composed when the excerpt is <70
+    chars — one live article shipped 5), category, tag, archive, latest, author,
+    institutions, study-abroad, `/cgpa`, `/gpa`, `/scholarships`, `/deadlines`,
+    `/video`, `/exams`, `/circulars`, `/results` and the five E-E-A-T pages; the
+    `কানাডাএ` grammar bug is gone; the three empty hubs gained real Bengali intro
+    sections; `llms.txt` rewritten to the 8 real categories + working links; nav
+    group labels are `<p>` not `<h2>` (no heading before the `<h1>`); the category
+    page no longer repeats its `<h1>` as a hidden `<h2>`.
+  - `ea1387a` **R4** — `toDhakaIso()` in `bangla-date.ts` (offset **rounded to a
+    whole minute**; the raw `offsetMsAt` produced `+05:59.991…`, a malformed
+    offset that the new gate caught immediately). Applied to `NewsArticle`, the
+    `article:*` meta, `ImageGallery`, `LiveBlogPosting` and the news sitemap.
+    `SearchAction` is `…/search?q=` not `…//search`; article pages now emit
+    **BreadcrumbList** (the visible trail was hand-rolled and emitted none);
+    `publisher`/`isPartOf` share the homepage `@id`; institution `url` is our
+    profile and the official site is `sameAs` (+`logo`/`image` via `mediaUrl`);
+    ItemList URLs are absolute; 5 duplicate nested BreadcrumbLists removed;
+    `numberOfItems` matches the rendered slice; `/latest` and `/video` CollectionPages
+    enumerate their items; `speakable` names a selector that exists.
+  - `bf3e86f` **R5** — `scripts/verify-seo.mjs` (new, ~380 lines, wired as
+    `pnpm verify:seo` and into the aggregate `verify` chain): robots presence +
+    Discover tag, `/search` noindex *and* not robots-blocked, description bounds,
+    one absolute clean canonical per page, JSON-LD parses / `+06:00` dates / no
+    `//` URLs / article BreadcrumbList, sitemap exclusivity (no search/pagefind/
+    demo/staging, production origin, news namespace + `bn`), `llms.txt` links
+    resolved against the build, and `dist/_astro` really contains AVIF/WebP.
+    `verify-apache.mjs`' sentinel assertion was pinned to the old bare
+    `noindex"` string and was corrected to a prefix match.
+- **Evidence (all commands run, exit 0):** `astro build` **141 pages**;
+  `tsc --noEmit` frontend + CMS clean; `biome check .` **0 errors**;
+  `verify:seo` OK; `verify:cloudflare` **110 checks OK**; and a 16-verifier sweep
+  (`bookmarks, gpa, cgpa, client-ip, sqlite-wal, cms-bundle, origins,
+  pnpm-fallback, host-extract, cpanel-deploy, deploy-mode, deploy-inputs, backup,
+  search-init, ad-split, prayer-times`) all OK; `verify:build-output`,
+  `verify:links`, `verify:dark-tokens` (9/9), `verify:touch-targets`,
+  `verify:apache`, `verify:news-sitemap`-adjacent checks pass. Built HTML re-read
+  for robots counts (92 indexable / 6 noindex), article dates
+  (`2026-11-18T17:01:07+06:00`), breadcrumbs and the SearchAction URL.
+- **Known pre-existing failure, NOT caused by T-101:** `verify:site-name` fails on
+  three CMS admin components (`BrandIcon.tsx:12`, `BrandLogo.tsx:9`,
+  `DashboardWorkbench.tsx:382`) that hardcode the display name. Confirmed by
+  running it on clean `HEAD` with the work stashed — it fails identically. Left
+  alone under the surgical-scope rule; it is a CMS admin concern, not SEO.
+- **Not pushed / not deployed.** Five local commits await the owner's deploy.
+  The media-host cache gap and the R2 question (rule 7) are recorded for the owner.
 
 ### ✅ T-99 — Article Detail Page (`[category]/[id]/[slug].astro`) Audit & Fixes (DONE 2026-12-12)
 - **Status:** `done`
