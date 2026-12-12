@@ -163,6 +163,55 @@ export function getDhakaDate(iso: string | Date): string {
   return dhakaIsoFormatter.format(d)
 }
 
+/** Shared formatter that yields a full `YYYY-MM-DD HH:mm:ss` in Dhaka time. */
+const dhakaDateTimeFormatter = new Intl.DateTimeFormat('en-CA', {
+  timeZone: DHAKA_TZ,
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+  hour12: false,
+})
+
+/**
+ * ISO-8601 timestamp in Asia/Dhaka, e.g. `2026-11-18T17:01:07+06:00`.
+ *
+ * ## Why not `toISOString()`
+ *
+ * The CMS stores UTC, and `new Date(value).toISOString()` renders `…Z`. That is
+ * valid ISO-8601 and Google accepts it, but the project's schema contract is
+ * `+06:00`: every visible date on the site is Dhaka time, and a structured-data
+ * timestamp that disagrees with the page's own byline is a parity defect waiting
+ * to be reported. The offset is measured from the zone (via {@link offsetMsAt})
+ * rather than hard-coded, so it stays correct if the zone rule ever changes.
+ *
+ * @param value CMS timestamp (ISO string) or a Date.
+ * @returns `undefined` for an unparseable value, so callers can omit the field.
+ */
+export function toDhakaIso(value: string | Date): string | undefined {
+  const d = typeof value === 'string' ? new Date(value) : value
+  if (Number.isNaN(d.getTime())) return undefined
+
+  const parts = dhakaDateTimeFormatter.formatToParts(d)
+  const field = (type: Intl.DateTimeFormatPartTypes): string =>
+    parts.find((p) => p.type === type)?.value ?? ''
+
+  // Some ICU builds render midnight as hour `24`; ISO-8601 wants `00`.
+  const hour = field('hour') === '24' ? '00' : field('hour')
+  const offsetMinutes = offsetMsAt(d, DHAKA_TZ) / 60_000
+  const sign = offsetMinutes >= 0 ? '+' : '-'
+  const absolute = Math.abs(offsetMinutes)
+  const offset = `${String(Math.floor(absolute / 60)).padStart(2, '0')}:${String(
+    absolute % 60,
+  ).padStart(2, '0')}`
+
+  return `${field('year')}-${field('month')}-${field('day')}T${hour}:${field('minute')}:${field(
+    'second',
+  )}${sign}${offset}`
+}
+
 /**
  * How far ahead of UTC a timezone is, at a given instant, in milliseconds.
  *

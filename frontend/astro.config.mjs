@@ -45,9 +45,25 @@ export default defineConfig({
    * every publish. Revisit if the archive reaches the hundreds.
    */
   image: {
-    // `domains` is the narrower, more explicit form and forbids wildcards. The CMS
-    // origin is the only external image source this site has.
-    domains: ['cms.shikkha24.com'],
+    /**
+     * Every host the CMS serves media from.
+     *
+     * `cms.shikkha24.com` is the Payload origin and was the only entry — but the
+     * storage/API split put the actual files on `media.shikkha24.com` (the
+     * `Media.url` field is absolute and points there). Astro does not throw for a
+     * host it does not allow: `isRemoteAllowed()` returns false and `getURL()`
+     * hands back the ORIGINAL url for every width and format. The symptom was
+     * therefore silent and expensive — `dist/_astro` contained **0 images**, every
+     * `srcset` candidate was the same raw JPEG, the 64px blur fill re-downloaded
+     * the full original, and `og:image` was a raw 1376×768 file instead of the
+     * 1200×630 variant the article template asks for (T-101 audit, 2026-12-12).
+     *
+     * `domains` stays the narrow, explicit form (it forbids wildcards); adding the
+     * second host is what re-enables AVIF/WebP, responsive widths and the share
+     * crop. Verified after the fix by the presence of hashed image files in
+     * `dist/_astro` and by `verify-seo`.
+     */
+    domains: ['cms.shikkha24.com', 'media.shikkha24.com'],
   },
 
   build: {

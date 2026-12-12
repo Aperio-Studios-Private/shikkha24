@@ -47,10 +47,20 @@ interface Props {
   class?: string
   /** Logo height in px. Cards want a smaller mark than a hero. */
   markHeight?: number
+  /** Load the readable mark immediately when it sits above the fold. */
+  loading?: 'eager' | 'lazy'
+  /** Fetch priority for the readable mark; `high` on the homepage lead. */
+  fetchpriority?: 'high' | 'low' | 'auto'
 }
 
 
-const { settings: passed, class: className = '', markHeight = 48 } = Astro.props
+const {
+  settings: passed,
+  class: className = '',
+  markHeight = 48,
+  loading = 'lazy',
+  fetchpriority = 'auto',
+} = Astro.props
 
 /**
  * `getSiteSettings()` is safe to call per instance: it caches the in-flight
@@ -126,7 +136,8 @@ const width = Math.round((markWidth / markHeightAttr) * markHeight)
           class="relative h-auto w-auto max-w-[52%] object-contain drop-shadow-sm"
           style={`max-height:${Math.round(markHeight * 1.35)}px`}
           decoding="async"
-          loading="lazy"
+          loading={loading}
+          fetchpriority={fetchpriority}
         />
       </>
     )
@@ -170,4 +181,3 @@ const width = Math.round((markWidth / markHeightAttr) * markHeight)
     font-size: clamp(10px, 18cqw, 88px);
   }
 </style>
-

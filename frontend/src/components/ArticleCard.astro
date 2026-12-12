@@ -182,7 +182,12 @@ const imageSizes = sizes ?? (isStacked ? '(min-width: 1024px) 800px, 100vw' : '9
             class="h-full w-full"
           />
         ) : (
-          <ArticlePlaceholder class="h-full w-full" markHeight={isStacked ? 56 : 32} />
+          <ArticlePlaceholder
+            class="h-full w-full"
+            markHeight={isStacked ? 56 : 32}
+            loading={isLead ? 'eager' : 'lazy'}
+            fetchpriority={isLead ? 'high' : 'auto'}
+          />
         )}
       </div>
     }
