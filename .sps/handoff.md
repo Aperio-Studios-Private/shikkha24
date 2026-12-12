@@ -73,6 +73,10 @@
 
 ## ⭐ START HERE — 2026-12-12 (T-92 ✅ DONE: Neon → Supabase DB rotation live).
 
+- **T-102 ✅ DONE (2026-12-12):** Fixed Facebook OG share preview cropping + stale article slug 404s:
+  1. Added `composeOgCard` (1200×630 landscape, `1.91:1`) in `cms/src/lib/id-card.ts` + `GET /api/og-card/:articleId.png` in `cms/src/endpoints/id-card.ts` (sharing `serveArticleCard` with `photocardEndpoint` so the 1200×1200 `/api/photocard/:id.png` remains unchanged), and pointed imageless articles in `frontend/src/pages/[category]/[id]/[slug].astro` to `/api/og-card/:id.png` matching `og:image:width=1200` / `og:image:height=630`.
+  2. Verified all 21 articles are intact in Supabase & `sitemap.xml` (zero lost in Neon → Supabase migration). Added `id:<n>` fallback keys in `frontend/src/pages/redirects.json.ts` + `frontend/worker/redirects.ts` so stale slugs on valid article IDs (e.g. `/exams-results/15/post-1ycfto`) `301`-redirect to their current canonical URL (`/exams-results/15/hscalim-post-1ycfto`).
+  3. Verified via `pnpm run lint`, `pnpm run typecheck`, `pnpm run verify:cloudflare` (110 checks), `pnpm --filter @shikkha24/frontend build` (141 pages), and `pnpm --filter @shikkha24/cms build`.
 - **T-101 ✅ DONE (2026-12-12):** Unblocked GitHub Actions `CI` (`Dependency audit`) and `Deploy (Cloudflare)`: updated `pnpm-workspace.yaml` overrides (`dompurify@3.4.8` → `3.5.1`, `cross-spawn@7.0.6` → `7.1.2`, `ws@7.5.13` → `7.5.14`, `ws@8.21.0`/`ws@8.21.3` → `8.23.2`) and regenerated `pnpm-lock.yaml`. Verified `pnpm audit --audit-level=high`, `pnpm run lint`, and `pnpm run typecheck` all exit `0`.
 - **T-100 ✅ DONE (2026-12-12):** GSC SEO diagnosis (`2026-10-14`..`2026-12-10`), slug root-cause fix (`cms/src/lib/bangla-slug.ts` phonetic Bengali → ASCII transliterator wired into `cms/src/collections/Articles.ts` `beforeValidate` so Bengali-only headlines no longer produce `post-xxxxxx`), and tailored Master SEO Execution Plan + prompt prepared for the next agent. Verified via `pnpm --filter @shikkha24/cms lint`, `pnpm run typecheck:cms`, and Node `--experimental-strip-types` transliteration check.
 

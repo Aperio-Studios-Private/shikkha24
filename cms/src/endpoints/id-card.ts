@@ -3,6 +3,7 @@ import { json } from '../lib/http'
 import {
   articleUrlFor,
   composeIdCard,
+  composeOgCard,
   composePhotocard,
   type IdCardAuthor,
   isFontAvailable,
@@ -186,77 +187,81 @@ const idCardEndpoint: Endpoint = {
  * `:articleId` is the Payload row id (the shortlink `/a/:id` already uses it).
  * Only published articles produce a card — a draft has no canonical URL yet.
  */
+async function serveArticleCard(
+  req: PayloadRequest,
+  compose: (article: PhotocardArticle) => Promise<Buffer>,
+): Promise<Response> {
+  const id = String(req.routeParams?.articleId ?? '').trim()
+  if (!/^\d+$/.test(id)) return json({ error: 'কার্ড পাওয়া যায়নি।' }, 404)
+
+  const article = await req.payload.findByID({
+    collection: 'articles',
+    id,
+    depth: 2,
+    overrideAccess: true,
+  })
+  // `?.` covers the not-found case too: `undefined !== 'published'` is true,
+  // so a missing article answers 404 here without a second null check.
+  if (article?._status !== 'published') {
+    return json({ error: 'কার্ড পাওয়া যায়নি।' }, 404)
+  }
+
+  // ⚠️ Checked BEFORE the render, and it fails in milliseconds rather than
+  // seconds. Without it this handler walked into sharp and returned its 503
+  // after ~3.8s of libvips fork-retry — see `isSharpAvailable`. Reporter IDs
+  // are enumerable, so that delay was a thread-exhaustion vector behind a
+  // public route.
+  if (!(await isSharpAvailable())) {
+    return json({ error: 'কার্ড তৈরির সুবিধা এই সার্ভারে চালু নেই।' }, 503)
+  }
+  if (!(await isFontAvailable())) {
+    return json({ error: 'কার্ড তৈরির ফন্ট পাওয়া যায়নি।' }, 503)
+  }
+
+  const { siteName, logoUrl } = await brandFor(req)
+
+  const category =
+    typeof article.category === 'object' && article.category !== null
+      ? (article.category.nameBn as string | undefined)
+      : undefined
+  const photoFilename =
+    typeof article.featuredImage === 'object' && article.featuredImage !== null
+      ? (article.featuredImage.filename as string | undefined)
+      : undefined
+
+  const slugPart = String(article.slug ?? '')
+  const categorySlug =
+    typeof article.category === 'object' && article.category !== null
+      ? (article.category.slug as string | undefined)
+      : undefined
+  const canonical = articleUrlFor(categorySlug, article.id, slugPart)
+
+  const card: PhotocardArticle = {
+    title: String(article.title ?? ''),
+    categoryName: category ?? null,
+    publishedAt: (article.publishedAt as string | null) ?? null,
+    photoFilename: photoFilename ?? null,
+    canonicalUrl: canonical,
+    siteName,
+    logoUrl,
+  }
+
+  const png_ = await compose(card)
+  const updated = new Date(article.updatedAt as string).getTime()
+  return png(png_, Number.isFinite(updated) ? updated : undefined)
+}
+
 const photocardEndpoint: Endpoint = {
   path: '/photocard/:articleId.png',
   method: 'get',
-  handler: async (req: PayloadRequest): Promise<Response> => {
-    const id = String(req.routeParams?.articleId ?? '').trim()
-    if (!/^\d+$/.test(id)) return json({ error: 'কার্ড পাওয়া যায়নি।' }, 404)
-
-    const article = await req.payload.findByID({
-      collection: 'articles',
-      id,
-      depth: 2,
-      overrideAccess: true,
-    })
-    // `?.` covers the not-found case too: `undefined !== 'published'` is true,
-    // so a missing article answers 404 here without a second null check.
-    if (article?._status !== 'published') {
-      return json({ error: 'কার্ড পাওয়া যায়নি।' }, 404)
-    }
-
-    // ⚠️ Checked BEFORE the render, and it fails in milliseconds rather than
-    // seconds. Without it this handler walked into sharp and returned its 503
-    // after ~3.8s of libvips fork-retry — see `isSharpAvailable`. Reporter IDs
-    // are enumerable, so that delay was a thread-exhaustion vector behind a
-    // public route.
-    if (!(await isSharpAvailable())) {
-      return json({ error: 'কার্ড তৈরির সুবিধা এই সার্ভারে চালু নেই।' }, 503)
-    }
-    if (!(await isFontAvailable())) {
-      return json({ error: 'কার্ড তৈরির ফন্ট পাওয়া যায়নি।' }, 503)
-    }
-
-    const { siteName, logoUrl } = await brandFor(req)
-
-    const category =
-      typeof article.category === 'object' && article.category !== null
-        ? (article.category.nameBn as string | undefined)
-        : undefined
-    const photoFilename =
-      typeof article.featuredImage === 'object' && article.featuredImage !== null
-        ? (article.featuredImage.filename as string | undefined)
-        : undefined
-
-    const slugPart = String(article.slug ?? '')
-    const categorySlug =
-      typeof article.category === 'object' && article.category !== null
-        ? (article.category.slug as string | undefined)
-        : undefined
-    /**
-     * The article's canonical URL, printed as the QR target on the photocard.
-     *
-     * Reads `PUBLIC_SITE_URL` via `siteOrigin()` — the same helper the OAuth
-     * and CORS code uses. This was hardcoded to `https://shikkha24.com`, which
-     * meant a staging or preview deployment printed a QR pointing at production,
-     * and a domain change silently invalidated every card.
-     */
-    const canonical = articleUrlFor(categorySlug, article.id, slugPart)
-
-    const card: PhotocardArticle = {
-      title: String(article.title ?? ''),
-      categoryName: category ?? null,
-      publishedAt: (article.publishedAt as string | null) ?? null,
-      photoFilename: photoFilename ?? null,
-      canonicalUrl: canonical,
-      siteName,
-      logoUrl,
-    }
-
-    const png_ = await composePhotocard(card)
-    const updated = new Date(article.updatedAt as string).getTime()
-    return png(png_, Number.isFinite(updated) ? updated : undefined)
-  },
+  handler: (req: PayloadRequest) => serveArticleCard(req, composePhotocard),
 }
 
-export const cardEndpoints: Endpoint[] = [idCardEndpoint, photocardEndpoint]
+/** 1200×630 (1.91:1) landscape Open Graph card for social link previews. */
+const ogCardEndpoint: Endpoint = {
+  path: '/og-card/:articleId.png',
+  method: 'get',
+  handler: (req: PayloadRequest) => serveArticleCard(req, composeOgCard),
+}
+
+export const cardEndpoints: Endpoint[] = [idCardEndpoint, photocardEndpoint, ogCardEndpoint]

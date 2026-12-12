@@ -177,6 +177,9 @@ const photo = resolveCmsImage(article.featuredImage, article.title)
  * `/og-default.png`.
  */
 let socialImage: string | undefined
+/** Intrinsic size of whatever `socialImage` ends up being — see below. */
+let socialWidth = 1200
+let socialHeight = 630
 if (photo?.src && /^https?:\/\//i.test(photo.src)) {
   try {
     const og = await getImage({
@@ -192,11 +195,22 @@ if (photo?.src && /^https?:\/\//i.test(photo.src)) {
     socialImage = new URL(og.src, Astro.site ?? Astro.url).href
   } catch {
     // A failed encode must never break the build — the raw URL is the fallback.
+    // The photo's own true dimensions are declared with it, because claiming
+    // 1200×630 for a 1376×768 file is exactly the kind of wrong metadata a
+    // scraper uses to crop the preview badly.
     socialImage = photo.src
+    socialWidth = photo.width
+    socialHeight = photo.height
   }
 }
 if (!socialImage) {
-  socialImage = cmsOrigin ? `${cmsOrigin}/api/photocard/${article.id}.png` : undefined
+  // The branded photocard is **1200×1200**, not 1200×630. Declaring the
+  // standard share size for a square image is a metadata lie: X and Facebook
+  // crop to the declared box, so the card's top and bottom (its wordmark and
+  // URL) were being cut off. The real shape is declared instead.
+  socialImage = cmsOrigin ? `${cmsOrigin}/api/og-card/${article.id}.png` : undefined
+  socialWidth = 1200
+  socialHeight = 1200
 }
 
 const published = article.publishedAt

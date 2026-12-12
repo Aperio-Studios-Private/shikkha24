@@ -1040,6 +1040,168 @@ export async function composePhotocard(article: PhotocardArticle): Promise<Buffe
     .toBuffer()
 }
 
+/**
+ * Compose a 1200×630 (1.91:1) landscape Open Graph card for Facebook, X,
+ * LinkedIn, and Google Discover when an article has no featured photo.
+ *
+ * Uses the exact 1.91:1 ratio social scrapers expect so headlines and brand
+ * lockups are never center-cropped out of a 1:1 square photocard.
+ */
+export async function composeOgCard(article: PhotocardArticle): Promise<Buffer> {
+  const W = 1200
+  const H = 630
+  const MARGIN = 64
+
+  if (!fontPath()) {
+    throw new Error(
+      'Bengali font not found — run scripts/fetch-fonts.mjs or copy the font into cms/fonts/.',
+    )
+  }
+
+  const layers: Array<{ input: Buffer; left: number; top: number }> = []
+  const file = article.photoFilename ? mediaFilePath(article.photoFilename) : null
+  const bg = file
+    ? await sharp(file).resize(W, H, { fit: 'cover' }).modulate({ brightness: 0.18 }).toBuffer()
+    : await rectLayer(W, H, CHARCOAL)
+  layers.push({ input: bg, left: 0, top: 0 })
+  layers.push({ input: await rectLayer(W, 8, BRAND_RED), left: 0, top: 0 })
+
+  const SIZE_CATEGORY = 24
+  const SIZE_TITLE = 44
+  const TITLE_LINE = Math.round(SIZE_TITLE * 1.48)
+  const TITLE_MAX_LINES = 3
+  const SIZE_NAME = 44
+  const SIZE_DATE = 24
+  const MIN_BLOCK_GAP = 22
+  const MIN_V_PAD = 44
+
+  interface OgBlock {
+    layers: Array<{ input: Buffer; left: number; top: number }>
+    inkHeight: number
+  }
+  const blocks: OgBlock[] = []
+  const rel = (input: Buffer, left: number, top: number) => ({ input, left, top })
+
+  if (article.categoryName) {
+    const chipH = Math.round(SIZE_CATEGORY * 1.85)
+    const CHIP_PAD_X = 24
+    const chipText = await textLayer(article.categoryName, {
+      size: SIZE_CATEGORY,
+      color: WHITE,
+      width: W - MARGIN * 2,
+      weight: 700,
+    })
+    const chipTextSize = await layerSize(chipText)
+    const chipW = chipTextSize.width + CHIP_PAD_X * 2
+    const chipLeft = MARGIN + Math.max(0, Math.round((W - MARGIN * 2 - chipW) / 2))
+    blocks.push({
+      layers: [
+        rel(await rectLayer(chipW, chipH, BRAND_RED), chipLeft, 0),
+        rel(chipText, chipLeft + CHIP_PAD_X, Math.round((chipH - chipTextSize.height) / 2)),
+      ],
+      inkHeight: chipH,
+    })
+  }
+
+  const titleWidth = W - MARGIN * 2
+  const measureTitle = async (candidate: string) =>
+    layerSize(
+      await textLayer(candidate, {
+        size: SIZE_TITLE,
+        color: WHITE,
+        width: titleWidth,
+        weight: 700,
+      }),
+    )
+  const titleText = await fitHeadline(
+    article.title,
+    { size: SIZE_TITLE, color: WHITE, width: titleWidth, weight: 700, lineHeight: TITLE_LINE },
+    TITLE_MAX_LINES,
+    measureTitle,
+  )
+  const title = await textLayer(titleText, {
+    size: SIZE_TITLE,
+    color: WHITE,
+    width: titleWidth,
+    weight: 700,
+    maxHeight: TITLE_LINE * TITLE_MAX_LINES,
+  })
+  const titleSize = await layerSize(title)
+  const titleInk = await inkExtent(title)
+  blocks.push({
+    layers: [
+      rel(
+        title,
+        MARGIN + Math.max(0, Math.round((titleWidth - titleSize.width) / 2)),
+        -titleInk.top,
+      ),
+    ],
+    inkHeight: titleInk.height,
+  })
+
+  const LOGO = Math.round(SIZE_NAME * 1.1)
+  const LOGO_GAP = 14
+  const nameLayer = await textLayer(article.siteName, {
+    size: SIZE_NAME,
+    color: WHITE,
+    width: W - MARGIN * 2 - LOGO - LOGO_GAP,
+    weight: 700,
+  })
+  const nameSize = await layerSize(nameLayer)
+  const nameInk = await inkExtent(nameLayer)
+  const logo = article.logoUrl ? await logoLayer(article.logoUrl, LOGO) : null
+  const logoInk = logo ? await inkExtent(logo) : { top: 0, height: 0 }
+  const lockupW = nameSize.width + (logo ? LOGO + LOGO_GAP : 0)
+  const lockupLeft = MARGIN + Math.max(0, Math.round((W - MARGIN * 2 - lockupW) / 2))
+  const lockupInk = Math.max(nameInk.height, logo ? logoInk.height : 0)
+  blocks.push({
+    layers: [
+      ...(logo
+        ? [rel(logo, lockupLeft, Math.round((lockupInk - logoInk.height) / 2) - logoInk.top)]
+        : []),
+      rel(
+        nameLayer,
+        lockupLeft + (logo ? LOGO + LOGO_GAP : 0),
+        Math.round((lockupInk - nameInk.height) / 2) - nameInk.top,
+      ),
+    ],
+    inkHeight: lockupInk,
+  })
+
+  if (article.publishedAt) {
+    const date = formatBnBd(article.publishedAt, { day: 'numeric', month: 'long', year: 'numeric' })
+    const dateLayer = await textLayer(date, {
+      size: SIZE_DATE,
+      color: '#CBD5E1',
+      width: W - MARGIN * 2,
+    })
+    const dateInk = await inkExtent(dateLayer)
+    blocks.push({
+      layers: [rel(dateLayer, await centreLeft(dateLayer, W, MARGIN), -dateInk.top)],
+      inkHeight: dateInk.height,
+    })
+  }
+
+  const contentH = blocks.reduce((sum, b) => sum + b.inkHeight, 0)
+  const gaps = Math.max(0, blocks.length - 1)
+  const perGap = gaps > 0 ? Math.min(Math.floor((H - MIN_V_PAD * 2 - contentH) / gaps), 48) : 0
+  const blockGap = MIN_BLOCK_GAP + Math.max(0, perGap)
+  const stackH = contentH + blockGap * gaps
+  let cursor = Math.max(MIN_V_PAD, Math.round((H - stackH) / 2))
+
+  for (const block of blocks) {
+    for (const layer of block.layers) {
+      layers.push({ ...layer, top: cursor + layer.top })
+    }
+    cursor += block.inkHeight + blockGap
+  }
+
+  return sharp({ create: { width: W, height: H, channels: 4, background: CHARCOAL } })
+    .composite(layers)
+    .png()
+    .toBuffer()
+}
+
 /** `true` when the font is loadable — lets the endpoint answer 503 cleanly. */
 export async function isFontAvailable(): Promise<boolean> {
   await ensureFontconfig()

@@ -5957,6 +5957,16 @@ action needed.
 - **Scope:** `ArticleCard.astro` (removed outer border/bg/padding; `default` uses `border-b border-rule pb-4`; stacked `lead`/`feature` use `pt-3 sm:pt-4`), `CategorySection.astro` (`divide-y` on compact stack), `index.astro` (`divide-y` on hero medium stack).
 - **Verification:** `biome check .` (0 errors), `tsc --noEmit` (0 errors), `verify:dark-tokens` (9/9), `astro build` (141 pages), `verify:touch-targets` (PASS), `verify:build-output` (PASS), and `verify:links` (PASS, 8,163 links).
 
+### ✅ T-102 — Fix Facebook 1200×630 OG Preview & Stale Article Slug 301 Redirects (DONE 2026-12-12)
+- **Status:** `done`
+- **Root causes:**
+  1. Imageless articles used `/api/photocard/:id.png` (`1200×1200` square) as `og:image` while declaring `1200×630`, causing Facebook to center-crop the headline and logo.
+  2. All 21 articles are present in Supabase & `sitemap.xml` (zero data loss from Neon → Supabase), but old shared URLs whose slug was later renamed (e.g. `/exams-results/15/post-1ycfto` → `hscalim-post-1ycfto`) returned `404` because `redirects.json` only keyed by current slug.
+- **Fixes:**
+  1. Added `composeOgCard` (1200×630 landscape) in `cms/src/lib/id-card.ts` + `GET /api/og-card/:articleId.png` in `cms/src/endpoints/id-card.ts`, and wired `frontend/src/pages/[category]/[id]/[slug].astro` to it.
+  2. Added `id:<n>` fallback keys in `frontend/src/pages/redirects.json.ts` + `frontend/worker/redirects.ts`.
+- **Verification:** `pnpm run lint` (0 errors), `pnpm run typecheck` (0 errors), `pnpm run verify:cloudflare` (110 checks), `frontend build` (141 pages), and `cms build`.
+
 ### ✅ T-101 — Fix GitHub Actions CI `Dependency audit` Failure (DONE 2026-12-12)
 - **Status:** `done`
 - **Root cause:** `CI` failed at `pnpm audit --audit-level=high` (blocking `Deploy (Cloudflare)` via `wait-for-ci.mjs`) due to newly published advisories on `cross-spawn@7.0.6` (critical/high), `ws@7.5.13` & `8.21.0`/`8.21.3` (high), and `dompurify@3.4.17` (high).
@@ -6087,6 +6097,16 @@ action needed.
   8. `ArticleCard.astro`: Added `aria-label={article.title}` on card `<a>` so screen readers announce the headline.
 - **Verification:** `biome check .` (0 errors), `tsc --noEmit` (0 errors), `verify:dark-tokens` (9/9), `astro build` (141 pages), `verify:touch-targets` (PASS), `verify:build-output` (PASS), and `verify:links` (PASS, 8,163 links).
 
+### ✅ T-102 — Fix Facebook 1200×630 OG Preview & Stale Article Slug 301 Redirects (DONE 2026-12-12)
+- **Status:** `done`
+- **Root causes:**
+  1. Imageless articles used `/api/photocard/:id.png` (`1200×1200` square) as `og:image` while declaring `1200×630`, causing Facebook to center-crop the headline and logo.
+  2. All 21 articles are present in Supabase & `sitemap.xml` (zero data loss from Neon → Supabase), but old shared URLs whose slug was later renamed (e.g. `/exams-results/15/post-1ycfto` → `hscalim-post-1ycfto`) returned `404` because `redirects.json` only keyed by current slug.
+- **Fixes:**
+  1. Added `composeOgCard` (1200×630 landscape) in `cms/src/lib/id-card.ts` + `GET /api/og-card/:articleId.png` in `cms/src/endpoints/id-card.ts`, and wired `frontend/src/pages/[category]/[id]/[slug].astro` to it.
+  2. Added `id:<n>` fallback keys in `frontend/src/pages/redirects.json.ts` + `frontend/worker/redirects.ts`.
+- **Verification:** `pnpm run lint` (0 errors), `pnpm run typecheck` (0 errors), `pnpm run verify:cloudflare` (110 checks), `frontend build` (141 pages), and `cms build`.
+
 ### ✅ T-101 — Fix GitHub Actions CI `Dependency audit` Failure (DONE 2026-12-12)
 - **Status:** `done`
 - **Root cause:** `CI` failed at `pnpm audit --audit-level=high` (blocking `Deploy (Cloudflare)` via `wait-for-ci.mjs`) due to newly published advisories on `cross-spawn@7.0.6` (critical/high), `ws@7.5.13` & `8.21.0`/`8.21.3` (high), and `dompurify@3.4.17` (high).
@@ -6122,6 +6142,16 @@ action needed.
 - **Scope:** `ArticleCard.astro` (removed outer border/bg/padding; `default` uses `border-b border-rule pb-4`; stacked `lead`/`feature` use `pt-3 sm:pt-4`), `CategorySection.astro` (`divide-y` on compact stack), `index.astro` (`divide-y` on hero medium stack).
 - **Verification:** `biome check .` (0 errors), `tsc --noEmit` (0 errors), `verify:dark-tokens` (9/9), `astro build` (141 pages), `verify:touch-targets` (PASS), `verify:build-output` (PASS), and `verify:links` (PASS, 8,163 links).
 
+### ✅ T-102 — Fix Facebook 1200×630 OG Preview & Stale Article Slug 301 Redirects (DONE 2026-12-12)
+- **Status:** `done`
+- **Root causes:**
+  1. Imageless articles used `/api/photocard/:id.png` (`1200×1200` square) as `og:image` while declaring `1200×630`, causing Facebook to center-crop the headline and logo.
+  2. All 21 articles are present in Supabase & `sitemap.xml` (zero data loss from Neon → Supabase), but old shared URLs whose slug was later renamed (e.g. `/exams-results/15/post-1ycfto` → `hscalim-post-1ycfto`) returned `404` because `redirects.json` only keyed by current slug.
+- **Fixes:**
+  1. Added `composeOgCard` (1200×630 landscape) in `cms/src/lib/id-card.ts` + `GET /api/og-card/:articleId.png` in `cms/src/endpoints/id-card.ts`, and wired `frontend/src/pages/[category]/[id]/[slug].astro` to it.
+  2. Added `id:<n>` fallback keys in `frontend/src/pages/redirects.json.ts` + `frontend/worker/redirects.ts`.
+- **Verification:** `pnpm run lint` (0 errors), `pnpm run typecheck` (0 errors), `pnpm run verify:cloudflare` (110 checks), `frontend build` (141 pages), and `cms build`.
+
 ### ✅ T-101 — Fix GitHub Actions CI `Dependency audit` Failure (DONE 2026-12-12)
 - **Status:** `done`
 - **Root cause:** `CI` failed at `pnpm audit --audit-level=high` (blocking `Deploy (Cloudflare)` via `wait-for-ci.mjs`) due to newly published advisories on `cross-spawn@7.0.6` (critical/high), `ws@7.5.13` & `8.21.0`/`8.21.3` (high), and `dompurify@3.4.17` (high).
@@ -6146,6 +6176,16 @@ action needed.
   7. `[slug].astro`: Omitted oversized `792×445px` `ArticlePlaceholder` on imageless articles so prose is above the fold; added vertical dividers in byline; `rounded-sm` + `min-h-12` tag chips.
   8. `ArticleCard.astro`: Added `aria-label={article.title}` on card `<a>` so screen readers announce the headline.
 - **Verification:** `biome check .` (0 errors), `tsc --noEmit` (0 errors), `verify:dark-tokens` (9/9), `astro build` (141 pages), `verify:touch-targets` (PASS), `verify:build-output` (PASS), and `verify:links` (PASS, 8,163 links).
+
+### ✅ T-102 — Fix Facebook 1200×630 OG Preview & Stale Article Slug 301 Redirects (DONE 2026-12-12)
+- **Status:** `done`
+- **Root causes:**
+  1. Imageless articles used `/api/photocard/:id.png` (`1200×1200` square) as `og:image` while declaring `1200×630`, causing Facebook to center-crop the headline and logo.
+  2. All 21 articles are present in Supabase & `sitemap.xml` (zero data loss from Neon → Supabase), but old shared URLs whose slug was later renamed (e.g. `/exams-results/15/post-1ycfto` → `hscalim-post-1ycfto`) returned `404` because `redirects.json` only keyed by current slug.
+- **Fixes:**
+  1. Added `composeOgCard` (1200×630 landscape) in `cms/src/lib/id-card.ts` + `GET /api/og-card/:articleId.png` in `cms/src/endpoints/id-card.ts`, and wired `frontend/src/pages/[category]/[id]/[slug].astro` to it.
+  2. Added `id:<n>` fallback keys in `frontend/src/pages/redirects.json.ts` + `frontend/worker/redirects.ts`.
+- **Verification:** `pnpm run lint` (0 errors), `pnpm run typecheck` (0 errors), `pnpm run verify:cloudflare` (110 checks), `frontend build` (141 pages), and `cms build`.
 
 ### ✅ T-101 — Fix GitHub Actions CI `Dependency audit` Failure (DONE 2026-12-12)
 - **Status:** `done`

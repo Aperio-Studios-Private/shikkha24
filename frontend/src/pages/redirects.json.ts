@@ -27,9 +27,13 @@ export const GET: APIRoute = async () => {
   const map: Record<string, string> = {}
   for (const p of paths) {
     if (!p.slug) continue
-    map[p.slug] = p.categorySlug
+    const canonical = p.categorySlug
       ? articleUrl({ id: p.id, slug: p.slug, category: { slug: p.categorySlug } })
       : `/article/${p.slug}`
+    map[p.slug] = canonical
+    // Also key by numeric ID so editing an article's slug or category in the CMS
+    // never breaks previously shared links (e.g. old Facebook posts).
+    map[`id:${p.id}`] = canonical
   }
 
   return new Response(JSON.stringify(map), {

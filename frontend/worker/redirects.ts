@@ -44,7 +44,7 @@ export function needsCanonicalHost(protocol: string, host: string): boolean {
  *
  * @param pathname - The request path, no query string.
  */
-export function articleSlugFromStalePath(pathname: string): string | null {
+function articlePartsFromStalePath(pathname: string): { id: string; slug: string } | null {
   const m = /^\/([^/]+)\/(\d+)\/([^/?#]+)\/?$/.exec(pathname)
   if (!m) return null
   // A malformed percent-sequence throws URIError; this runs in the Worker's
@@ -52,29 +52,38 @@ export function articleSlugFromStalePath(pathname: string): string | null {
   // of a 404 (pentest 2026-10-29, L4). An undecodable slug cannot match the
   // manifest anyway — treat it as "no slug".
   try {
-    return decodeURIComponent(m[3])
+    return { id: m[2], slug: decodeURIComponent(m[3]) }
   } catch {
     return null
   }
+}
+
+export function articleSlugFromStalePath(pathname: string): string | null {
+  return articlePartsFromStalePath(pathname)?.slug ?? null
 }
 
 /**
  * The redirect target for a stale article path, or `null`.
  *
  * @param pathname - The 404ing request path.
- * @param manifest - The parsed `redirects.json` (slug → canonical path).
+ * @param manifest - The parsed `redirects.json` (slug or `id:<n>` → canonical path).
  */
 export function staleArticleRedirect(
   pathname: string,
   manifest: Record<string, string>,
 ): string | null {
-  const slug = articleSlugFromStalePath(pathname)
-  if (!slug) return null
+  const parts = articlePartsFromStalePath(pathname)
+  if (!parts) return null
   // A `__proto__`/`constructor` slug would read from Object.prototype instead
   // of the manifest's own keys. Own-property check keeps the manifest the only
   // source (pentest 2026-10-29, L4 hardening).
-  if (!Object.hasOwn(manifest, slug)) return null
-  const target = manifest[slug]
+  const key = Object.hasOwn(manifest, parts.slug)
+    ? parts.slug
+    : Object.hasOwn(manifest, `id:${parts.id}`)
+      ? `id:${parts.id}`
+      : null
+  if (!key) return null
+  const target = manifest[key]
   // Never redirect to the path that is already being requested.
   if (!target || target === pathname.replace(/\/$/, '')) return null
   return target
