@@ -5924,3 +5924,14 @@ action needed.
   - Parity check: **75/75 tables**, `diff -u` of all table row counts between Neon and Supabase = **0 differences** (21 articles, 50 `_articles_v`, 36 media, 8 categories, 64 districts, 5 levels, 30 tags, 2 users, etc.). Neon kept 100% untouched.
   - **Render cutover:** `DATABASE_URL` updated on `shikkha24-cms` to Session Pooler (`:5432`) with `?sslmode=no-verify` (Node `pg@8.20.0` treats `sslmode=require` as `verify-full`, which failed with `SELF_SIGNED_CERT_IN_CHAIN` on Supabase's pooler cert; `sslmode=no-verify` tested clean). Deploy succeeded (`==> Your service is live 🎉`). Live probes: `200` on `/api/articles?limit=1` (`totalDocs: 21, latest id: 23`), `/api/globals/site-settings`, `/admin`, and `https://shikkha24.com/`.
   - **Backups:** `.github/workflows/backup-neon.yml` updated (`7a2bd14`) to accept `SUPABASE_BACKUP_URL` (with `NEON_BACKUP_URL` fallback, keeping `?sslmode=require` for `pg_dump`). GitHub Actions run `48938562679` (`Backup Neon → R2`) completed `success` (1m26s) dumping Supabase to private R2 `shikkha24-backups`.
+
+### ✅ T-93 — Storefront Homepage UI/UX Audit & Upgrade (DONE 2026-12-12)
+- **Status:** `done`
+- **Fixes shipped (`frontend/`):**
+  1. `CategorySection.astro`: Adaptive grid (`1` article → full-width horizontal card; `2` articles → 2 equal `lg:col-span-6` feature cards; `3+` → feature + compact stack) eliminating 50–65% dead whitespace; `আরও` link bumped to `min-h-12` (`48px`) with SVG chevron.
+  2. `HeaderWidgets.astro`: Replaced `·` separators with vertical rules (`w-px bg-rule`) and aligned `#hw-prayer-btn` (`min-h-12 py-2`).
+  3. `FilterBar.astro` + `global.css`: Added `.no-scrollbar` to mobile level pills and bumped `#district-filter` `<select>` to `min-h-12 sm:min-h-10` (`48px` mobile touch target).
+  4. `index.astro`: Set `hideShareBar={true}` (removes fixed mobile bottom share bar from homepage) and hid `homepageFooter` ad on `< lg` (`hidden lg:flex`) to prevent back-to-back mobile ad stacking.
+  5. `DemoAd.astro`: Scoped rotating creative copy to `FORMAT_LABELS[format]` so each slot matches its true dimensions.
+  6. `Footer.astro`: Switched `বিভাগ` sub-grid to `grid-cols-1 sm:grid-cols-2` for narrow mobile and added `/contact` fallback link when `settings.contact` fields are unset.
+- **Verification:** `biome check .` (55 files, 0 errors), `tsc --noEmit` (0 errors), `astro build` (141 pages), `verify:touch-targets` (PASS), `verify:build-output` (PASS), `verify:links` (PASS, 8,163 links), and live browser re-verification at `http://localhost:4322/` (`1280×800` & `390×844`: 0 console errors, 0 HTTP ≥400, 0 horizontal overflow).

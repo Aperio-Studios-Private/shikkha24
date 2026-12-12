@@ -52,7 +52,7 @@ const divisions = [...byDivision.entries()].sort((a, b) => a[0].localeCompare(b[
 >
   <div class="container-page flex flex-col gap-3 py-3 lg:flex-row lg:items-center lg:justify-between">
     <!-- Level: one at a time -->
-    <div class="flex items-center gap-2 overflow-x-auto" role="group" aria-label="শিক্ষার স্তর">
+    <div class="no-scrollbar flex items-center gap-2 overflow-x-auto" role="group" aria-label="শিক্ষার স্তর">
       <button
         type="button"
         data-level-filter=""
@@ -82,7 +82,7 @@ const divisions = [...byDivision.entries()].sort((a, b) => a[0].localeCompare(b[
       </label>
       <select
         id="district-filter"
-        class="rounded-md border border-rule bg-surface px-2 py-1.5 text-sm text-ink dark:border-dark-rule dark:bg-dark-surface dark:text-dark-ink"
+        class="min-h-12 rounded-md border border-rule bg-surface px-3 py-1.5 text-sm text-ink sm:min-h-10 dark:border-dark-rule dark:bg-dark-surface dark:text-dark-ink"
       >
         <option value="">সব জেলা</option>
         {

@@ -42,9 +42,7 @@ const { showWeather = true, showPrayer = true } = Astro.props
       /* Minimal by default (owner request): city + temperature only. The
          condition text lives in the hover tooltip via title — one line always. */
       <span class="hidden min-w-0 items-center whitespace-nowrap sm:inline-flex">
-        <span class="text-ink-subtle dark:text-dark-ink-muted" aria-hidden="true">
-          ·
-        </span>
+        <span class="mx-1.5 h-3.5 w-px bg-rule dark:bg-dark-rule" aria-hidden="true" />
         <button
           type="button"
           id="hw-weather"
@@ -69,9 +67,7 @@ const { showWeather = true, showPrayer = true } = Astro.props
   {
     showPrayer && (
       <span class="relative hidden min-w-0 items-center whitespace-nowrap lg:inline-flex">
-        <span class="text-ink-subtle dark:text-dark-ink-muted" aria-hidden="true">
-          ·
-        </span>
+        <span class="mx-1.5 h-3.5 w-px bg-rule dark:bg-dark-rule" aria-hidden="true" />
     {/* Minimal by default (owner request): the NEXT prayer's start time only —
         no countdown text. The full schedule + Hijri date appear on hover via
         the panel below (opens on hover AND click for touch readers). */}
@@ -80,7 +76,7 @@ const { showWeather = true, showPrayer = true } = Astro.props
       id="hw-prayer-btn"
       aria-expanded="false"
       aria-controls="hw-prayer-panel"
-      class="inline-flex items-center gap-1 truncate hover:text-brand-red"
+      class="inline-flex min-h-12 items-center gap-1 truncate py-2 hover:text-brand-red"
       aria-busy="true"
       title="নামাজের সময়সূচি"
     >

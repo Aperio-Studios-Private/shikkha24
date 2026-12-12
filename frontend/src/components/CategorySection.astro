@@ -62,36 +62,62 @@ const LEAD_SIZES = '(min-width: 1024px) 400px, 100vw'
         </h2>
         <a
           href={`/category/${category.slug}`}
-          class="shrink-0 text-sm font-medium text-brand-red hover:underline"
+          class="inline-flex min-h-12 shrink-0 items-center gap-1 px-1.5 text-sm font-medium text-brand-red hover:underline"
         >
-          আরও →
+          <span>আরও</span>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
         </a>
       </div>
 
-      <div class="grid-12">
-        {lead && (
+      {
+        articles.length === 1 && lead ? (
           <div
-            class="col-span-4 sm:col-span-8 lg:col-span-6"
             data-level={relationSlugs(lead.level).join(' ')}
             data-district={relationSlugs(lead.district).join(' ')}
           >
-            <ArticleCard article={lead} variant="feature" headingLevel={3} sizes={LEAD_SIZES} />
+            <ArticleCard article={lead} variant="default" showExcerpt={true} headingLevel={3} />
           </div>
-        )}
-
-        <div class="col-span-4 sm:col-span-8 lg:col-span-6">
-          <ul class="flex flex-col gap-4">
-            {rest.slice(0, 4).map((article) => (
-              <li
+        ) : articles.length === 2 ? (
+          <div class="grid-12">
+            {articles.map((article) => (
+              <div
+                class="col-span-4 sm:col-span-4 lg:col-span-6"
                 data-level={relationSlugs(article.level).join(' ')}
                 data-district={relationSlugs(article.district).join(' ')}
               >
-                <ArticleCard article={article} variant="compact" showExcerpt={false} headingLevel={3} />
-              </li>
+                <ArticleCard article={article} variant="feature" headingLevel={3} sizes={LEAD_SIZES} />
+              </div>
             ))}
-          </ul>
-        </div>
-      </div>
+          </div>
+        ) : (
+          <div class="grid-12">
+            {lead && (
+              <div
+                class="col-span-4 sm:col-span-8 lg:col-span-6"
+                data-level={relationSlugs(lead.level).join(' ')}
+                data-district={relationSlugs(lead.district).join(' ')}
+              >
+                <ArticleCard article={lead} variant="feature" headingLevel={3} sizes={LEAD_SIZES} />
+              </div>
+            )}
+
+            <div class="col-span-4 sm:col-span-8 lg:col-span-6">
+              <ul class="flex flex-col gap-4">
+                {rest.slice(0, 4).map((article) => (
+                  <li
+                    data-level={relationSlugs(article.level).join(' ')}
+                    data-district={relationSlugs(article.district).join(' ')}
+                  >
+                    <ArticleCard article={article} variant="compact" showExcerpt={false} headingLevel={3} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        )
+      }
     </section>
   )
 }

@@ -2,6 +2,7 @@
 
 ## ⭐ START HERE — 2026-12-12 (T-92 ✅ DONE: Neon → Supabase DB rotation live).
 
+- **T-93 ✅ DONE (2026-12-12):** Storefront homepage UI/UX audit + fixes shipped (`CategorySection.astro` adaptive 1/2/3+ grids + 48px `আরও`, `HeaderWidgets.astro` vertical dividers + alignment, `FilterBar.astro` `.no-scrollbar` + 48px district select, `index.astro` `hideShareBar={true}` + no consecutive mobile ads, `DemoAd.astro` format-matched labels, `Footer.astro` mobile `বিভাগ` & `/contact` fallback). Verified via `astro build` (141 pages), `verify:touch-targets`, `verify:build-output`, `verify:links`, and live browser check at `1280×800` + `390×844`.
 - **DB migrated & live on Supabase Free Postgres (`zzzfvftgtynpmsuspvkn`, `ap-northeast-2`):** Neon hit its 100 CU-hour/month limit because `publish-watcher` (`*/5`) + `publish-safety-net` (`*/10`) kept it awake 24/7.
 - **DianaHost `DH 5GB SSD NVMe` verified read-only:** has `Setup Node.js App` (`24.24.0`), `NPROC 200`, `SSH/Terminal`, `3.11/5 GB` disk, `1 GB RAM`, `1 CPU` (2 CPU faults in 24h), and **only MariaDB 10.6.28 (no PostgreSQL)**. Payload 3 has no MySQL/MariaDB adapter, so owner chose **Supabase Free Postgres** ($0, no CPU-hour cap).
 - **Migration & cutover verified 100%:** `pg_dump` (Neon, read-only, kept untouched) → `pg_restore --single-transaction --exit-on-error` to Supabase Session Pooler (`aws-1-ap-northeast-2.pooler.supabase.com:5432`, IPv4-compatible) → **exit 0**. **75/75 tables**, `diff -u` of row counts = **0 differences**.
