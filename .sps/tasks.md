@@ -5958,3 +5958,12 @@ action needed.
   2. Made the main logo + nav bar `<header>` `sticky top-0 z-30` while letting the utility ribbon scroll away (`Header.astro`).
   3. Added synced city selector (`#mobile-location`) inside the mobile drawer (`Header.astro` + `HeaderWidgets.astro`).
 - **Verification:** `biome check .` (0 errors), `tsc --noEmit` (0 errors), `verify:prayer-times` (PASS), `astro build` (141 pages), and `verify:touch-targets` (PASS).
+
+### ✅ T-97 — Homepage Hero, News Cards, Latest & Deadline Unslop/Hallmark Pass (DONE 2026-12-12)
+- **Status:** `done`
+- **Scope:**
+  1. `ArticleCard.astro`: Removed `transition-all` (Hallmark Floor #2 → `transition-colors duration-150`), replaced `·` separator (clipped tick in SolaimanLipi) with vertical rule (`w-px bg-rule`), and converted `rounded` badge to `rounded-sm`.
+  2. `index.astro`: Added vertical hairline dividers (`lg:divide-x`) to the 5-story `small` headline strip; removed empty 64×64 grey placeholder box in `সর্বশেষ` when an article has no cover photo; tightened leaderboard spacing (`mb-6`).
+  3. `DeadlineStrip.astro`: Gave `সব দেখুন` a `min-h-12` (`48px`) tap target + SVG chevron instead of glued `→`, and converted `rounded` badge to `rounded-sm`.
+  4. `TrendingList.astro`: Added `tabular-nums` on Bengali rank numerals `১..৮`.
+- **Verification:** `biome check .` (0 errors), `tsc --noEmit` (0 errors), `verify:dark-tokens` (9/9), `astro build` (141 pages), `verify:touch-targets` (PASS), `verify:build-output` (PASS), and `verify:links` (PASS).

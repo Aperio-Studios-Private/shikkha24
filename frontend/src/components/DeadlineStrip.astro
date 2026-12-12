@@ -83,9 +83,12 @@ function formatDate(date: string | null | undefined): string {
             </p>
             <a
               href="/deadlines"
-              class="shrink-0 text-sm font-medium text-brand-red hover:underline"
+              class="inline-flex min-h-12 shrink-0 items-center gap-1 text-sm font-medium text-brand-red hover:underline"
             >
-              সব দেখুন →
+              <span>সব দেখুন</span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
             </a>
           </div>
         </div>
@@ -103,7 +106,7 @@ function formatDate(date: string | null | undefined): string {
                 >
                   <div class="flex items-center justify-between gap-2">
                     {typeLabel && (
-                      <span class="rounded bg-brand-red/10 px-2 py-0.5 text-xs font-semibold text-brand-red-on-tint dark:text-brand-red-on-tint-dark dark:bg-brand-red/20">
+                      <span class="rounded-sm bg-brand-red/10 px-2 py-0.5 text-xs font-semibold text-brand-red-on-tint dark:text-brand-red-on-tint-dark dark:bg-brand-red/20">
                         {typeLabel}
                       </span>
                     )}

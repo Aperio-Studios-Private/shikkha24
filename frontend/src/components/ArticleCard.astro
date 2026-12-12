@@ -134,7 +134,7 @@ const imageSizes = sizes ?? (isStacked ? '(min-width: 1024px) 800px, 100vw' : '9
 
 <article
   class:list={[
-    'group h-full rounded-sm border border-rule bg-surface transition-all duration-200 hover:border-ink/20 hover:shadow-sm dark:border-dark-rule dark:bg-dark-surface dark:hover:border-dark-ink/20',
+    'group h-full rounded-sm border border-rule bg-surface transition-colors duration-150 hover:border-ink/30 dark:border-dark-rule dark:bg-dark-surface dark:hover:border-dark-ink/30',
     // A stacked card's image sits flush against the rounded border, so the
     // card has to clip it. Row cards inset their thumbnail and do not.
     isStacked && 'overflow-hidden',
@@ -259,13 +259,13 @@ const imageSizes = sizes ?? (isStacked ? '(min-width: 1024px) 800px, 100vw' : '9
         {
           article.readingTimeMinutes ? (
             <>
-              {published && <span aria-hidden="true">·</span>}
+              {published && <span class="h-3 w-px bg-rule dark:bg-dark-rule" aria-hidden="true" />}
               <span>{toBnDigits(article.readingTimeMinutes)} মিনিট</span>
             </>
           ) : null
         }
         {article.isBreaking && (
-          <span class="rounded bg-brand-red px-1.5 py-0.5 font-semibold leading-none text-white">ব্রেকিং</span>
+          <span class="rounded-sm bg-brand-red px-1.5 py-0.5 font-semibold leading-none text-white">ব্রেকিং</span>
         )}
       </div>
     </div>
