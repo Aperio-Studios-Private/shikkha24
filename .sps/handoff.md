@@ -45,6 +45,19 @@
   Cloudflare R2). Also pending from the audit: `lighthouserc.json` asserts LCP
   3000 ms vs rule 9's 1500 ms and has no INP assertion; the recorded baseline
   (perf 0.92, LCP 3,232 ms) should be re-measured now that images are fixed.
+- **⚠️ Two sessions ran in this checkout at the same time (2026-12-12, ~20:00).**
+  T-101 (this one) and T-102 (`c793fb5`, og-card endpoint + `id:<n>` redirect
+  manifest keys) edited overlapping files — `[category]/[id]/[slug].astro`,
+  `redirects.ts`, `redirects.json.ts` — and T-102's commit picked up an uncommitted
+  T-101 working-tree edit mid-flight. Nothing was lost **except** one uncommitted
+  `frontend/worker/index.ts` edit that was in the tree at 20:01 and was reverted by
+  mistake at 20:05 while trying to keep the tree clean for T-101's commit. T-102's
+  own notes do not mention that file and its recorded verification
+  (`verify:cloudflare` 110 checks, 141-page build) passes without it, so the edit
+  was likely exploratory — but **if a `/a/:id` → canonical 301 was in progress, it
+  was not committed and needs re-doing.** Lesson: never `git checkout --` a file
+  in a shared checkout to tidy the tree; check `git log --since` first, because a
+  concurrent session's commit may be seconds away.
 
 - **T-101 approved 2026-12-12 by the owner (full plan R1–R5).** Read-only audit found
   and the owner approved fixing: `/search` indexability (no robots meta + a robots.txt
