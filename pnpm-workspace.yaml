@@ -105,7 +105,15 @@ overrides:
   #             any reader-facing path and the storefront never loads it.
   #   Scoped to the exact vulnerable version so it stops applying by itself when
   #   monaco-editor moves on.
-  'dompurify@3.4.8': 3.4.17
+  #   2026-12-12: bumped 3.4.17 -> 3.5.1 for GHSA-hrxw-jjj6-2g2j (high).
+  'dompurify@3.4.8': 3.5.1
+  # Added 2026-12-12 (CI audit gate). Same-major patch releases clearing
+  # GHSA-ghv9-86vm-4v8m (critical), GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f
+  # (cross-spawn, MIT) and GHSA-37g9-w4hg-h9qr (ws, MIT).
+  'cross-spawn@7.0.6': 7.1.2
+  'ws@7.5.13': 7.5.14
+  'ws@8.21.0': 8.23.2
+  'ws@8.21.3': 8.23.2
   # Added 2026-10-27 (T-18 P4 Option A, audit gate). Four fixes with published
   # patched releases — the overrides mechanism applies. Review notes (agent
   # rule 8 — licence confirmed for each):

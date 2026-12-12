@@ -5957,6 +5957,12 @@ action needed.
 - **Scope:** `ArticleCard.astro` (removed outer border/bg/padding; `default` uses `border-b border-rule pb-4`; stacked `lead`/`feature` use `pt-3 sm:pt-4`), `CategorySection.astro` (`divide-y` on compact stack), `index.astro` (`divide-y` on hero medium stack).
 - **Verification:** `biome check .` (0 errors), `tsc --noEmit` (0 errors), `verify:dark-tokens` (9/9), `astro build` (141 pages), `verify:touch-targets` (PASS), `verify:build-output` (PASS), and `verify:links` (PASS, 8,163 links).
 
+### ✅ T-101 — Fix GitHub Actions CI `Dependency audit` Failure (DONE 2026-12-12)
+- **Status:** `done`
+- **Root cause:** `CI` failed at `pnpm audit --audit-level=high` (blocking `Deploy (Cloudflare)` via `wait-for-ci.mjs`) due to newly published advisories on `cross-spawn@7.0.6` (critical/high), `ws@7.5.13` & `8.21.0`/`8.21.3` (high), and `dompurify@3.4.17` (high).
+- **Fix:** Added scoped same-major patch overrides in `pnpm-workspace.yaml` (`cross-spawn` → `7.1.2`, `ws` → `7.5.14`/`8.23.2`, `dompurify` → `3.5.1`) and updated `pnpm-lock.yaml`.
+- **Verification:** `pnpm audit --audit-level=high` (exit `0`, `0` unignored high/critical), `pnpm run lint` (exit `0`), `pnpm run typecheck` (exit `0`).
+
 ### ✅ T-100 — Fix Bengali Article Slug Generator (`post-xxxxxx` → Banglish ASCII) & Prepare SEO Execution Plan (DONE 2026-12-12)
 - **Status:** `done`
 - **Root cause:** `cms/src/collections/Articles.ts` stripped all non-ASCII characters when `titleEn` was blank, generating opaque `post-xxxxxx` slugs for every Bengali article.
@@ -5975,6 +5981,12 @@ action needed.
   7. `[slug].astro`: Omitted oversized `792×445px` `ArticlePlaceholder` on imageless articles so prose is above the fold; added vertical dividers in byline; `rounded-sm` + `min-h-12` tag chips.
   8. `ArticleCard.astro`: Added `aria-label={article.title}` on card `<a>` so screen readers announce the headline.
 - **Verification:** `biome check .` (0 errors), `tsc --noEmit` (0 errors), `verify:dark-tokens` (9/9), `astro build` (141 pages), `verify:touch-targets` (PASS), `verify:build-output` (PASS), and `verify:links` (PASS, 8,163 links).
+
+### ✅ T-101 — Fix GitHub Actions CI `Dependency audit` Failure (DONE 2026-12-12)
+- **Status:** `done`
+- **Root cause:** `CI` failed at `pnpm audit --audit-level=high` (blocking `Deploy (Cloudflare)` via `wait-for-ci.mjs`) due to newly published advisories on `cross-spawn@7.0.6` (critical/high), `ws@7.5.13` & `8.21.0`/`8.21.3` (high), and `dompurify@3.4.17` (high).
+- **Fix:** Added scoped same-major patch overrides in `pnpm-workspace.yaml` (`cross-spawn` → `7.1.2`, `ws` → `7.5.14`/`8.23.2`, `dompurify` → `3.5.1`) and updated `pnpm-lock.yaml`.
+- **Verification:** `pnpm audit --audit-level=high` (exit `0`, `0` unignored high/critical), `pnpm run lint` (exit `0`), `pnpm run typecheck` (exit `0`).
 
 ### ✅ T-100 — Fix Bengali Article Slug Generator (`post-xxxxxx` → Banglish ASCII) & Prepare SEO Execution Plan (DONE 2026-12-12)
 - **Status:** `done`
@@ -6005,6 +6017,12 @@ action needed.
 - **Scope:** `ArticleCard.astro` (removed outer border/bg/padding; `default` uses `border-b border-rule pb-4`; stacked `lead`/`feature` use `pt-3 sm:pt-4`), `CategorySection.astro` (`divide-y` on compact stack), `index.astro` (`divide-y` on hero medium stack).
 - **Verification:** `biome check .` (0 errors), `tsc --noEmit` (0 errors), `verify:dark-tokens` (9/9), `astro build` (141 pages), `verify:touch-targets` (PASS), `verify:build-output` (PASS), and `verify:links` (PASS, 8,163 links).
 
+### ✅ T-101 — Fix GitHub Actions CI `Dependency audit` Failure (DONE 2026-12-12)
+- **Status:** `done`
+- **Root cause:** `CI` failed at `pnpm audit --audit-level=high` (blocking `Deploy (Cloudflare)` via `wait-for-ci.mjs`) due to newly published advisories on `cross-spawn@7.0.6` (critical/high), `ws@7.5.13` & `8.21.0`/`8.21.3` (high), and `dompurify@3.4.17` (high).
+- **Fix:** Added scoped same-major patch overrides in `pnpm-workspace.yaml` (`cross-spawn` → `7.1.2`, `ws` → `7.5.14`/`8.23.2`, `dompurify` → `3.5.1`) and updated `pnpm-lock.yaml`.
+- **Verification:** `pnpm audit --audit-level=high` (exit `0`, `0` unignored high/critical), `pnpm run lint` (exit `0`), `pnpm run typecheck` (exit `0`).
+
 ### ✅ T-100 — Fix Bengali Article Slug Generator (`post-xxxxxx` → Banglish ASCII) & Prepare SEO Execution Plan (DONE 2026-12-12)
 - **Status:** `done`
 - **Root cause:** `cms/src/collections/Articles.ts` stripped all non-ASCII characters when `titleEn` was blank, generating opaque `post-xxxxxx` slugs for every Bengali article.
@@ -6023,6 +6041,12 @@ action needed.
   7. `[slug].astro`: Omitted oversized `792×445px` `ArticlePlaceholder` on imageless articles so prose is above the fold; added vertical dividers in byline; `rounded-sm` + `min-h-12` tag chips.
   8. `ArticleCard.astro`: Added `aria-label={article.title}` on card `<a>` so screen readers announce the headline.
 - **Verification:** `biome check .` (0 errors), `tsc --noEmit` (0 errors), `verify:dark-tokens` (9/9), `astro build` (141 pages), `verify:touch-targets` (PASS), `verify:build-output` (PASS), and `verify:links` (PASS, 8,163 links).
+
+### ✅ T-101 — Fix GitHub Actions CI `Dependency audit` Failure (DONE 2026-12-12)
+- **Status:** `done`
+- **Root cause:** `CI` failed at `pnpm audit --audit-level=high` (blocking `Deploy (Cloudflare)` via `wait-for-ci.mjs`) due to newly published advisories on `cross-spawn@7.0.6` (critical/high), `ws@7.5.13` & `8.21.0`/`8.21.3` (high), and `dompurify@3.4.17` (high).
+- **Fix:** Added scoped same-major patch overrides in `pnpm-workspace.yaml` (`cross-spawn` → `7.1.2`, `ws` → `7.5.14`/`8.23.2`, `dompurify` → `3.5.1`) and updated `pnpm-lock.yaml`.
+- **Verification:** `pnpm audit --audit-level=high` (exit `0`, `0` unignored high/critical), `pnpm run lint` (exit `0`), `pnpm run typecheck` (exit `0`).
 
 ### ✅ T-100 — Fix Bengali Article Slug Generator (`post-xxxxxx` → Banglish ASCII) & Prepare SEO Execution Plan (DONE 2026-12-12)
 - **Status:** `done`
