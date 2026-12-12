@@ -121,7 +121,10 @@ function redirectTo(target: string, pathname: string, origin: string): Response 
  * ASSETS binding. A missing manifest degrades to today's behaviour rather than
  * throwing: no redirect is strictly better than a broken page.
  */
-async function loadManifest(assets: AssetsBinding, origin: string): Promise<Record<string, string>> {
+async function loadManifest(
+  assets: AssetsBinding,
+  origin: string,
+): Promise<Record<string, string>> {
   try {
     const response = await assets.fetch(new Request(new URL('/redirects.json', origin)))
     if (!response.ok) return {}
@@ -159,10 +162,7 @@ export default {
     // Legacy `/article/:slug` — a real 301 instead of the 200 meta-refresh shell,
     // using the same manifest the stale-ID 404 path reads.
     if (/^\/article\/[^/?#]+\/?$/.test(url.pathname)) {
-      const target = legacyArticleRedirect(
-        url.pathname,
-        await loadManifest(env.ASSETS, url.origin),
-      )
+      const target = legacyArticleRedirect(url.pathname, await loadManifest(env.ASSETS, url.origin))
       if (target !== null) return redirectTo(target, url.pathname, url.origin)
     }
 
