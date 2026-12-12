@@ -204,13 +204,14 @@ if (photo?.src && /^https?:\/\//i.test(photo.src)) {
   }
 }
 if (!socialImage) {
-  // The branded photocard is **1200×1200**, not 1200×630. Declaring the
-  // standard share size for a square image is a metadata lie: X and Facebook
-  // crop to the declared box, so the card's top and bottom (its wordmark and
-  // URL) were being cut off. The real shape is declared instead.
+  // The per-article share card is a **landscape 1200×630** render (`/api/og-card`),
+  // so the declared dimensions match it exactly. The square `/api/photocard`
+  // card is 1200×1200 and must not be described as 1200×630 — a declared box
+  // that disagrees with the file is what makes Facebook centre-crop the
+  // wordmark off the preview.
   socialImage = cmsOrigin ? `${cmsOrigin}/api/og-card/${article.id}.png` : undefined
   socialWidth = 1200
-  socialHeight = 1200
+  socialHeight = 630
 }
 
 const published = article.publishedAt
