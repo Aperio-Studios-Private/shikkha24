@@ -1,12 +1,13 @@
 # SPS Handoff
 
-## ⭐ START HERE — 2026-12-12 (T-92: Neon → Supabase DB rotation).
+## ⭐ START HERE — 2026-12-12 (T-92 ✅ DONE: Neon → Supabase DB rotation live).
 
-- **DB migrated to Supabase Free Postgres (`zzzfvftgtynpmsuspvkn`, `ap-northeast-2`):** Neon hit its 100 CU-hour/month limit because `publish-watcher` (`*/5`) + `publish-safety-net` (`*/10`) kept it awake 24/7.
+- **DB migrated & live on Supabase Free Postgres (`zzzfvftgtynpmsuspvkn`, `ap-northeast-2`):** Neon hit its 100 CU-hour/month limit because `publish-watcher` (`*/5`) + `publish-safety-net` (`*/10`) kept it awake 24/7.
 - **DianaHost `DH 5GB SSD NVMe` verified read-only:** has `Setup Node.js App` (`24.24.0`), `NPROC 200`, `SSH/Terminal`, `3.11/5 GB` disk, `1 GB RAM`, `1 CPU` (2 CPU faults in 24h), and **only MariaDB 10.6.28 (no PostgreSQL)**. Payload 3 has no MySQL/MariaDB adapter, so owner chose **Supabase Free Postgres** ($0, no CPU-hour cap).
-- **Migration verified 100%:** `pg_dump` (Neon, read-only, kept untouched) → `pg_restore --single-transaction --exit-on-error` to Supabase Session Pooler (`aws-1-ap-northeast-2.pooler.supabase.com:5432`, IPv4-compatible for Render/GitHub Actions) → **exit 0**. **75/75 tables**, `diff -u` of row counts = **0 differences**.
-- **Code/CI update:** `.github/workflows/backup-neon.yml` now accepts `SUPABASE_BACKUP_URL` (falling back to `NEON_BACKUP_URL`).
-- **Owner next steps:** update `DATABASE_URL` on Render (`shikkha24-cms`) to the Supabase Session Pooler URI (`:5432`, URL-encoded password, `?sslmode=require`) + update GitHub Secret `SUPABASE_BACKUP_URL` (or `NEON_BACKUP_URL`). Remember: **never use** `db.zzzfvftgtynpmsuspvkn.supabase.co` from Render/Actions (IPv6-only) and **never use** port `6543` transaction mode for Payload.
+- **Migration & cutover verified 100%:** `pg_dump` (Neon, read-only, kept untouched) → `pg_restore --single-transaction --exit-on-error` to Supabase Session Pooler (`aws-1-ap-northeast-2.pooler.supabase.com:5432`, IPv4-compatible) → **exit 0**. **75/75 tables**, `diff -u` of row counts = **0 differences**.
+- **Production live:** Render `shikkha24-cms` deployed with `DATABASE_URL` pointing to Supabase Session Pooler (`:5432`, `?sslmode=no-verify` for Node `pg@8.20.0`). Live probes return `200` on `https://cms.shikkha24.com/api/articles?limit=1` (`totalDocs: 21`), `/api/globals/site-settings`, `/admin`, and `https://shikkha24.com/`.
+- **Backups live:** `.github/workflows/backup-neon.yml` updated (`7a2bd14`) and run `48938562679` succeeded (`1m26s`) dumping Supabase (`?sslmode=require` for `pg_dump`) to private R2 `shikkha24-backups`.
+- **Important gotchas for future sessions:** never use `db.zzzfvftgtynpmsuspvkn.supabase.co` from Render/Actions (IPv6-only); never use port `6543` transaction mode for Payload; use `?sslmode=no-verify` for Node `pg` and `?sslmode=require` for `pg_dump`/`psql`.
 
 ## ⭐ START HERE — 2026-10-25 ~19:00 (+06:00). সর্বশেষ; নিচের ব্লকগুলো ইতিহাস।
 
