@@ -5913,3 +5913,16 @@ NOW FULLY ARMED: watcher /health shows hasToken:true, digest updating — its
 5-min cron is the fast path, publish-safety-net (10-min) is the backstop,
 CMS instant webhook is the express lane when the process is warm. No further
 action needed.
+
+### 🔄 T-92 — Rotate DB from Neon (100 CU-hr limit) → Supabase Free Postgres (2026-12-12)
+- **Status:** `doing` (DB migrated + verified 100%; waiting on owner to update Render `DATABASE_URL` + GitHub backup secret)
+- **Root cause:** Neon Free's 100 CU-hour/month cap was exhausted because `publish-watcher` (`*/5`) and `publish-safety-net` (`*/10`) kept Neon awake 24/7 (720h × 0.25 CU = 180+ CU-hrs/mo).
+- **DianaHost DH 5GB SSD NVMe check (2026-12-12, read-only browser inspection):** cPanel has `Node.js 24.24.0` + `NPROC 200` + `SSH`, but **only MariaDB 10.6.28 (no PostgreSQL)** and **1 CPU / 1 GB RAM (2 CPU faults in 24h)**. Payload 3 has no MySQL/MariaDB adapter. Owner chose **Supabase Free Postgres** ($0, no 100 CU-hr cap, keeps Render + Cloudflare Workers + R2, keeps Neon intact).
+- **Migration evidence (2026-12-12):**
+  - Target project: `shikkha24.com Project` (ref `zzzfvftgtynpmsuspvkn`, `ap-northeast-2`, Postgres `17.12`, status `ACTIVE_HEALTHY`).
+  - Read-only `pg_dump` (v19.0) from Neon (`neondb`, 409 KB, 985 TOC entries) → atomic `pg_restore --single-transaction --exit-on-error --no-owner --no-privileges` into Supabase Session Pooler (`aws-1-ap-northeast-2.pooler.supabase.com:5432`, IPv4-compatible) → **exit 0**.
+  - Parity check: **75/75 tables**, `diff -u` of all table row counts between Neon and Supabase = **0 differences** (21 articles, 50 `_articles_v`, 36 media, 8 categories, 64 districts, 5 levels, 30 tags, 2 users, etc.). Neon kept 100% untouched.
+  - `.github/workflows/backup-neon.yml` updated to accept `SUPABASE_BACKUP_URL` (with `NEON_BACKUP_URL` fallback).
+- **Remaining owner actions:**
+  1. Update `DATABASE_URL` on **Render** (`shikkha24-cms`) to the Supabase Session Pooler URI (`aws-1-ap-northeast-2.pooler.supabase.com:5432`, URL-encoded password, `?sslmode=require`) and redeploy/verify `https://cms.shikkha24.com/api/articles`.
+  2. Add/update `SUPABASE_BACKUP_URL` (or `NEON_BACKUP_URL`) in **GitHub Secrets** with the same Session Pooler URI and trigger **Backup Neon → R2** once.
