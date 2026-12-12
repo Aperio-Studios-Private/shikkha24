@@ -110,7 +110,7 @@ const cardUrl = cardPath && cmsOrigin ? `${cmsOrigin}${cardPath}` : null
 
   <button
     type="button"
-    onclick="window.print()"
+    id="print-article"
     class="inline-flex h-12 items-center gap-1.5 rounded-sm border border-rule px-3 text-sm font-medium text-ink transition-colors hover:border-brand-red hover:text-brand-red dark:border-dark-rule dark:text-dark-ink dark:hover:border-brand-red dark:hover:text-brand-red"
     aria-label="প্রিন্ট করুন"
   >
@@ -137,6 +137,9 @@ const cardUrl = cardPath && cmsOrigin ? `${cmsOrigin}${cardPath}` : null
 
 <script>
   (function () {
+    const printBtn = document.getElementById('print-article')
+    printBtn?.addEventListener('click', () => window.print())
+
     const btn = document.getElementById('copy-article-link')
     const label = document.getElementById('copy-article-label')
     if (!btn || !label) return

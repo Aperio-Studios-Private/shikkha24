@@ -140,6 +140,7 @@ const imageSizes = sizes ?? (isStacked ? '(min-width: 1024px) 800px, 100vw' : '9
 >
   <a
     href={href}
+    aria-label={article.title}
     class:list={[
       'no-underline flex h-full',
       isStacked ? 'flex-col' : 'flex-row gap-3',

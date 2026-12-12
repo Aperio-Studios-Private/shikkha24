@@ -33,7 +33,7 @@ const { articles, title = 'সম্পর্কিত খবর' } = Astro.prop
 
 {
   articles.length > 0 && (
-    <section class="mt-10" aria-label={title}>
+    <section class="mt-10 lg:mt-0" aria-label={title}>
       <div class="mb-4 flex items-baseline justify-between gap-4 border-b-2 border-brand-red pb-2">
         <h2 class="font-headline text-xl font-bold text-ink dark:text-dark-ink">{title}</h2>
       </div>

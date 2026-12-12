@@ -312,6 +312,10 @@
     color: var(--color-ink-muted);
   }
 
+  .dark .prose-bn blockquote {
+    color: var(--color-dark-ink-muted);
+  }
+
   /* Visually hidden but available to screen readers. Used by the skip link and
      icon-only controls, which must still have an accessible name. */
   .sr-only {

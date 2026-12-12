@@ -271,7 +271,7 @@ const breakingArticles = (await getBreakingNews().catch(() => [])).filter(
 
     <Footer settings={settings} categories={categories} footerPages={footerPages} />
 
-    {!hideShareBar && <MobileShareBar />}
+    {!hideShareBar && <MobileShareBar url={canonical} title={title} />}
 
     <script defer src="/rum.js"></script>
   </body>

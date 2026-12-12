@@ -45,7 +45,6 @@ import { getPublicCmsOrigin } from '../../../lib/interactive'
 import { getApprovedComments } from '../../../lib/engagement'
 import { articleUrl } from '../../../lib/url'
 import { resolvePhotoFrames } from '../../../lib/photo-story'
-import ArticlePlaceholder from '../../../components/ArticlePlaceholder.astro'
 import FramedImage from '../../../components/FramedImage.astro'
 import { videoEmbedProps } from '../../../lib/video'
 import { toBnDigits, formatBnBd, getDhakaYearMonth } from '../../../lib/bangla-date'
@@ -420,18 +419,21 @@ const imageGalleryLd =
             )
           }
           {published && (
-            <time datetime={article.publishedAt ?? undefined}>{published}</time>
+            <>
+              {author && <span class="h-3.5 w-px bg-rule dark:bg-dark-rule" aria-hidden="true" />}
+              <time datetime={article.publishedAt ?? undefined}>{published}</time>
+            </>
           )}
           {
             article.readingTimeMinutes ? (
               <>
-                <span aria-hidden="true">·</span>
+                <span class="h-3.5 w-px bg-rule dark:bg-dark-rule" aria-hidden="true" />
                 <span>{toBnDigits(article.readingTimeMinutes)} মিনিট</span>
               </>
             ) : null
           }
           {article.isBreaking && (
-            <span class="rounded bg-brand-red px-1.5 py-0.5 text-xs font-semibold text-white">
+            <span class="rounded-sm bg-brand-red px-1.5 py-0.5 text-xs font-semibold text-white">
               ব্রেকিং
             </span>
           )}
@@ -441,19 +443,8 @@ const imageGalleryLd =
         </div>
 
         {
-          /* The hero is the LCP element on this page, so it is eager and
-             high-priority. The wrapper carries `aspect-16/9` and writes
-             intrinsic width/height, so the box is reserved before the bytes
-             arrive — zero CLS, which the budget treats as a hard gate.
-             Owner rule changed 2026-10-18: an article without its own cover now
-             renders the brand placeholder (white panel, centred logo) rather
-             than text alone. The box is unchanged, so CLS is identical to the
-             photo case and a cover added later does not shift the layout. */
-          <div class="mt-5 aspect-16/9 w-full overflow-hidden rounded-sm bg-surface-raised dark:bg-dark-raised">
-            {photo ? (
-              /* The hero is the LCP element: eager + high priority, and
-                 FramedImage so an off-ratio cover fills its own gaps rather
-                 than being cropped or letterboxed. */
+          photo && (
+            <div class="mt-5 aspect-16/9 w-full overflow-hidden rounded-sm bg-surface-raised dark:bg-dark-raised">
               <FramedImage
                 src={photo.src}
                 width={photo.width}
@@ -464,10 +455,8 @@ const imageGalleryLd =
                 fetchpriority="high"
                 class="h-full w-full"
               />
-            ) : (
-              <ArticlePlaceholder class="h-full w-full" markHeight={96} />
-            )}
-          </div>
+            </div>
+          )
         }
 
         {/* Correction — above the body, never buried */}
@@ -536,7 +525,7 @@ const imageGalleryLd =
               {tagEntries.map((tag) => (
                 <a
                   href={`/tag/${tag.slug}`}
-                  class="rounded-full border border-rule px-3 py-1.5 text-sm text-ink hover:border-brand-red hover:text-brand-red dark:border-dark-rule dark:text-dark-ink"
+                  class="inline-flex min-h-12 items-center rounded-sm border border-rule px-3 text-sm text-ink hover:border-brand-red hover:text-brand-red dark:border-dark-rule dark:text-dark-ink"
                 >
                   {tag.name}
                 </a>
@@ -590,7 +579,7 @@ const imageGalleryLd =
         class="col-span-4 mt-8 sm:col-span-8 lg:col-span-4 lg:mt-0"
         data-pagefind-ignore
       >
-        <div class="lg:sticky lg:top-4">
+        <div class="lg:sticky lg:top-20">
           <RelatedArticles articles={related} />
         </div>
       </aside>

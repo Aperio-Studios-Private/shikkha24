@@ -5957,6 +5957,19 @@ action needed.
 - **Scope:** `ArticleCard.astro` (removed outer border/bg/padding; `default` uses `border-b border-rule pb-4`; stacked `lead`/`feature` use `pt-3 sm:pt-4`), `CategorySection.astro` (`divide-y` on compact stack), `index.astro` (`divide-y` on hero medium stack).
 - **Verification:** `biome check .` (0 errors), `tsc --noEmit` (0 errors), `verify:dark-tokens` (9/9), `astro build` (141 pages), `verify:touch-targets` (PASS), `verify:build-output` (PASS), and `verify:links` (PASS, 8,163 links).
 
+### ✅ T-99 — Article Detail Page (`[category]/[id]/[slug].astro`) Audit & Fixes (DONE 2026-12-12)
+- **Status:** `done`
+- **Scope:**
+  1. `ShareRow.astro`: Moved `onclick="window.print()"` into `<script>` (fixes production CSP block).
+  2. `[slug].astro` + `RelatedArticles.astro`: Fixed sticky sidebar `lg:top-20` + `mt-10 lg:mt-0` so it clears the sticky navbar.
+  3. `fonts.css`: Removed `U+2000-206F` from `SolaimanLipi` `unicode-range` (keeps `U+200C-200D` for Bengali shaping) so `–`, `—`, `“`, `”` fall back cleanly to `font-ui` instead of rendering `%`, `'`, `*`, `+`.
+  4. `Layout.astro` + `MobileShareBar.astro`: Passed `url={canonical}` + `title={title}` and bumped buttons to `min-h-12` (`48px`).
+  5. `global.css`: Added `.dark .prose-bn blockquote` color token.
+  6. `KeyTakeaways.astro`: Added `mt-6` top margin.
+  7. `[slug].astro`: Omitted oversized `792×445px` `ArticlePlaceholder` on imageless articles so prose is above the fold; added vertical dividers in byline; `rounded-sm` + `min-h-12` tag chips.
+  8. `ArticleCard.astro`: Added `aria-label={article.title}` on card `<a>` so screen readers announce the headline.
+- **Verification:** `biome check .` (0 errors), `tsc --noEmit` (0 errors), `verify:dark-tokens` (9/9), `astro build` (141 pages), `verify:touch-targets` (PASS), `verify:build-output` (PASS), and `verify:links` (PASS, 8,163 links).
+
 ### ✅ T-96 — Navbar Polish: Prayer Click, Sticky Main Nav, Mobile City Selector (DONE 2026-12-12)
 - **Status:** `done`
 - **Scope:**
@@ -5978,4 +5991,17 @@ action needed.
 - **Status:** `done`
 - **Owner request:** Simplified news cards by removing the 4-sided boxed card containers in favor of a modern, borderless newspaper layout with clean hairline dividers (`divide-y` / `border-b`).
 - **Scope:** `ArticleCard.astro` (removed outer border/bg/padding; `default` uses `border-b border-rule pb-4`; stacked `lead`/`feature` use `pt-3 sm:pt-4`), `CategorySection.astro` (`divide-y` on compact stack), `index.astro` (`divide-y` on hero medium stack).
+- **Verification:** `biome check .` (0 errors), `tsc --noEmit` (0 errors), `verify:dark-tokens` (9/9), `astro build` (141 pages), `verify:touch-targets` (PASS), `verify:build-output` (PASS), and `verify:links` (PASS, 8,163 links).
+
+### ✅ T-99 — Article Detail Page (`[category]/[id]/[slug].astro`) Audit & Fixes (DONE 2026-12-12)
+- **Status:** `done`
+- **Scope:**
+  1. `ShareRow.astro`: Moved `onclick="window.print()"` into `<script>` (fixes production CSP block).
+  2. `[slug].astro` + `RelatedArticles.astro`: Fixed sticky sidebar `lg:top-20` + `mt-10 lg:mt-0` so it clears the sticky navbar.
+  3. `fonts.css`: Removed `U+2000-206F` from `SolaimanLipi` `unicode-range` (keeps `U+200C-200D` for Bengali shaping) so `–`, `—`, `“`, `”` fall back cleanly to `font-ui` instead of rendering `%`, `'`, `*`, `+`.
+  4. `Layout.astro` + `MobileShareBar.astro`: Passed `url={canonical}` + `title={title}` and bumped buttons to `min-h-12` (`48px`).
+  5. `global.css`: Added `.dark .prose-bn blockquote` color token.
+  6. `KeyTakeaways.astro`: Added `mt-6` top margin.
+  7. `[slug].astro`: Omitted oversized `792×445px` `ArticlePlaceholder` on imageless articles so prose is above the fold; added vertical dividers in byline; `rounded-sm` + `min-h-12` tag chips.
+  8. `ArticleCard.astro`: Added `aria-label={article.title}` on card `<a>` so screen readers announce the headline.
 - **Verification:** `biome check .` (0 errors), `tsc --noEmit` (0 errors), `verify:dark-tokens` (9/9), `astro build` (141 pages), `verify:touch-targets` (PASS), `verify:build-output` (PASS), and `verify:links` (PASS, 8,163 links).
