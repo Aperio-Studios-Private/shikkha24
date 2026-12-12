@@ -11,6 +11,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro'
 import { getPublishedResults } from '../../lib/education'
 import { getSiteSettings, getCategories, getFooterPages, FALLBACK_SETTINGS, FALLBACK_CATEGORIES } from '../../lib/cms'
 import { formatBnBd } from '../../lib/bangla-date'
+import { yearBn } from '../../lib/seo'
 
 const [settings, categories, footerPages, results] = await Promise.all([
   getSiteSettings().catch(() => FALLBACK_SETTINGS),
@@ -32,7 +33,8 @@ const jsonLd = results.length > 0 ? {
 } : undefined
 ---
 
-<Layout title="ফলাফল ও মেধাতালিকা" description="বোর্ড ও শিক্ষাপ্রতিষ্ঠানের পরীক্ষার ফলাফল, মেধাতালিকা এবং অনলাইনে ফলাফল দেখার সঠিক নিয়ম।"
+<Layout title={`ফলাফল ও মেধাতালিকা ${yearBn()}`}
+  description={`${yearBn()} সালের বোর্ড ও শিক্ষাপ্রতিষ্ঠানের পরীক্ষার ফলাফল, মেধাতালিকা এবং অনলাইনে ফলাফল দেখার সঠিক নিয়ম — একনজরে।`}
   settings={settings} categories={categories} footerPages={footerPages} jsonLd={jsonLd}>
   <div class="container-page py-6">
     <Breadcrumbs items={[{ label: 'ফলাফল', href: '/results' }]} />

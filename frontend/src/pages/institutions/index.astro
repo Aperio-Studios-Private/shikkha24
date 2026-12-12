@@ -31,6 +31,7 @@
 import Layout from '../../layouts/Layout.astro'
 import Breadcrumbs from '../../components/Breadcrumbs.astro'
 import { getInstitutions, type CmsInstitution } from '../../lib/education'
+import { yearBn } from '../../lib/seo'
 import {
   institutionTypeLabel,
   institutionDisciplineLabel,
@@ -99,8 +100,8 @@ const chipClass =
 ---
 
 <Layout
-  title="শিক্ষা প্রতিষ্ঠান"
-  description="বিশ্ববিদ্যালয় ও কলেজের তালিকা — ধরন ও বিষয় অনুযায়ী দেখুন।"
+  title={`শিক্ষা প্রতিষ্ঠান: বিশ্ববিদ্যালয় ও কলেজ ${yearBn()}`}
+  description={`দেশের বিশ্ববিদ্যালয়, কলেজ ও মাদ্রাসার তালিকা — ধরন, বিষয়, জেলা ও ভর্তি তথ্যসহ ${yearBn()} সালের হালনাগাদ ডিরেক্টরি।`}
   settings={settings}
   categories={categories}
   footerPages={footerPages}

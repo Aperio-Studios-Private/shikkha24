@@ -40,6 +40,7 @@ import { getActivePoll, getLiveBlogs, getPublicCmsOrigin, getQuizzes } from '../
 import { isEnabled } from '../lib/feature-flags'
 import { articleUrl } from '../lib/url'
 import { socialLinks } from '../lib/social'
+import { yearBn } from '../lib/seo'
 import {
   getSiteSettings,
   getCategories,
@@ -214,8 +215,8 @@ const siteJsonLd = {
 ---
 
 <Layout
-  title="হোম"
-  description={settings.tagline || undefined}
+  title={`শিক্ষা সংবাদ, ভর্তি ও বৃত্তি ${yearBn()}`}
+  description={`${settings.siteName}-এ ভর্তি, পরীক্ষা, ফলাফল, বৃত্তি ও চাকরির সর্বশেষ খবর — ${yearBn()} সালের শিক্ষা আপডেট এক জায়গায়, প্রতিদিন হালনাগাদ।`}
   settings={settings}
   categories={categories}
   footerPages={footerPages}

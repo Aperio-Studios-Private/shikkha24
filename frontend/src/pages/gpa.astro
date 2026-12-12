@@ -23,6 +23,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro'
 import { isEnabled } from '../lib/feature-flags'
 import { GRADES, OPTIONAL_THRESHOLD, GPA_CAP } from '../lib/gpa'
 import { toBnDigits } from '../lib/bangla-date'
+import { yearBn } from '../lib/seo'
 import { getSiteSettings, getCategories, getFooterPages, FALLBACK_SETTINGS, FALLBACK_CATEGORIES } from '../lib/cms'
 
 if (!isEnabled('gpaCalculator')) {
@@ -43,7 +44,8 @@ const scale = GRADES.map((grade) => ({
 }))
 ---
 
-<Layout title="জিপিএ ক্যালকুলেটর" description="এসএসসি ও এইচএসসি জিপিএ ক্যালকুলেটর: প্রাপ্ত নম্বর থেকে গ্রেড পয়েন্ট ও মোট জিপিএ হিসাব করার সহজ উপায়।"
+<Layout title={`জিপিএ ক্যালকুলেটর: এসএসসি ও এইচএসসি ${yearBn()}`}
+  description={`এসএসসি ও এইচএসসি জিপিএ ক্যালকুলেটর: প্রাপ্ত নম্বর থেকে গ্রেড পয়েন্ট ও মোট জিপিএ হিসাব করুন — ${yearBn()} সালের পরীক্ষার্থীদের জন্য ফ্রি, তাৎক্ষণিক টুল।`}
   settings={settings} categories={categories} footerPages={footerPages}>
   <div class="container-page py-6">
     <Breadcrumbs items={[{ label: 'জিপিএ ক্যালকুলেটর', href: '/gpa' }]} />

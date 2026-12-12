@@ -9,6 +9,7 @@ import Layout from '../../layouts/Layout.astro'
 import Breadcrumbs from '../../components/Breadcrumbs.astro'
 import { getStudyAbroadGuides } from '../../lib/education'
 import { getSiteSettings, getCategories, getFooterPages, FALLBACK_SETTINGS, FALLBACK_CATEGORIES } from '../../lib/cms'
+import { yearBn } from '../../lib/seo'
 
 const [settings, categories, footerPages, guides] = await Promise.all([
   getSiteSettings().catch(() => FALLBACK_SETTINGS),
@@ -25,7 +26,8 @@ const jsonLd = guides.length > 0 ? {
 } : undefined
 ---
 
-<Layout title="বিদেশে পড়াশোনা" description="বিদেশে পড়াশোনার সম্ভাবনা — ভিসা, খরচ, ইনটেক ও আবেদনের ধাপ।"
+<Layout title={`বিদেশে পড়াশোনা: ভিসা, খরচ ও আবেদন ${yearBn()}`}
+  description={`বিদেশে পড়াশোনা: ভিসার শর্ত, টিউশন ফি, লিভিং কস্ট, ইনটেক ও আবেদনের ধাপ — ${yearBn()} সালে আবেদনের জন্য প্রয়োজনীয় সব তথ্য একনজরে।`}
   settings={settings} categories={categories} footerPages={footerPages} jsonLd={jsonLd}>
   <div class="container-page py-6">
     <Breadcrumbs items={[{ label: 'বিদেশে পড়াশোনা', href: '/study-abroad' }]} />
@@ -34,7 +36,23 @@ const jsonLd = guides.length > 0 ? {
       <p class="mt-2 text-base text-ink-muted dark:text-dark-ink-muted">প্রতিটি দেশের জন্য ভিসা, খরচ, ইনটেক ও আবেদনের ধাপ।</p>
     </header>
     {guides.length === 0 ? (
-      <p class="rounded-sm border border-rule bg-surface-raised p-6 text-center text-ink-muted dark:border-dark-rule dark:bg-dark-raised dark:text-dark-ink-muted">এখনো কোনো গাইড যোগ করা হয়নি।</p>
+      <section class="space-y-4">
+        <p class="rounded-sm border border-rule bg-surface-raised p-4 text-ink-muted dark:border-dark-rule dark:bg-dark-raised dark:text-dark-ink-muted">
+          দেশভিত্তিক গাইডগুলো এখন সম্পাদনার পর্যায়ে আছে। নিচের বিষয়গুলো যেকোনো দেশে আবেদনের আগে সবচেয়ে বেশি জানতে হয়।
+        </p>
+        <h2 class="font-headline text-xl font-bold text-ink dark:text-dark-ink">
+          বিদেশে পড়াশোনার আগে যা যাচাই করবেন
+        </h2>
+        <ul class="list-disc space-y-2 pl-5 text-base text-ink-muted dark:text-dark-ink-muted">
+          <li>বিশ্ববিদ্যালয়ের সরকারি স্বীকৃতি ও কোর্সের মেয়াদ।</li>
+          <li>টিউশন ফি, লিভিং কস্ট ও স্কলারশিপের প্রকৃত সুবিধা।</li>
+          <li>শিক্ষার্থী ভিসার শর্ত, প্রয়োজনীয় কাগজ ও প্রসেসিং সময়।</li>
+          <li>ইনটেক ও আবেদনের শেষ তারিখ, এবং ভাষার প্রয়োজনীয়তা।</li>
+        </ul>
+        <p class="text-base text-ink-muted dark:text-dark-ink-muted">
+          প্রতিটি দেশের হালনাগাদ গাইড প্রকাশের সঙ্গে সঙ্গে এই তালিকায় যুক্ত হবে।
+        </p>
+      </section>
     ) : (
       <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {guides.map((g) => (

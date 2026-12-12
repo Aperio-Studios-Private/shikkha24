@@ -48,6 +48,7 @@ import { resolvePhotoFrames } from '../../../lib/photo-story'
 import FramedImage from '../../../components/FramedImage.astro'
 import { videoEmbedProps } from '../../../lib/video'
 import { toBnDigits, formatBnBd, getDhakaYearMonth } from '../../../lib/bangla-date'
+import { clampDescription, composeDescription } from '../../../lib/seo'
 import {
   getSiteSettings,
   getCategories,
@@ -215,6 +216,24 @@ const publishedMonth = article.publishedAt
 const canonical = new URL(articleUrl(article), Astro.site ?? Astro.url).href
 
 /**
+ * SERP title and description.
+ *
+ * The `<title>` carries the brand suffix from `Layout` (~14 chars), so the
+ * story title is clamped to leave room — a 139-character title (measured on the
+ * live site) is truncated by Google mid-word and loses the keywords at the end.
+ * The `<h1>` and `og:title` still use the full headline.
+ *
+ * The description is the CMS excerpt when it reads as a summary. Several live
+ * articles carry a 5–60 character excerpt (one literally ships the word
+ * "ভর্তি"), so a composed fallback fills it out instead of publishing a stub.
+ */
+const serpTitle = clampDescription(article.title, 52)
+const serpDescription = composeDescription(
+  article.excerpt,
+  `${article.title} — ${category?.nameBn ?? 'শিক্ষা'} বিষয়ক সর্বশেষ খবর ও বিস্তারিত, ${settings.siteName}।`,
+)
+
+/**
  * Article JSON-LD — `NewsArticle` per `docs/seo-plan.md` §4.
  *
  * `NewsArticle` (not the generic `Article`) is what Google News and Discover
@@ -331,8 +350,8 @@ const imageGalleryLd =
 ---
 
 <Layout
-  title={article.title}
-  description={article.excerpt ?? undefined}
+  title={serpTitle}
+  description={serpDescription}
   canonical={canonical}
   ogImage={socialImage}
   publishDate={article.publishedAt ?? undefined}

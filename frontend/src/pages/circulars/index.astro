@@ -10,6 +10,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro'
 import { toBnDigits } from '../../lib/widgets'
 import { formatBnBd } from '../../lib/bangla-date'
 import { getActiveCirculars } from '../../lib/education'
+import { yearBn } from '../../lib/seo'
 import {
   getSiteSettings, getCategories, getFooterPages,
   FALLBACK_SETTINGS, FALLBACK_CATEGORIES,
@@ -57,7 +58,8 @@ const jsonLd = circulars.length > 0 ? {
 } : undefined
 ---
 
-<Layout title="বিজ্ঞপ্তির তালিকা" description="শিক্ষা ও চাকরির বিজ্ঞপ্তি — আবেদনের শেষ তারিখসহ।"
+<Layout title={`বিজ্ঞপ্তির তালিকা ${yearBn()}: শিক্ষা ও চাকরি`}
+  description={`${yearBn()} সালের শিক্ষা ও চাকরির বিজ্ঞপ্তি — আবেদনের শেষ তারিখ, পদসংখ্যা ও যোগ্যতাসহ সময়সীমা অনুযায়ী সাজানো।`}
   settings={settings} categories={categories} footerPages={footerPages} jsonLd={jsonLd}>
   <div class="container-page py-6">
     <Breadcrumbs items={[{ label: 'বিজ্ঞপ্তি', href: '/circulars' }]} />

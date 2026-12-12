@@ -10,6 +10,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro'
 import { lexicalToHtml } from '../../lib/richtext'
 import { getStudyAbroadGuideBySlug, getAllStudyAbroadSlugs } from '../../lib/education'
 import { getSiteSettings, getCategories, getFooterPages, FALLBACK_SETTINGS, FALLBACK_CATEGORIES } from '../../lib/cms'
+import { yearBn } from '../../lib/seo'
 
 export async function getStaticPaths() {
   const slugs = await getAllStudyAbroadSlugs().catch(() => [])
@@ -38,7 +39,8 @@ const jsonLd = {
 }
 ---
 
-<Layout title={`${guide.country} — বিদেশে পড়াশোনা`} description={`${guide.country}এ পড়াশোনা: ভিসা, খরচ, ইনটেক ও আবেদন।`}
+<Layout title={`${guide.country}: ভিসা, খরচ ও আবেদন ${yearBn()}`}
+  description={`${guide.country} — বিদেশে পড়াশোনার ভিসার শর্ত, টিউশন ফি, খরচ, ইনটেক ও আবেদনের ধাপ ${yearBn()}।`}
   settings={settings} categories={categories} footerPages={footerPages} jsonLd={jsonLd}>
   <div class="container-page py-6">
     <Breadcrumbs items={[

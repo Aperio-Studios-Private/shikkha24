@@ -31,6 +31,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro'
 import { isEnabled } from '../lib/feature-flags'
 import { CGPA_SCALES } from '../lib/cgpa'
 import { toBnDigits } from '../lib/bangla-date'
+import { yearBn } from '../lib/seo'
 import { getSiteSettings, getCategories, getFooterPages, FALLBACK_SETTINGS, FALLBACK_CATEGORIES } from '../lib/cms'
 
 /*
@@ -65,7 +66,8 @@ const scaleTables = CGPA_SCALES.map((scale) => ({
 }))
 ---
 
-<Layout title="সিজিপিএ ক্যালকুলেটর" description="বিশ্ববিদ্যালয়ের সিজিপিএ ক্যালকুলেটর: কোর্সের ক্রেডিট ও গ্রেড থেকে সিজিপিএ হিসাব করার সহজ মাধ্যম।"
+<Layout title={`সিজিপিএ ক্যালকুলেটর: ক্রেডিট ও গ্রেড হিসাব ${yearBn()}`}
+  description={`বিশ্ববিদ্যালয়ের সিজিপিএ ক্যালকুলেটর: প্রতিটি কোর্সের ক্রেডিট ও গ্রেড বসিয়ে সেমিস্টার জিপিএ ও সার্বিক সিজিপিএ হিসাব করুন — ফ্রি, তাৎক্ষণিক, ${yearBn()}।`}
   settings={settings} categories={categories} footerPages={footerPages}>
   <div class="container-page py-6">
     <Breadcrumbs items={[{ label: 'সিজিপিএ ক্যালকুলেটর', href: '/cgpa' }]} />

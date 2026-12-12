@@ -11,6 +11,7 @@ import Layout from '../layouts/Layout.astro'
 import Breadcrumbs from '../components/Breadcrumbs.astro'
 import { toBnDigits } from '../lib/widgets'
 import { formatBnBd } from '../lib/bangla-date'
+import { yearBn } from '../lib/seo'
 import { getSiteSettings, getCategories, getFooterPages, getAllDeadlines, FALLBACK_SETTINGS, FALLBACK_CATEGORIES } from '../lib/cms'
 
 const [settings, categories, footerPages, allDeadlines] = await Promise.all([
@@ -44,7 +45,8 @@ function daysUntil(date: string | null | undefined): number | null {
 }
 ---
 
-<Layout title="পরীক্ষার রুটিন" description="পরীক্ষার রুটিন ও সিলেবাস — তারিখ অনুযায়ী।"
+<Layout title={`পরীক্ষার রুটিন ও সিলেবাস ${yearBn()}`}
+  description={`${yearBn()} সালের পরীক্ষার রুটিন ও সিলেবাস — তারিখ অনুযায়ী সাজানো, বোর্ড ও বিশ্ববিদ্যালয়ের সর্বশেষ সময়সূচি একনজরে।`}
   settings={settings} categories={categories} footerPages={footerPages}>
   <div class="container-page py-6">
     <Breadcrumbs items={[{ label: 'পরীক্ষার রুটিন', href: '/exams' }]} />

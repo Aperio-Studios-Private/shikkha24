@@ -25,6 +25,7 @@ import ArticleGrid from '../../components/ArticleGrid.astro'
 import Pagination from '../../components/Pagination.astro'
 import { toBnDigits } from '../../lib/bangla-date'
 import { articleUrl } from '../../lib/url'
+import { composeDescription } from '../../lib/seo'
 import {
   getSiteSettings,
   getCategories,
@@ -135,8 +136,15 @@ const jsonLd = {
 ---
 
 <Layout
-  title={page > 1 ? `${displayName} — পেজ ${page}` : displayName}
-  description={author?.bio ?? `${displayName}-এর লেখা — ${settings.siteName}।`}
+  title={
+    page > 1
+      ? `${displayName} — পৃষ্ঠা ${toBnDigits(page)}`
+      : `${displayName}: লেখা ও প্রতিবেদন`
+  }
+  description={composeDescription(
+    author?.bio,
+    `${displayName}-এর লেখা শিক্ষা সংবাদ, ভর্তি, বৃত্তি ও পরীক্ষার প্রতিবেদন — ${settings.siteName}।`,
+  )}
   canonical={canonical}
   settings={settings}
   categories={categories}

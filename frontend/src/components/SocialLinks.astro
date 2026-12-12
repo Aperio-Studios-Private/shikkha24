@@ -89,9 +89,10 @@ const BRAND_COLORS: Record<string, string> = {
 {
   links.length > 0 && variant === 'drawer' && (
     <div class="border-t border-rule px-4 py-4 dark:border-dark-rule">
-      <h3 class="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-subtle dark:text-dark-ink-muted">
+      {/* Drawer group label, not a document heading — see Header.astro. */}
+      <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-subtle dark:text-dark-ink-muted">
         সোশ্যাল মিডিয়া
-      </h3>
+      </p>
       <div class="flex flex-wrap gap-2">
         {links.map((link) => (
           <a

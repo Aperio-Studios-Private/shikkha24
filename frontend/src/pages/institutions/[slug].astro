@@ -24,9 +24,10 @@
  */
 import Layout from '../../layouts/Layout.astro'
 import Breadcrumbs from '../../components/Breadcrumbs.astro'
-import { lexicalToHtml } from '../../lib/richtext'
+import { lexicalToHtml, lexicalToPlainText } from '../../lib/richtext'
 import { formatBnBd } from '../../lib/bangla-date'
 import { articleUrl } from '../../lib/url'
+import { clampDescription, composeDescription, yearBn } from '../../lib/seo'
 import {
   getInstitutionBySlug,
   getAllInstitutionSlugs,
@@ -85,6 +86,16 @@ const levelNames = Array.isArray(institution.levelOffered)
       .filter(Boolean) as string[])
   : []
 const descHtml = lexicalToHtml(institution.description)
+/**
+ * The meta description the page could not previously build.
+ *
+ * It used to be `${nameBn} (${nameEn})` — literally the name again, 21
+ * characters on the live site. The CMS `description` was already being rendered
+ * as the page body, so the data existed; it just was not used for the one field
+ * a search result shows. It is now the primary source, with a template sentence
+ * as the fallback for a profile whose description is still empty.
+ */
+const plainDescription = lexicalToPlainText(institution.description)
 
 const contact = institution.contact ?? {}
 const hasContact = Boolean(contact.address || contact.phone || contact.email || contact.mapUrl)
@@ -129,8 +140,11 @@ const bodyClass = 'text-sm text-ink-muted dark:text-dark-ink-muted'
 ---
 
 <Layout
-  title={institution.nameBn}
-  description={`${institution.nameBn}${institution.nameEn ? ` (${institution.nameEn})` : ''}`}
+  title={clampDescription(`${institution.nameBn}: ভর্তি ও তথ্য ${yearBn()}`, 56)}
+  description={composeDescription(
+    plainDescription,
+    `${institution.nameBn}-এর ভর্তি, কোর্স, টিউশন ফি, যোগাযোগ ও ক্যাম্পাসের তথ্য ${yearBn()} — ${settings.siteName}-এর প্রতিষ্ঠান প্রোফাইল।`,
+  )}
   settings={settings}
   categories={categories}
   footerPages={footerPages}

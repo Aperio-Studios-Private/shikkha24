@@ -96,10 +96,7 @@ export function clampDescription(value: string, max: number = MAX_DESCRIPTION): 
  * @param preferred Excerpt / CMS description, may be short or empty.
  * @param fallback Template sentence that always reads as a complete summary.
  */
-export function composeDescription(
-  preferred: string | null | undefined,
-  fallback: string,
-): string {
+export function composeDescription(preferred: string | null | undefined, fallback: string): string {
   const primary = preferred ? plainText(preferred) : ''
   if (primary.length >= MIN_DESCRIPTION) return clampDescription(primary)
 

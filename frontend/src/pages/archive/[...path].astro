@@ -33,6 +33,7 @@ import ArticleGrid from '../../components/ArticleGrid.astro'
 import Pagination from '../../components/Pagination.astro'
 import { toBnDigits } from '../../lib/bangla-date'
 import { archiveMonthSegment, articleUrl } from '../../lib/url'
+import { yearBn } from '../../lib/seo'
 import {
   getSiteSettings,
   getCategories,
@@ -153,8 +154,18 @@ const jsonLd = {
 ---
 
 <Layout
-  title={isIndex ? displayName : page > 1 ? `${displayName} — পেজ ${page}` : displayName}
-  description={`${settings.siteName}-এ প্রকাশিত সংবাদের মাসভিত্তিক সংগ্রহ।`}
+  title={
+    isIndex
+      ? 'সংবাদ সংগ্রহশালা — মাস অনুযায়ী'
+      : page > 1
+        ? `${displayName} — পৃষ্ঠা ${toBnDigits(page)}`
+        : `${displayName} — শিক্ষা সংবাদ`
+  }
+  description={
+    isIndex
+      ? `${settings.siteName}-এর পুরোনো শিক্ষা সংবাদ, ভর্তি, বৃত্তি ও পরীক্ষার খবর মাস অনুযায়ী সংগ্রহ করে দেখুন — ${yearBn()} পর্যন্ত সব আর্কাইভ।`
+      : `${displayName}-এ প্রকাশিত শিক্ষা সংবাদ, ভর্তি, বৃত্তি ও পরীক্ষার খবর — ${settings.siteName}।`
+  }
   canonical={canonical}
   settings={settings}
   categories={categories}

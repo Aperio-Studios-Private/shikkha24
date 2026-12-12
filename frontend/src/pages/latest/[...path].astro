@@ -34,6 +34,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro'
 import ArticleGrid from '../../components/ArticleGrid.astro'
 import Pagination from '../../components/Pagination.astro'
 import { toBnDigits } from '../../lib/bangla-date'
+import { yearBn } from '../../lib/seo'
 import {
   getSiteSettings,
   getCategories,
@@ -116,8 +117,12 @@ const jsonLd = {
 ---
 
 <Layout
-  title={page > 1 ? `সর্বশেষ খবর — পেজ ${page}` : 'সর্বশেষ খবর'}
-  description={`${settings.siteName}-এ প্রকাশিত সর্বশেষ সংবাদ।`}
+  title={
+    page > 1
+      ? `সর্বশেষ শিক্ষা সংবাদ — পৃষ্ঠা ${toBnDigits(page)}`
+      : `সর্বশেষ শিক্ষা সংবাদ ${yearBn()}`
+  }
+  description={`${settings.siteName}-এ প্রকাশিত সর্বশেষ শিক্ষা সংবাদ, ভর্তি, বৃত্তি ও পরীক্ষার আপডেট ${yearBn()} — সব নতুন খবর এক জায়গায়।`}
   canonical={canonical}
   settings={settings}
   categories={categories}

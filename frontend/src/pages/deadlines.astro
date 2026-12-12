@@ -17,6 +17,7 @@ import DeadlineReminder from '../components/DeadlineReminder.astro'
 import { toBnDigits } from '../lib/widgets'
 import { formatBnBd } from '../lib/bangla-date'
 import { getPublicCmsOrigin } from '../lib/interactive'
+import { yearBn } from '../lib/seo'
 import {
   getSiteSettings,
   getCategories,
@@ -121,7 +122,7 @@ function formatDate(date: string | null | undefined): string {
 ---
 
 <Layout
-  title="শিক্ষা ক্যালেন্ডার ও ডেডলাইন"
+  title={`শিক্ষা ক্যালেন্ডার ও ডেডলাইন ${yearBn()}`}
   description="বৃত্তি, ভর্তি, পরীক্ষা ও ফলাফলের সব গুরুত্বপূর্ণ তারিখ ও সময়সূচি একনজরে।"
   settings={settings}
   categories={categories}

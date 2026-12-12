@@ -28,6 +28,7 @@ import ArticleGrid from '../../components/ArticleGrid.astro'
 import Pagination from '../../components/Pagination.astro'
 import { toBnDigits } from '../../lib/bangla-date'
 import { articleUrl } from '../../lib/url'
+import { yearBn } from '../../lib/seo'
 import {
   getSiteSettings,
   getCategories,
@@ -135,8 +136,12 @@ const jsonLd = {
 ---
 
 <Layout
-  title={page > 1 ? `${displayName} — পৃষ্ঠা ${toBnDigits(page)}` : displayName}
-  description={`${displayName} বিষয়ক সব খবর: ${settings.siteName}।`}
+  title={
+    page > 1
+      ? `ট্যাগ: ${displayName} — পৃষ্ঠা ${toBnDigits(page)}`
+      : `ট্যাগ: ${displayName} — শিক্ষা সংবাদ ${yearBn()}`
+  }
+  description={`${displayName} ট্যাগে প্রকাশিত সব শিক্ষা সংবাদ, ভর্তি, বৃত্তি ও পরীক্ষার আপডেট ${yearBn()} — ${settings.siteName}।`}
   canonical={canonical}
   settings={settings}
   categories={categories}

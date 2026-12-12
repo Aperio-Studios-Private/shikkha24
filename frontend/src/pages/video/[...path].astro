@@ -48,6 +48,7 @@ import {
 import { toBnDigits } from '../../lib/bangla-date'
 import { resolveCmsImage } from '../../lib/media'
 import { videoEmbedProps } from '../../lib/video'
+import { yearBn } from '../../lib/seo'
 
 const BASE_PATH = '/video'
 
@@ -114,8 +115,12 @@ const jsonLd = {
 ---
 
 <Layout
-  title={page > 1 ? `ভিডিও সংবাদ: পৃষ্ঠা ${toBnDigits(page)}` : 'ভিডিও সংবাদ'}
-  description={`${settings.siteName}-এর ভিডিও সংবাদ ও প্রতিবেদন।`}
+  title={
+    page > 1
+      ? `ভিডিও সংবাদ — পৃষ্ঠা ${toBnDigits(page)}`
+      : 'ভিডিও সংবাদ: শিক্ষার ভিডিও প্রতিবেদন'
+  }
+  description={`${settings.siteName}-এর ভিডিও সংবাদ ও প্রতিবেদন: ভর্তি, পরীক্ষা, ফলাফল ও বৃত্তির খবর ভিডিওতে — ${yearBn()} সালের সর্বশেষ ভিডিও।`}
   canonical={canonical}
   settings={settings}
   categories={categories}
@@ -133,6 +138,18 @@ const jsonLd = {
         {toBnDigits(result.totalDocs)}টি ভিডিও
       </p>
     </header>
+
+    {!featured && (
+      <section class="mb-8 space-y-3">
+        <h2 class="font-headline text-xl font-bold text-ink dark:text-dark-ink">
+          ভিডিও সংবাদে কী পাবেন
+        </h2>
+        <p class="text-base text-ink-muted dark:text-dark-ink-muted">
+          ভর্তি, পরীক্ষা, ফলাফল ও বৃত্তির খবর ভিডিও প্রতিবেদনে দেখুন। প্রতিটি ভিডিওর সঙ্গে লেখা প্রতিবেদনের
+          লিংক থাকায় তথ্য যাচাই করা সহজ।
+        </p>
+      </section>
+    )}
 
     {
       featured && featuredEmbed ? (

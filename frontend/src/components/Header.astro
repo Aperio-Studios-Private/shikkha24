@@ -350,9 +350,13 @@ const isActivePath = (href: string) =>
 
       {/* Education tools — the S10 specialised sections */}
       <div class="border-t border-rule px-4 py-2 dark:border-dark-rule">
-        <h2 class="mb-1 px-2 text-xs font-semibold uppercase tracking-wide text-ink-subtle dark:text-dark-ink-muted">
+        {/* A group label in a utility drawer, not a document heading. It was an
+            `<h2>`, which made the drawer the first heading on every page and put
+            an h2 before the page's h1 (T-101 audit). Styling is class-based, so
+            the visual result is unchanged. */}
+        <p class="mb-1 px-2 text-xs font-semibold uppercase tracking-wide text-ink-subtle dark:text-dark-ink-muted">
           শিক্ষা সেবা
-        </h2>
+        </p>
         <ul>
           <li><a href="/scholarships" class="flex min-h-12 items-center px-2 text-sm font-medium text-ink dark:text-dark-ink">বৃত্তি</a></li>
           <li><a href="/results" class="flex min-h-12 items-center px-2 text-sm font-medium text-ink dark:text-dark-ink">ফলাফল</a></li>

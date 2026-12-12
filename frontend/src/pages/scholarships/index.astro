@@ -11,6 +11,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro'
 import { toBnDigits } from '../../lib/widgets'
 import { formatBnBd } from '../../lib/bangla-date'
 import { getActiveScholarships, type CmsScholarship } from '../../lib/education'
+import { yearBn } from '../../lib/seo'
 import {
   getSiteSettings,
   getCategories,
@@ -74,8 +75,8 @@ const jsonLd = scholarships.length > 0 ? {
 ---
 
 <Layout
-  title="বৃত্তির তালিকা"
-  description="সময়সীমা অনুযায়ী সাজানো বৃত্তির তালিকা — দেশি ও বিদেশি।"
+  title={`বৃত্তির তালিকা ${yearBn()}: দেশি ও বিদেশি`}
+  description={`বৃত্তির তালিকা ${yearBn()}: দেশি ও বিদেশি বৃত্তির যোগ্যতা, সুবিধা ও আবেদনের শেষ তারিখ — সময়সীমা অনুযায়ী সাজানো, একনজরে দেখুন।`}
   settings={settings}
   categories={categories}
   footerPages={footerPages}
@@ -95,9 +96,20 @@ const jsonLd = scholarships.length > 0 ? {
 
     {
       scholarships.length === 0 ? (
-        <p class="rounded-sm border border-rule bg-surface-raised p-6 text-center text-ink-muted dark:border-dark-rule dark:bg-dark-raised dark:text-dark-ink-muted">
-          এখনো কোনো বৃত্তি যোগ করা হয়নি।
-        </p>
+        <section class="space-y-4">
+          <p class="rounded-sm border border-rule bg-surface-raised p-4 text-ink-muted dark:border-dark-rule dark:bg-dark-raised dark:text-dark-ink-muted">
+            নতুন বৃত্তির তালিকা যাচাই করে প্রকাশ করা হয়, তাই এই মুহূর্তে তালিকাটি খালি। আবেদনের আগে নিচের বিষয়গুলো মিলিয়ে নিন।
+          </p>
+          <h2 class="font-headline text-xl font-bold text-ink dark:text-dark-ink">
+            বৃত্তিতে আবেদনের আগে যা যাচাই করবেন
+          </h2>
+          <ul class="list-disc space-y-2 pl-5 text-base text-ink-muted dark:text-dark-ink-muted">
+            <li>প্রদানকারী প্রতিষ্ঠান ও বৃত্তির সরকারি ঘোষণা।</li>
+            <li>যোগ্যতা: শিক্ষাগত স্তর, ফলাফল ও অন্যান্য শর্ত।</li>
+            <li>আবেদনের শেষ তারিখ ও প্রয়োজনীয় কাগজপত্র।</li>
+            <li>ফি, থাকা-খাওয়া ও অন্যান্য সুবিধার প্রকৃত পরিমাণ।</li>
+          </ul>
+        </section>
       ) : (
         <ul class="flex flex-col gap-3">
           {scholarships.map((s) => {
